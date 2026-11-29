@@ -6,7 +6,7 @@ import type { CartItem } from "@/types";
 import { isCaliPack } from "@/lib/product";
 import { priceLinesPence } from "../../cloudflare/checkout-worker/src/order-deals.js";
 
-export { CALI_PACK_DEAL_BULLET, ZIPPER_BOX_DEAL_BULLET } from "../../cloudflare/checkout-worker/src/order-deals.js";
+export { CALI_PACK_DEAL_BULLET, CALI_PACK_DEAL_CART_LABEL, ZIPPER_BOX_DEAL_BULLET } from "../../cloudflare/checkout-worker/src/order-deals.js";
 
 export function isGripSealZipperBox(product: { id?: string; tags?: string[] }) {
   return String(product.id || "").startsWith("shop-zip-") || (product.tags || []).includes("grip-seal");

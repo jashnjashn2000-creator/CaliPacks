@@ -7,6 +7,7 @@ export const mainNav: NavItem[] = [
     children: [
       { label: "All Products", href: "/shop", description: "Cali Packs and shop stock" },
       { label: "Cali Packs", href: "/shop/cali-packs", description: "£0.22 each · postage £2.99 up to 200" },
+      { label: "Vapes", href: "/shop/vapes", description: "Hayati · 18+ · postage £3.99" },
       { label: "Stash Cans", href: "/shop/stash-cans", description: "Packs of 10 £7.50 · cup packs £8.50" },
       { label: "Zipper Bags", href: "/shop/zipper-bags", description: "Grip seal boxes · free UK delivery" },
       { label: "Grinders", href: "/shop/grinders", description: "From £6.99" },
@@ -36,6 +37,7 @@ export const footerLinks = {
   shop: [
     { label: "All Products", href: "/shop" },
     { label: "Cali Packs", href: "/shop/cali-packs" },
+    { label: "Vapes", href: "/shop/vapes" },
     { label: "Stash Cans", href: "/shop/stash-cans" },
     { label: "Zipper Bags", href: "/shop/zipper-bags" },
     { label: "Grinders", href: "/shop/grinders" },

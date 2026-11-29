@@ -21,6 +21,7 @@ import { DELIVERY_NOTE, caliPackPostageLabel, iceCupPostageLabel, nextDayDeliver
 import { CALI_PACK_DEAL_BULLET, ZIPPER_BOX_DEAL_BULLET, isGripSealZipperBox, priceCartItems, projectAdd } from "@/lib/pricing";
 import { useCart } from "@/context/CartContext";
 import { ProductTrustpilotBadge } from "@/components/layout/TrustpilotLink";
+import { FlavourConveyor } from "@/components/products/FlavourConveyor";
 
 interface ProductPurchaseProps {
   product: Product;
@@ -69,15 +70,33 @@ export function ProductPurchase({ product, optionId, onOptionId }: ProductPurcha
         <p className="mb-2 text-sm font-bold text-ink">{packOfferText(selling)}</p>
       ) : null}
       <OrderDealBullets product={selling} />
+      {(product.tags || []).includes("nicotine") ? (
+        <p className="mb-4 text-sm font-bold text-ink">
+          18+ only. Nicotine products are for customers aged 18 and over.
+        </p>
+      ) : null}
       <p className="mb-6 text-xs font-semibold leading-relaxed text-graphite/70">{DELIVERY_NOTE}</p>
 
       {options.length > 0 && (
         <div className="mb-6">
+          {selected?.flavourName ? (
+            <p className="mb-2 text-sm font-semibold text-ink">Flavour: {selected.flavourName}</p>
+          ) : null}
+          {product.flavours?.find((flavour) => flavour.slug === selected?.flavourSlug)?.boxOnly ? (
+            <p className="mb-2 text-sm font-semibold text-ink">This flavour is sold as a box only.</p>
+          ) : null}
           <p className="mb-2 text-sm font-semibold text-ink">
-            {(product.tags || []).includes("colour-options") ? "Choose a colour" : "Choose an option"}
+            {selected?.flavourSlug
+              ? "Each or box"
+              : (product.tags || []).includes("colour-options")
+                ? "Choose a colour"
+                : "Choose an option"}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
-            {options.map((option) => {
+            {(selected?.flavourSlug
+              ? options.filter((option) => option.flavourSlug === selected.flavourSlug)
+              : options
+            ).map((option) => {
               const active = option.id === selling.id;
               return (
                 <button
@@ -244,9 +263,10 @@ interface ProductColumnsProps {
   children: ReactNode;
 }
 
-/** Gallery follows the chosen colour or size. The title stays the product name. */
+/** Gallery follows the chosen colour, size or flavour. The title stays the product name. */
 export function ProductColumns({ product, children }: ProductColumnsProps) {
   const options = product.options ?? [];
+  const flavours = product.flavours ?? [];
   const [optionId, setOptionId] = useState(options[0]?.id ?? product.id);
   const selected = options.find((option) => option.id === optionId) ?? options[0];
   const galleryImages = selected?.images?.length
@@ -256,14 +276,37 @@ export function ProductColumns({ product, children }: ProductColumnsProps) {
       : [product.image];
   const galleryProduct: Product = {
     ...product,
+    name: selected?.flavourName ? `${product.name}, ${selected.flavourName}` : product.name,
     image: galleryImages[0] || product.image,
     images: galleryImages,
   };
 
+  function selectFlavour(slug: string) {
+    const flavour = flavours.find((item) => item.slug === slug);
+    const pack = flavour?.boxOnly ? "box" : selected?.pack === "box" ? "box" : "each";
+    const next =
+      options.find((option) => option.flavourSlug === slug && option.pack === pack) ??
+      options.find((option) => option.flavourSlug === slug);
+    if (next) setOptionId(next.id);
+  }
+
   return (
-    <div className="grid lg:grid-cols-2 gap-10 lg:gap-16">
-      <ProductGallery key={galleryImages.join("|")} product={galleryProduct} />
-      <div>
+    <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
+      <div className="min-w-0">
+        <ProductGallery key={galleryImages.join("|")} product={galleryProduct} />
+        {flavours.length > 1 ? (
+          <FlavourConveyor
+            items={flavours.map((flavour) => ({
+              id: flavour.slug,
+              name: flavour.name,
+              image: flavour.image,
+            }))}
+            selectedId={selected?.flavourSlug ?? flavours[0].slug}
+            onSelect={selectFlavour}
+          />
+        ) : null}
+      </div>
+      <div className="min-w-0">
         {product.isNew && (
           <span className="inline-block px-2.5 py-1 bg-ink text-brand-300 text-[10px] font-bold uppercase tracking-[0.18em] rounded-full mb-3">
             New Arrival

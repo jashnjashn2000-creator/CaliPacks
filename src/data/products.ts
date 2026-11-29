@@ -1,6 +1,7 @@
 import { Product } from "@/types";
 import { newBagProducts } from "@/data/new-bags";
 import { shopStockProducts } from "@/data/shop-stock";
+import { vapeProducts } from "@/data/vapes";
 import { CALI_PACK_DEAL_BULLET } from "../../cloudflare/checkout-worker/src/order-deals.js";
 
 const catalogue: Product[] = [
@@ -1828,6 +1829,7 @@ const catalogue: Product[] = [
   },
   ...newBagProducts,
   ...shopStockProducts,
+  ...vapeProducts,
 ];
 
 /** Replaced with a new approved photo. Same listing, not a second product. */

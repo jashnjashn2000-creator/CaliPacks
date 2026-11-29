@@ -19,9 +19,11 @@ export function AddToCartMini({ product }: { product: Product }) {
       >
         {product.slug === "vacuum-sealer-rolls"
           ? "Choose size"
-          : (product.tags || []).includes("colour-options")
-            ? "Choose colour"
-            : "Choose option"}
+          : (product.tags || []).includes("flavour-options")
+            ? "Choose flavour"
+            : (product.tags || []).includes("colour-options")
+              ? "Choose colour"
+              : "Choose option"}
       </Link>
     );
   }

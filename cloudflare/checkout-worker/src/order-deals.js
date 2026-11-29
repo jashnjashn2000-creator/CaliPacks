@@ -5,10 +5,10 @@
  * (cart, checkout, and the price shown on the product).
  * Amounts are whole pence. A deal never raises a price.
  *
- * Cali Packs: when the order has MORE than 120 bags, counted the same
+ * Cali Packs: when the order has 128 bags or more, counted the same
  * way postage counts packs, every bag is £0.18. A bag already at or
  * below £0.18 stays at that lower price. The £0.22 / £0.20 line prices
- * still apply when the order has 120 bags or fewer.
+ * still apply when the order has 127 bags or fewer.
  *
  * Grip seal zipper boxes: 5% off each box when the order has 3 or more
  * boxes. Sizes and colours can be mixed. Puff bags are not included.
@@ -16,17 +16,18 @@
  * the box price.
  */
 
-/** Deal starts above this many bags. 121 bags qualifies. 120 does not. */
-export const CALI_PACK_DEAL_OVER = 120;
+/** Deal starts at this many bags. 128 bags qualifies. 127 does not. */
+export const CALI_PACK_DEAL_MIN = 128;
 export const CALI_PACK_DEAL_PENCE = 18;
-export const CALI_PACK_DEAL_BULLET = "Order 121+ bags: just £0.18 each";
+export const CALI_PACK_DEAL_BULLET = "Order 128+ bags: just £0.18 each";
+export const CALI_PACK_DEAL_CART_LABEL = "128+ bag deal";
 
 export const ZIPPER_BOX_DEAL_MIN = 3;
 export const ZIPPER_BOX_DEAL_PERCENT = 5;
 export const ZIPPER_BOX_DEAL_BULLET = "3 or more boxes: 5% off each box";
 
 export function caliPackDealApplies(totalBags) {
-  return Math.floor(Number(totalBags) || 0) > CALI_PACK_DEAL_OVER;
+  return Math.floor(Number(totalBags) || 0) >= CALI_PACK_DEAL_MIN;
 }
 
 export function zipperBoxDealApplies(totalBoxes) {

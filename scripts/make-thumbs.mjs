@@ -32,3 +32,34 @@ for (const { dir, match } of sources) {
     `${dir}: ${files.length} thumbs, ${(before / 1024).toFixed(0)}KB -> ${(after / 1024).toFixed(0)}KB`
   );
 }
+
+// Hayati flavour photos live in public/shop/vapes/<line>/. Thumbs mirror that path.
+function walkWebp(dir, acc = []) {
+  if (!fs.existsSync(dir)) return acc;
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === "thumbs") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) walkWebp(full, acc);
+    else if (entry.isFile() && /\.webp$/i.test(entry.name)) acc.push(full);
+  }
+  return acc;
+}
+
+const vapeDir = path.join(root, "public/shop/vapes");
+const vapeFiles = walkWebp(vapeDir);
+let vapeBefore = 0;
+let vapeAfter = 0;
+for (const input of vapeFiles) {
+  const rel = path.relative(vapeDir, input);
+  const output = path.join(root, "public/shop/thumbs/vapes", rel);
+  fs.mkdirSync(path.dirname(output), { recursive: true });
+  await sharp(input)
+    .resize({ width: 480, withoutEnlargement: true })
+    .webp({ quality: 72, effort: 6 })
+    .toFile(output);
+  vapeBefore += fs.statSync(input).size;
+  vapeAfter += fs.statSync(output).size;
+}
+console.log(
+  `public/shop/vapes: ${vapeFiles.length} thumbs, ${(vapeBefore / 1024).toFixed(0)}KB -> ${(vapeAfter / 1024).toFixed(0)}KB`
+);

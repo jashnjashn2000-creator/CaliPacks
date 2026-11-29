@@ -154,6 +154,7 @@ export function flattenOption(product: Product, option: ProductOption): Product 
     image: images[0] || product.image,
     images,
     options: undefined,
+    flavours: undefined,
   };
 }
 
@@ -165,6 +166,8 @@ export function savingPercent(product: Product) {
 }
 
 /** Small copies made by scripts/make-thumbs.mjs for tiles and the conveyor strip. */
+/** Small copy for tiles and strips. Already-thumbed paths are left alone. */
 export function thumbSrc(src: string) {
-  return src.replace(/^\/(products|shop)\/([^/]+\.webp)$/, "/$1/thumbs/$2");
+  if (src.includes("/thumbs/")) return src;
+  return src.replace(/^\/(products|shop)\/(.+\.webp)$/, "/$1/thumbs/$2");
 }
