@@ -7,7 +7,7 @@ import { MessageCircle, CreditCard, ArrowLeft, Loader2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/utils";
 import { productImageClass } from "@/lib/product";
-import { priceCartItems } from "@/lib/pricing";
+import { CALI_PACK_DEAL_CART_LABEL, priceCartItems } from "@/lib/pricing";
 import { contactInfo, whatsappOrderNumber } from "@/data/social";
 import { checkoutCreateUrl, LAST_ORDER_KEY } from "@/lib/payments";
 import { VivaPayOverlay } from "@/components/payments/VivaPayOverlay";
@@ -436,7 +436,7 @@ export default function CheckoutPage() {
                 </div>
                 {priced.bagSavingGbp > 0 ? (
                   <div className="flex justify-between font-semibold text-brand-700">
-                    <dt>121+ bag deal</dt>
+                    <dt>{CALI_PACK_DEAL_CART_LABEL}</dt>
                     <dd>You save {formatPrice(priced.bagSavingGbp)}</dd>
                   </div>
                 ) : null}

@@ -286,7 +286,7 @@ function validateAddress(addr) {
  * Basket postage is the highest single postage, charged once (not summed, not × quantity).
  * Cali Pack postage is one band from the total number of packs.
  * Stash can pack-of-10 postage is one band from the total number of packs.
- * More than 120 Cali Packs are £0.18 each (never dearer than the line price).
+ * 128 or more Cali Packs are £0.18 each (never dearer than the line price).
  * 3 or more grip-seal zipper boxes are 5% off each box. Sizes can be mixed.
  * All maths is in whole pence to avoid rounding errors.
  */

@@ -10,10 +10,20 @@ export interface Category {
   parentSlug?: string;
 }
 
-/** A purchasable size or bundle. Each option is its own catalog id so the worker can price it. */
+/** One flavour photo on a vape listing. The conveyor and the big photo use this. */
+export interface ProductFlavour {
+  slug: string;
+  /** Name printed on the box. */
+  name: string;
+  image: string;
+  /** Sold as a box only. There is no single. */
+  boxOnly?: boolean;
+}
+
+/** A purchasable size, flavour or bundle. Each option is its own catalog id so the worker can price it. */
 export interface ProductOption {
   id: string;
-  /** Short picker label, e.g. "Small" or "All 3 sizes". */
+  /** Short picker label, e.g. "Small", "Each" or "Box". */
   label: string;
   /** Full order-line title, e.g. "Black Vacuum Sealer Rolls — Small". */
   name: string;
@@ -28,6 +38,12 @@ export interface ProductOption {
   sku: string;
   /** Photos for this choice. The first one is the cart and gallery image. */
   images?: string[];
+  /** Set when this choice is one flavour of a listing. */
+  flavourSlug?: string;
+  /** Flavour name printed on the box. */
+  flavourName?: string;
+  /** Each piece, or a whole box. */
+  pack?: "each" | "box";
 }
 
 export interface Product {
@@ -47,8 +63,10 @@ export interface Product {
    * Omit to use the £3.99 default. 0 = free UK delivery.
    */
   postage?: number;
-  /** Size or bundle choices. When set, each option is what gets added to the cart. */
+  /** Size, flavour or bundle choices. When set, each option is what gets added to the cart. */
   options?: ProductOption[];
+  /** Flavour photos. The product page shows these in a strip under the main photo. */
+  flavours?: ProductFlavour[];
   /** Show the saving as "Save £X" against originalPrice, instead of a percent. */
   saveAsAmount?: boolean;
   categoryId: string;

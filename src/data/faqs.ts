@@ -15,7 +15,7 @@ export const faqs: Faq[] = [
   {
     group: "Ordering",
     q: "How much are Cali Packs at Smoke Cali?",
-    a: "Every Cali Pack design is £0.22 each, with a minimum order of 25 pcs. Buy 50 or more of the same design and the price drops to £0.20 each. Order more than 120 bags and every bag is £0.18. Postage is £2.99 up to 200 packs, and £3.50 over 200 packs. Bag-only orders can choose next working day (usually) at checkout. Pay by card through Viva.com, or order on WhatsApp.",
+    a: "Every Cali Pack design is £0.22 each, with a minimum order of 25 pcs. Buy 50 or more of the same design and the price drops to £0.20 each. Order 128 or more bags and every bag is £0.18. Postage is £2.99 up to 200 packs, and £3.50 over 200 packs. Bag-only orders can choose next working day (usually) at checkout. Pay by card through Viva.com, or order on WhatsApp.",
   },
   {
     group: "Ordering",

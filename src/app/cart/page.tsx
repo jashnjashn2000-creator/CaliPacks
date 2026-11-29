@@ -6,7 +6,7 @@ import { Minus, Plus, Trash2, ShoppingBag, ArrowRight } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/utils";
 import { bulkSavingGbp, packOfferText, productImageClass, productUnit } from "@/lib/product";
-import { priceCartItems } from "@/lib/pricing";
+import { CALI_PACK_DEAL_CART_LABEL, priceCartItems } from "@/lib/pricing";
 import { PayNowButton } from "@/components/payments/PayNowButton";
 import { DELIVERY_LABEL, DELIVERY_NOTE, bagsOnlyBasket, nextDayDeliveryFromLine, quoteForCart } from "@/lib/shipping";
 
@@ -176,7 +176,7 @@ export default function CartPage() {
                 </div>
                 {priced.bagSavingGbp > 0 ? (
                   <div className="flex justify-between text-brand-700">
-                    <dt>121+ bag deal</dt>
+                    <dt>{CALI_PACK_DEAL_CART_LABEL}</dt>
                     <dd className="font-bold">You save {formatPrice(priced.bagSavingGbp)}</dd>
                   </div>
                 ) : null}

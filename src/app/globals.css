@@ -382,6 +382,15 @@
       0 14px 28px -14px rgba(0, 0, 0, 0.5);
   }
 
+  /* Flavour strip on a product page. Motion is driven in FlavourConveyor. */
+  .flavour-belt-viewport {
+    overflow: hidden;
+    max-width: 100%;
+    min-width: 0;
+    mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+    user-select: none;
+  }
+
   .hero-frame-glow {
     box-shadow:
       0 0 0 1px rgba(142, 182, 155, 0.35),
@@ -576,6 +585,16 @@
   }
 
   .conveyor-lane[aria-hidden="true"] {
+    display: none;
+  }
+
+  .flavour-belt-viewport {
+    overflow-x: auto;
+    mask-image: none;
+    scrollbar-width: thin;
+  }
+
+  .flavour-belt-copy {
     display: none;
   }
 }

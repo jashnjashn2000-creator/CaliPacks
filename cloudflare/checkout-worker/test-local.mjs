@@ -606,24 +606,37 @@ function assertSameSubtotal(items, shippingMethod) {
   return { totals, priced };
 }
 
-const bags121 = assertSameSubtotal([{ productId: "pack-001", quantity: 121 }]);
-assert.equal(bags121.totals.lines[0].unitPence, 18);
-assert.equal(bags121.totals.subtotalPence, 121 * 18);
-assert.equal(bags121.totals.shippingPence, 299);
-assert.equal(bags121.priced.bagSavingPence, 121 * 2);
+const bags128 = assertSameSubtotal([{ productId: "pack-001", quantity: 128 }]);
+assert.equal(bags128.totals.lines[0].unitPence, 18);
+assert.equal(bags128.totals.subtotalPence, 128 * 18);
+assert.equal(bags128.totals.shippingPence, 299);
+assert.equal(bags128.priced.bagSavingPence, 128 * 2);
+
+const bags127 = assertSameSubtotal([{ productId: "pack-001", quantity: 127 }]);
+assert.equal(bags127.totals.lines[0].unitPence, 20);
+assert.equal(bags127.totals.subtotalPence, 127 * 20);
+assert.equal(bags127.priced.bagSavingPence, 0);
 
 const bags120 = assertSameSubtotal([{ productId: "pack-001", quantity: 120 }]);
 assert.equal(bags120.totals.lines[0].unitPence, 20);
 assert.equal(bags120.totals.subtotalPence, 120 * 20);
 assert.equal(bags120.priced.bagSavingPence, 0);
 
-const mixed121 = assertSameSubtotal([
+const mixed128 = assertSameSubtotal([
   { productId: "pack-001", quantity: 25 },
-  { productId: "pack-002", quantity: 96 },
+  { productId: "pack-002", quantity: 103 },
 ]);
-assert.equal(mixed121.totals.subtotalPence, 121 * 18);
-assert.equal(mixed121.totals.lines.every((line) => line.unitPence === 18), true);
-assert.equal(mixed121.priced.bagSavingPence, (22 - 18) * 25 + (20 - 18) * 96);
+assert.equal(mixed128.totals.subtotalPence, 128 * 18);
+assert.equal(mixed128.totals.lines.every((line) => line.unitPence === 18), true);
+assert.equal(mixed128.priced.bagSavingPence, (22 - 18) * 25 + (20 - 18) * 103);
+
+const mixed127 = assertSameSubtotal([
+  { productId: "pack-001", quantity: 25 },
+  { productId: "pack-002", quantity: 102 },
+]);
+assert.equal(mixed127.totals.lines[0].unitPence, 22);
+assert.equal(mixed127.totals.lines[1].unitPence, 20);
+assert.equal(mixed127.priced.bagSavingPence, 0);
 
 const bags601 = assertSameSubtotal([{ productId: "pack-001", quantity: 601 }], "nextday");
 assert.equal(bags601.totals.lines[0].unitPence, 18);
@@ -648,5 +661,41 @@ const mixedZip = assertSameSubtotal([
 assert.equal(mixedZip.totals.subtotalPence, 2619);
 assert.equal(mixedZip.totals.shippingPence, 0);
 assert.equal(mixedZip.priced.zipperSavingPence, 819 + 919 + 1019 - 2619);
+
+expectSku("vape-max6000-mr-blue-each", 799, 399, /Mr Blue — Each/);
+expectSku("vape-max6000-mr-blue-box", 3199, 399, /Mr Blue — Box/);
+expectSku("vape-maxpods-banana-ice-each", 599, 399, /Banana Ice — Each/);
+expectSku("vape-maxpods-banana-ice-box", 2599, 399, /Banana Ice — Box/);
+expectSku("vape-ultra25000-mr-blue-each", 1999, 399, /Mr Blue — Each/);
+expectSku("vape-ultra25000-mr-blue-box", 5199, 399, /Mr Blue — Box/);
+expectSku("vape-ultra25000-fresh-mint-box", 5199, 399, /Fresh Mint — Box/);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-fresh-mint-each"], undefined);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-blueberry-raspberry-mr-blue-each"].name.includes("Blueberry Raspberry / Mr Blue"), true);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-blueberry-hbubba-watermelon-hbubba-each"].name.includes("Blueberry H'Bubba / Watermelon H'Bubba"), true);
+
+const tamperedVape = buildTotals([{ productId: "vape-max6000-mr-blue-each", quantity: 1, unitPrice: 0.01 }]);
+assert.equal(tamperedVape.lines[0].unitPence, 799);
+assert.equal(tamperedVape.shippingPence, 399);
+assert.equal(tamperedVape.totalPence, 799 + 399);
+
+const threePodBoxes = buildTotals([{ productId: "vape-maxpods-banana-ice-box", quantity: 3 }]);
+assert.equal(threePodBoxes.subtotalPence, 2599 * 3);
+assert.equal(threePodBoxes.shippingPence, 399);
+
+const vapeWithFreeItem = buildTotals([
+  { productId: "vape-ultra25000-fresh-mint-box", quantity: 1 },
+  { productId: "shop-gold-grinder", quantity: 1 },
+]);
+assert.equal(vapeWithFreeItem.lines[0].unitPence, 5199);
+assert.equal(vapeWithFreeItem.shippingPence, 399);
+
+assert.throws(
+  () => buildTotals([{ productId: "vape-ultra25000-fresh-mint-each", quantity: 1 }]),
+  /no longer available/
+);
+assert.throws(
+  () => buildTotals([{ productId: "vape-max6000-mr-blue-each", quantity: 1 }], "nextday"),
+  /bag/
+);
 
 console.log("All worker checks passed.");

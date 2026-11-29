@@ -22,6 +22,7 @@ function transpile(srcPath, destName) {
   let code = fs.readFileSync(srcPath, "utf8");
   code = code.replace(/from\s+["']@\/data\/shop-stock["']/g, 'from "./shop-stock.mjs"');
   code = code.replace(/from\s+["']@\/data\/new-bags["']/g, 'from "./new-bags.mjs"');
+  code = code.replace(/from\s+["']@\/data\/vapes["']/g, 'from "./vapes.mjs"');
   code = code.replace(/from\s+["'][^"']*order-deals\.js["']/g, 'from "./order-deals.mjs"');
   const out = ts.transpileModule(code, {
     compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 },
@@ -35,6 +36,7 @@ fs.copyFileSync(
 );
 transpile(path.join(root, "src/data/shop-stock.ts"), "shop-stock.mjs");
 transpile(path.join(root, "src/data/new-bags.ts"), "new-bags.mjs");
+transpile(path.join(root, "src/data/vapes.ts"), "vapes.mjs");
 transpile(path.join(root, "src/data/products.ts"), "products.mjs");
 
 const mod = await import(pathToFileURL(path.join(tmp, "products.mjs")).href);
@@ -114,7 +116,7 @@ const header = `/**
  * Next working day is not stored here. The worker prices it from the bag count:
  * £4.99 up to 200 bags, £5.99 for 201–600, £7.50 over 600.
  * zipperBox products are grip seal boxes. 3 or more in an order are 5% off each box.
- * More than 120 caliPack bags are £0.18 each (see order-deals.js). That price is not stored here.
+ * 128 or more caliPack bags are £0.18 each (see order-deals.js). That price is not stored here.
  * bulkPricePence replaces pricePence when the line quantity is at least bulkMinQty.
  * Generated from src/data/products.ts + src/data/shop-stock.ts.
  */
