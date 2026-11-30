@@ -16,6 +16,8 @@ import { SITE_URL } from "@/lib/site";
 import { cn } from "@/lib/utils";
 import { thumbSrc } from "@/lib/product";
 import { CALI_PACK_DEAL_BULLET } from "@/lib/pricing";
+import { VAPE_POSTAGE_GBP } from "@/data/vapes";
+import { VapeShippingNotes } from "@/components/products/VapeShipping";
 
 interface ShopCatalogueProps {
   categorySlug?: string;
@@ -120,6 +122,7 @@ function ShopView({ categorySlug, query, isNew }: ShopViewProps) {
             <li>3 or more grip seal boxes: 5% off each box</li>
           </ul>
         ) : null}
+        {categorySlug === "vapes" ? <VapeShippingNotes postageGbp={VAPE_POSTAGE_GBP} /> : null}
 
         <ShopCategoriesNav activeSlug={categorySlug} isNew={isNew} />
 

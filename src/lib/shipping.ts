@@ -61,6 +61,23 @@ export const DELIVERY_LABEL = "UK postage";
 /** Customer-facing rule: highest postage once, free when every item is free. */
 export const DELIVERY_NOTE = `${DELIVERY_SERVICE}. ${POSTAGE_RULE}`;
 
+/**
+ * Vape pages only. Vapes are charged the standard non-bag postage
+ * (VAPE_POSTAGE_GBP, the same £3.99 as DEFAULT_POSTAGE_GBP), once,
+ * at the highest postage in the basket. Wording already used for
+ * standard postage elsewhere on the site. No bag rates, deals or next day.
+ */
+export function vapeShippingBullets(postageGbp: number): string[] {
+  return [
+    `Postage ${formatPrice(postageGbp)}`,
+    "Charged once on the order",
+    "Buying more does not add postage",
+    "If the basket has other products, you pay the highest postage once",
+    `${deliveryService} to UK addresses`,
+    "Dispatched within 2–3 business days, then usually 2–3 working days",
+  ];
+}
+
 export interface DeliveryQuote {
   pricePence: number;
   price: number;

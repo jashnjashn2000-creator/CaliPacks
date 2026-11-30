@@ -1,20 +1,37 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Truck, Shield, Headphones, Package, Sparkles, Phone } from "lucide-react";
 import { contactInfo } from "@/data/social";
+import { isVapesSectionPath } from "@/lib/vape-routes";
+import { DEFAULT_POSTAGE_GBP } from "@/lib/shipping";
+import { formatPrice } from "@/lib/utils";
 
 export function AnnouncementBar() {
+  const vapes = isVapesSectionPath(usePathname());
   return (
     <div className="bg-ink border-b border-white/10 text-white/85 text-center text-xs sm:text-[13px] tracking-wide py-2 px-4">
       <p className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 font-semibold">
         <Sparkles className="w-3.5 h-3.5 text-gold inline shrink-0" />
-        <span>
-          Cali Packs <span className="text-gold font-bold">£0.22</span> each
-          · min 25 · 50+ for £0.20
-        </span>
-        <span className="hidden sm:inline text-white/25">·</span>
-        <span>
-          Postage shown on each product
-        </span>
+        {vapes ? (
+          <span>
+            Vapes · postage <span className="text-gold font-bold">{formatPrice(DEFAULT_POSTAGE_GBP)}</span>, charged once · 18+ only
+          </span>
+        ) : (
+          <span>
+            Cali Packs <span className="text-gold font-bold">£0.22</span> each
+            · min 25 · 50+ for £0.20
+          </span>
+        )}
+        {vapes ? null : (
+          <>
+            <span className="hidden sm:inline text-white/25">·</span>
+            <span>
+              Postage shown on each product
+            </span>
+          </>
+        )}
         <span className="hidden sm:inline text-white/25">·</span>
         <a
           href={contactInfo.phoneHref}
@@ -32,6 +49,7 @@ export function AnnouncementBar() {
 }
 
 export function TrustBadges() {
+  const vapes = isVapesSectionPath(usePathname());
   const badges = [
     {
       icon: Truck,
@@ -45,8 +63,8 @@ export function TrustBadges() {
     },
     {
       icon: Package,
-      title: "£0.22 each",
-      desc: "50+ for £0.20 · min 25",
+      title: vapes ? `Postage ${formatPrice(DEFAULT_POSTAGE_GBP)}` : "£0.22 each",
+      desc: vapes ? "Charged once" : "50+ for £0.20 · min 25",
     },
     {
       icon: Headphones,

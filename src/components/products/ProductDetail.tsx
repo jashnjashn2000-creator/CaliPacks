@@ -22,6 +22,7 @@ import { CALI_PACK_DEAL_BULLET, ZIPPER_BOX_DEAL_BULLET, isGripSealZipperBox, pri
 import { useCart } from "@/context/CartContext";
 import { ProductTrustpilotBadge } from "@/components/layout/TrustpilotLink";
 import { FlavourConveyor } from "@/components/products/FlavourConveyor";
+import { VapeShippingNotes } from "@/components/products/VapeShipping";
 
 interface ProductPurchaseProps {
   product: Product;
@@ -75,7 +76,11 @@ export function ProductPurchase({ product, optionId, onOptionId }: ProductPurcha
           18+ only. Nicotine products are for customers aged 18 and over.
         </p>
       ) : null}
-      <p className="mb-6 text-xs font-semibold leading-relaxed text-graphite/70">{DELIVERY_NOTE}</p>
+      {product.categorySlug === "vapes" ? (
+        <VapeShippingNotes postageGbp={postage} />
+      ) : (
+        <p className="mb-6 text-xs font-semibold leading-relaxed text-graphite/70">{DELIVERY_NOTE}</p>
+      )}
 
       {options.length > 0 && (
         <div className="mb-6">

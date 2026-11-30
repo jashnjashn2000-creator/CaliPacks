@@ -2,9 +2,21 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ShopCatalogue } from "@/components/shop/ShopCatalogue";
 import { getCategoryBySlug, categories, categoryProductCount } from "@/data/categories";
+import { VAPE_POSTAGE_GBP, vapeProducts } from "@/data/vapes";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { productsForCategory } from "@/lib/catalogue";
 import { pageUrl } from "@/lib/site";
+import { DEFAULT_POSTAGE_GBP } from "@/lib/shipping";
+import { VAPE_LISTING_SLUGS } from "@/lib/vape-routes";
+
+const vapeSlugs = vapeProducts.map((product) => product.slug).sort().join("|");
+const listedSlugs = [...VAPE_LISTING_SLUGS].sort().join("|");
+if (vapeSlugs !== listedSlugs) {
+  throw new Error("Vape listing slugs are out of date in src/lib/vape-routes.ts");
+}
+if (VAPE_POSTAGE_GBP !== DEFAULT_POSTAGE_GBP) {
+  throw new Error("Vape postage must match the standard postage shown in the vapes section.");
+}
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
