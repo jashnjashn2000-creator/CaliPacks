@@ -2,7 +2,7 @@
  * Main photos for the Hayati flavour sets.
  *
  * Four (or five) flavour boxes, upright, in one straight row on pure white.
- * Same height, tops and bottoms aligned, a small even gap, no tilt or overlap.
+ * Same height, tops and bottoms aligned, an even gap, no tilt or overlap.
  *
  *   PHOTO_DIR=/path/to/hayati node scripts/make-vape-set-images.mjs
  *
@@ -22,7 +22,7 @@ if (!photoDir) {
 const CANVAS_W = 1600;
 const CANVAS_H = 1200;
 const MARGIN_X = 36;
-const GAP = 18;
+const GAP = 36;
 
 const SETS = [
   { out: "public/shop/vapes/pro-max-6000/set-corner-shop.webp", files: ["vapes/blackberry-raspberry.jpg", "vapes/banana-ice.jpg", "vapes/mad-blue.jpg", "vapes/strawberry-watermelon.jpg"] },
