@@ -1902,15 +1902,67 @@ export function getShopDisplayProducts(limit = 8): Product[] {
   return products.filter((p) => !latestIds.has(p.id)).slice(0, limit);
 }
 
+/**
+ * Homepage belt. Every Hayati set, one stash can, and a few bags.
+ * Two vapes, then a bag or the can, so the same type never runs long.
+ * 18 unique products. The conveyor copies this row to loop.
+ */
+function homepageConveyor(packs: Product[], shopStock: Product[]): Product[] {
+  const vapes = shopStock.filter((product) => product.categorySlug === "vapes");
+  const line = (rangeId: string, shift: number) => {
+    const sets = vapes.filter((product) => product.rangeId === rangeId);
+    if (!sets.length) return [];
+    const offset = shift % sets.length;
+    return [...sets.slice(offset), ...sets.slice(0, offset)];
+  };
+  // Each line is shifted so a collection is not next to the same flavours on another device.
+  const lines = [line("pro-max-6000", 0), line("pro-max-6000-pods", 2), line("pro-ultra-25000", 1)];
+  const mixed: Product[] = [];
+  const seen = new Set<string>();
+  const longest = Math.max(0, ...lines.map((sets) => sets.length));
+  for (let i = 0; i < longest; i++) {
+    for (const sets of lines) {
+      const product = sets[i];
+      if (!product || seen.has(product.id)) continue;
+      seen.add(product.id);
+      mixed.push(product);
+    }
+  }
+  for (const product of vapes) {
+    if (seen.has(product.id)) continue;
+    seen.add(product.id);
+    mixed.push(product);
+  }
+
+  // Packs 0–39 are already on the homepage. These three stay off those rows.
+  const beltPacks = packs.slice(60, 63);
+  const zipperBags = shopStock.filter((product) => product.categorySlug === "zipper-bags");
+  const grip = zipperBags.find((product) => product.tags.includes("grip-seal"));
+  const puff = zipperBags.find((product) => product.tags.includes("puff"));
+  const stashCan = shopStock.find(
+    (product) => product.categorySlug === "stash-cans" && product.tags.includes("stash-can-pack")
+  );
+  const breaks = [beltPacks[0], grip, beltPacks[1], stashCan, puff, beltPacks[2]].filter(
+    (product): product is Product => Boolean(product)
+  );
+
+  const conveyor: Product[] = [];
+  let breakIndex = 0;
+  for (let i = 0; i < mixed.length && conveyor.length < 18; i++) {
+    conveyor.push(mixed[i]);
+    if (i % 2 === 1 && breakIndex < breaks.length && conveyor.length < 18) {
+      conveyor.push(breaks[breakIndex]);
+      breakIndex += 1;
+    }
+  }
+  return conveyor;
+}
+
 /** Non-overlapping homepage sets so no pack photo appears twice above the fold. */
 export function getHomepageSections() {
   const packs = products.filter((p) => p.categorySlug === "cali-packs");
   const shopStock = products.filter((p) => p.categorySlug !== "cali-packs");
-  // Two shop-floor items, then one Cali Pack, so the belt keeps changing pace visually.
-  const beltPacks = packs.slice(60, 70);
-  const conveyor = shopStock.flatMap((item, i) =>
-    i % 2 === 1 && beltPacks[(i - 1) / 2] ? [item, beltPacks[(i - 1) / 2]] : [item]
-  ).slice(0, 14); // 14 unique items (28 images with the loop copy) keeps the homepage light.
+  const conveyor = homepageConveyor(packs, shopStock);
   return {
     latest: packs.slice(0, 8),
     more: packs.slice(8, 16),
