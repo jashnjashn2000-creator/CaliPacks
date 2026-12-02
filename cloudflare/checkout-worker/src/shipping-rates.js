@@ -28,6 +28,11 @@
  * It is not summed across lines. Quantity does not multiply a non-pack postage.
  * If every item is free delivery, postage is £0.
  *
+ * Hayati vapes: a single is postage £3.10. A box is postage £3.99.
+ * Those figures are stored on each catalogue line. Highest-once then
+ * means singles stay £3.10, and any box in the order makes postage £3.99
+ * unless another item's postage is higher.
+ *
  * After a postage or price change: rebuild the website AND redeploy the worker
  * (cd cloudflare/checkout-worker && npx wrangler deploy). Do not deploy from CI
  * unless that is explicitly requested.
@@ -35,6 +40,12 @@
 
 /** Fallback postage for any product that does not set its own. £3.99. */
 export const DEFAULT_POSTAGE_PENCE = 399;
+
+/** Hayati vape single. £3.10. A box in the order uses the higher box rate. */
+export const VAPE_EACH_POSTAGE_PENCE = 310;
+
+/** Hayati vape box. £3.99. Charged once, as the highest postage, if a box is in the order. */
+export const VAPE_BOX_POSTAGE_PENCE = 399;
 
 /** Cali Pack postage bands, in pence. Up to and including this many packs is the lower rate. */
 export const CALI_PACK_POSTAGE_MAX_QTY = 200;
@@ -107,7 +118,7 @@ export const DELIVERY_SERVICE = "Evri tracked delivery";
 
 /** Shown beside the postage total. Postage is not calculated from weight. */
 export const POSTAGE_RULE =
-  "Cali Packs are postage £2.99 up to 200 packs in the order, and £3.50 over 200 packs. Stash can packs of 10 are postage £2.99, or £3.99 if you order 5 or more packs. Ice cream cup cans are postage £2.99 up to 40 cups, and £3.50 above 40. Every other product shows its own UK postage, or free UK delivery. When you order several items you pay the highest postage once. If every item includes free delivery, postage is £0.";
+  "Cali Packs are postage £2.99 up to 200 packs in the order, and £3.50 over 200 packs. Stash can packs of 10 are postage £2.99, or £3.99 if you order 5 or more packs. Ice cream cup cans are postage £2.99 up to 40 cups, and £3.50 above 40. Hayati vapes are postage £3.10 each. Postage is £3.99 when the order includes a vape box. Every other product shows its own UK postage, or free UK delivery. When you order several items you pay the highest postage once. If every item includes free delivery, postage is £0.";
 
 /**
  * Postage in pence for one non-pack line. Missing or non-numeric values use the default.

@@ -25,7 +25,7 @@ import { useCart } from "@/context/CartContext";
 import { ProductTrustpilotBadge } from "@/components/layout/TrustpilotLink";
 import { FlavourConveyor } from "@/components/products/FlavourConveyor";
 import { VapeShippingNotes } from "@/components/products/VapeShipping";
-import { vapeRangeMates } from "@/data/vapes";
+import { VAPE_BOX_POSTAGE_GBP, VAPE_EACH_POSTAGE_GBP, vapeRangeMates } from "@/data/vapes";
 
 interface ProductPurchaseProps {
   product: Product;
@@ -80,7 +80,7 @@ export function ProductPurchase({ product, optionId, onOptionId }: ProductPurcha
         </p>
       ) : null}
       {product.categorySlug === "vapes" ? (
-        <VapeShippingNotes postageGbp={postage} />
+        <VapeShippingNotes eachGbp={VAPE_EACH_POSTAGE_GBP} boxGbp={VAPE_BOX_POSTAGE_GBP} />
       ) : (
         <p className="mb-6 text-xs font-semibold leading-relaxed text-graphite/70">{DELIVERY_NOTE}</p>
       )}

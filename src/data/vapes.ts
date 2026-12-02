@@ -1,9 +1,9 @@
 import type { Product, ProductFlavour, ProductOption } from "@/types";
 
 /**
- * Hayati listings. Each device line is split into colour-matched collections
- * of four flavours (the Pro Ultra citrus set has five). The main photo is the
- * fanned set. Each flavour photo is still the variation image.
+ * Hayati listings. Each device line is split into mixed-colour sets of four
+ * flavours (one Pro Ultra set has five). The main photo is those boxes in a
+ * straight row. Each flavour photo is still the variation image.
  *
  * Box size: set a number in VAPE_BOX_QUANTITIES when you know how many
  * pieces are in a box. Leave it null and the button says "Box".
@@ -11,14 +11,14 @@ import type { Product, ProductFlavour, ProductOption } from "@/types";
  * worker. The button, the basket line and the bullets change to "Box of 10".
  * This object is the only place that number is set.
  *
- * Postage is the standard rate for shop items that are not Cali Packs,
- * stash-can packs or ice cream cups: £3.99 on the product. The basket
- * pays the highest postage once. See shipping-rates.js.
+ * Postage is £3.10 on a single. It is £3.99 when the order includes a box.
+ * The basket pays the highest postage once. See shipping-rates.js.
  *
  * A price or product-id change is not live at checkout until the worker
  * is redeployed. `npm run build` rewrites the worker catalog.
  */
-export const VAPE_POSTAGE_GBP = 3.99;
+export const VAPE_EACH_POSTAGE_GBP = 3.1;
+export const VAPE_BOX_POSTAGE_GBP = 3.99;
 
 export const VAPE_BOX_QUANTITIES: {
   proMax6000: number | null;
@@ -45,7 +45,7 @@ interface CollectionSpec {
   image: string;
   /** Title after the en dash, e.g. "Blue Razz Collection". */
   collection: string;
-  /** Flavour slugs, left to right, matching the fanned photo. */
+  /** Flavour slugs, left to right, matching the row photo. */
   flavours: string[];
 }
 
@@ -69,36 +69,31 @@ const PRO_MAX_FLAVOURS: FlavourSpec[] = [
   { slug: "mr-blue", name: "Mr Blue" },
 ];
 
-/** Blues together, then pinks and reds, then yellows, then a bright mix. */
+/** Contrasting colours in each set: a red, a yellow or green, a blue, and a fourth that is different again. */
 const PRO_MAX_COLLECTIONS: CollectionSpec[] = [
   {
-    key: "bluerazz",
-    image: "set-blue-razz",
-    collection: "Blue Razz Collection",
-    flavours: ["mad-blue", "blue-sour-raspberry", "blueberry-raspberry", "blue-razz-gb"],
+    key: "corner",
+    image: "set-corner-shop",
+    collection: "Corner Shop",
+    flavours: ["blackberry-raspberry", "banana-ice", "mad-blue", "strawberry-watermelon"],
   },
   {
-    key: "berry",
-    image: "set-berry",
-    collection: "Berry Collection",
-    flavours: [
-      "strawberry-watermelon",
-      "strawberry-raspberry-ice",
-      "strawberry-raspberry-cherry",
-      "blackberry-raspberry",
-    ],
+    key: "market",
+    image: "set-market",
+    collection: "Market",
+    flavours: ["strawberry-raspberry-cherry", "lemon-and-lime", "blue-sour-raspberry", "juicy-peach"],
   },
   {
-    key: "citrus",
-    image: "set-citrus",
-    collection: "Citrus Collection",
-    flavours: ["lemon-and-lime", "banana-ice", "pink-lemonade", "juicy-peach"],
+    key: "sorbet",
+    image: "set-sorbet",
+    collection: "Sorbet",
+    flavours: ["strawberry-raspberry-ice", "pink-lemonade", "mr-blue", "summer-dream"],
   },
   {
-    key: "summer",
-    image: "set-summer-dream",
-    collection: "Summer Dream Collection",
-    flavours: ["mr-blue", "blue-razz-pineapple", "berry-lemonade", "summer-dream"],
+    key: "electric",
+    image: "set-electric",
+    collection: "Electric",
+    flavours: ["berry-lemonade", "blue-razz-pineapple", "blueberry-raspberry", "blue-razz-gb"],
   },
 ];
 
@@ -124,38 +119,34 @@ const PRO_ULTRA_FLAVOURS: FlavourSpec[] = [
 
 const PRO_ULTRA_COLLECTIONS: CollectionSpec[] = [
   {
-    key: "mrblue",
-    image: "set-mr-blue",
-    collection: "Mr Blue Collection",
-    flavours: ["mr-blue", "blueberry-raspberry-mr-blue", "blue-sour-raspberry", "blue-razz-gb"],
+    key: "pick",
+    image: "set-pick-and-mix",
+    collection: "Pick & Mix",
+    flavours: ["cherry-berry", "lemon-and-lime", "mr-blue", "grape-gb-strawberry-gb"],
   },
   {
-    key: "pink",
-    image: "set-berry-pink",
-    collection: "Berry Pink Collection",
+    key: "street",
+    image: "set-high-street",
+    collection: "High Street",
+    flavours: ["strawberry-ice-strawberry-raspberry-ice", "fresh-mint", "blue-sour-raspberry", "mango-peach-pineapple"],
+  },
+  {
+    key: "fair",
+    image: "set-fairground",
+    collection: "Fairground",
+    flavours: ["blueberry-hbubba-watermelon-hbubba", "cola-ice", "blueberry-raspberry-mr-blue", "strawberry-watermelon"],
+  },
+  {
+    key: "twist",
+    image: "set-twist",
+    collection: "Twist",
     flavours: [
+      "fruit-twist",
       "grape-gb-blue-razz-gb",
-      "grape-gb-strawberry-gb",
-      "cherry-berry",
       "blue-razz-cherry-blue-razz-gb",
-    ],
-  },
-  {
-    key: "splash",
-    image: "set-berry-splash",
-    collection: "Berry Splash Collection",
-    flavours: [
       "lemon-and-lime-summer-dream",
-      "strawberry-watermelon",
-      "blueberry-hbubba-watermelon-hbubba",
-      "strawberry-ice-strawberry-raspberry-ice",
+      "blue-razz-gb",
     ],
-  },
-  {
-    key: "citrus",
-    image: "set-citrus",
-    collection: "Citrus Collection",
-    flavours: ["fresh-mint", "lemon-and-lime", "fruit-twist", "mango-peach-pineapple", "cola-ice"],
   },
 ];
 
@@ -225,7 +216,7 @@ function listing(args: {
         label,
         name: `${args.name} — ${flavour.name} — ${label}`,
         price: pack === "each" ? args.eachPrice : args.boxPrice,
-        postage: VAPE_POSTAGE_GBP,
+        postage: pack === "each" ? VAPE_EACH_POSTAGE_GBP : VAPE_BOX_POSTAGE_GBP,
         sku: `SC-${args.skuLine}-${flavour.slug.toUpperCase()}-${pack === "each" ? "EACH" : "BOX"}`,
         images: [flavour.image],
         flavourSlug: flavour.slug,
@@ -242,7 +233,7 @@ function listing(args: {
     description: args.bullets.join("\n"),
     shortDescription: args.shortDescription,
     price: args.eachPrice,
-    postage: VAPE_POSTAGE_GBP,
+    postage: VAPE_EACH_POSTAGE_GBP,
     categoryId: "vapes",
     categorySlug: "vapes",
     image: args.setImage,
@@ -305,7 +296,8 @@ function lineListings(args: {
         `Flavours: ${names}`,
         priceLine(args.eachPrice, args.boxPrice, args.unitsPerBox),
         ...boxOnly.map((flavourName) => `${flavourName} is sold as a box only`),
-        `Postage ${gbp(VAPE_POSTAGE_GBP)}`,
+        `Postage ${gbp(VAPE_EACH_POSTAGE_GBP)} on a single`,
+        `Postage ${gbp(VAPE_BOX_POSTAGE_GBP)} when the order includes a box`,
         AGE_LINE,
       ],
     });

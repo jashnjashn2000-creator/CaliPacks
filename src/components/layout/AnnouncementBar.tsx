@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { Truck, Shield, Headphones, Package, Sparkles, Phone } from "lucide-react";
 import { contactInfo } from "@/data/social";
 import { isVapesSectionPath } from "@/lib/vape-routes";
-import { DEFAULT_POSTAGE_GBP } from "@/lib/shipping";
+import { VAPE_BOX_POSTAGE_GBP, VAPE_EACH_POSTAGE_GBP } from "@/data/vapes";
 import { formatPrice } from "@/lib/utils";
 
 export function AnnouncementBar() {
@@ -16,7 +16,7 @@ export function AnnouncementBar() {
         <Sparkles className="w-3.5 h-3.5 text-gold inline shrink-0" />
         {vapes ? (
           <span>
-            Vapes · postage <span className="text-gold font-bold">{formatPrice(DEFAULT_POSTAGE_GBP)}</span>, charged once · 18+ only
+            Vapes · postage <span className="text-gold font-bold">{formatPrice(VAPE_EACH_POSTAGE_GBP)}</span>, or {formatPrice(VAPE_BOX_POSTAGE_GBP)} with a box · 18+ only
           </span>
         ) : (
           <span>
@@ -63,8 +63,8 @@ export function TrustBadges() {
     },
     {
       icon: Package,
-      title: vapes ? `Postage ${formatPrice(DEFAULT_POSTAGE_GBP)}` : "£0.22 each",
-      desc: vapes ? "Charged once" : "50+ for £0.20 · min 25",
+      title: vapes ? `Postage ${formatPrice(VAPE_EACH_POSTAGE_GBP)}` : "£0.22 each",
+      desc: vapes ? `${formatPrice(VAPE_BOX_POSTAGE_GBP)} with a box` : "50+ for £0.20 · min 25",
     },
     {
       icon: Headphones,
