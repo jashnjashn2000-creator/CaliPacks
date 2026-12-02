@@ -16,11 +16,11 @@ export const categories: Category[] = [
     id: "vapes",
     name: "Vapes",
     slug: "vapes",
-    tagline: "From £5.99 · postage £3.99 · 18+",
+    tagline: "From £5.99 · singles £3.10 · 18+",
     description:
-      "Hayati Pro Max+ 6000 and Pro Ultra+ 25000, 20mg. Sold each or by the box. Postage £3.99. 18+ only.",
-    image: "/shop/vapes/pro-max-6000/banana-ice.webp",
-    productCount: 3,
+      "Hayati Pro Max+ 6000 and Pro Ultra+ 25000, 20mg, in mixed flavour sets. Sold each or by the box. Postage £3.10 on a single, or £3.99 when the order includes a box. 18+ only.",
+    image: "/shop/vapes/pro-max-6000/set-corner-shop.webp",
+    productCount: 12,
   },
   {
     id: "stash-cans",

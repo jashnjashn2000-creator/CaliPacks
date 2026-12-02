@@ -72,7 +72,7 @@ export function packOfferText(product: { price: number; bulkPrice?: number; bulk
 
 export function productUnit(product: Product) {
   if (isCaliPack(product) || isStashCanPack(product) || isIceCup(product)) return "per pack";
-  if ((product.tags || []).includes("per-box")) return "per box";
+  if (product.pack === "box" || (product.tags || []).includes("per-box")) return "per box";
   return "each";
 }
 
@@ -155,6 +155,7 @@ export function flattenOption(product: Product, option: ProductOption): Product 
     images,
     options: undefined,
     flavours: undefined,
+    pack: option.pack,
   };
 }
 

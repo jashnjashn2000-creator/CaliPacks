@@ -88,7 +88,8 @@ export function TermsContent() {
         including 200 packs, and £3.50 when it contains more than 200 packs. That rate uses the total
         number of Cali Packs in the order. Stash can packs of 10 are postage £2.99, or £3.99 if the order
         contains 5 or more of those packs. Ice cream cup cans are postage £2.99 up to 40 cups in the
-        order, and £3.50 above 40. Bag-only orders can choose next working day (usually) instead of
+        order, and £3.50 above 40. Hayati vapes are postage £3.10 on a single. Postage is £3.99 when the
+        order includes a vape box. Bag-only orders can choose next working day (usually) instead of
         standard postage: £4.99 up to 200 bags, £5.99 for 201–600 bags, £7.50 over 600 bags. The cut-off is 10am,
         Monday to Friday. It is not a guaranteed next-day service, and it is not available if the
         basket includes other products. When you order several items you pay the{" "}

@@ -662,28 +662,40 @@ assert.equal(mixedZip.totals.subtotalPence, 2619);
 assert.equal(mixedZip.totals.shippingPence, 0);
 assert.equal(mixedZip.priced.zipperSavingPence, 819 + 919 + 1019 - 2619);
 
-expectSku("vape-max6000-mr-blue-each", 799, 399, /Mr Blue — Each/);
-expectSku("vape-max6000-mr-blue-box", 3199, 399, /Mr Blue — Box/);
-expectSku("vape-maxpods-banana-ice-each", 599, 399, /Banana Ice — Each/);
-expectSku("vape-maxpods-banana-ice-box", 2599, 399, /Banana Ice — Box/);
-expectSku("vape-ultra25000-mr-blue-each", 1999, 399, /Mr Blue — Each/);
-expectSku("vape-ultra25000-mr-blue-box", 5199, 399, /Mr Blue — Box/);
-expectSku("vape-ultra25000-fresh-mint-box", 5199, 399, /Fresh Mint — Box/);
-assert.equal(PRODUCT_CATALOG["vape-ultra25000-fresh-mint-each"], undefined);
-assert.equal(PRODUCT_CATALOG["vape-ultra25000-blueberry-raspberry-mr-blue-each"].name.includes("Blueberry Raspberry / Mr Blue"), true);
-assert.equal(PRODUCT_CATALOG["vape-ultra25000-blueberry-hbubba-watermelon-hbubba-each"].name.includes("Blueberry H'Bubba / Watermelon H'Bubba"), true);
+expectSku("vape-max6000-sorbet-mr-blue-each", 799, 310, /Mr Blue — Each/);
+expectSku("vape-max6000-sorbet-mr-blue-box", 3199, 399, /Mr Blue — Box/);
+expectSku("vape-maxpods-corner-banana-ice-each", 599, 310, /Banana Ice — Each/);
+expectSku("vape-maxpods-corner-banana-ice-box", 2599, 399, /Banana Ice — Box/);
+expectSku("vape-ultra25000-pick-mr-blue-each", 1199, 310, /Mr Blue — Each/);
+expectSku("vape-ultra25000-pick-mr-blue-box", 5199, 399, /Mr Blue — Box/);
+expectSku("vape-ultra25000-street-fresh-mint-box", 5199, 399, /Fresh Mint — Box/);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-street-fresh-mint-each"], undefined);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-blueberry-raspberry-mr-blue-each"].name.includes("Blueberry Raspberry / Mr Blue"), true);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-blueberry-hbubba-watermelon-hbubba-each"].name.includes("Blueberry H'Bubba / Watermelon H'Bubba"), true);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-cola-ice-each"].pricePence, 1199);
+assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-cola-ice-box"].pricePence, 5199);
 
-const tamperedVape = buildTotals([{ productId: "vape-max6000-mr-blue-each", quantity: 1, unitPrice: 0.01 }]);
+const tamperedVape = buildTotals([{ productId: "vape-max6000-sorbet-mr-blue-each", quantity: 1, unitPrice: 0.01 }]);
 assert.equal(tamperedVape.lines[0].unitPence, 799);
-assert.equal(tamperedVape.shippingPence, 399);
-assert.equal(tamperedVape.totalPence, 799 + 399);
+assert.equal(tamperedVape.shippingPence, 310);
+assert.equal(tamperedVape.totalPence, 799 + 310);
 
-const threePodBoxes = buildTotals([{ productId: "vape-maxpods-banana-ice-box", quantity: 3 }]);
+const threeSingles = buildTotals([{ productId: "vape-max6000-sorbet-mr-blue-each", quantity: 3 }]);
+assert.equal(threeSingles.subtotalPence, 799 * 3);
+assert.equal(threeSingles.shippingPence, 310);
+
+const singlePlusBox = buildTotals([
+  { productId: "vape-max6000-sorbet-mr-blue-each", quantity: 2 },
+  { productId: "vape-maxpods-corner-banana-ice-box", quantity: 1 },
+]);
+assert.equal(singlePlusBox.shippingPence, 399);
+
+const threePodBoxes = buildTotals([{ productId: "vape-maxpods-corner-banana-ice-box", quantity: 3 }]);
 assert.equal(threePodBoxes.subtotalPence, 2599 * 3);
 assert.equal(threePodBoxes.shippingPence, 399);
 
 const vapeWithFreeItem = buildTotals([
-  { productId: "vape-ultra25000-fresh-mint-box", quantity: 1 },
+  { productId: "vape-ultra25000-street-fresh-mint-box", quantity: 1 },
   { productId: "shop-gold-grinder", quantity: 1 },
 ]);
 assert.equal(vapeWithFreeItem.lines[0].unitPence, 5199);
@@ -694,7 +706,23 @@ assert.throws(
   /no longer available/
 );
 assert.throws(
-  () => buildTotals([{ productId: "vape-max6000-mr-blue-each", quantity: 1 }], "nextday"),
+  () => buildTotals([{ productId: "vape-ultra25000-street-fresh-mint-each", quantity: 1 }]),
+  /no longer available/
+);
+assert.throws(
+  () => buildTotals([{ productId: "vape-max6000-summer-mr-blue-each", quantity: 1 }]),
+  /no longer available/
+);
+assert.throws(
+  () => buildTotals([{ productId: "vape-max6000-mr-blue-each", quantity: 1 }]),
+  /no longer available/
+);
+assert.throws(
+  () => buildTotals([{ productId: "vape-ultra25000-mr-blue-each", quantity: 1 }]),
+  /no longer available/
+);
+assert.throws(
+  () => buildTotals([{ productId: "vape-max6000-sorbet-mr-blue-each", quantity: 1 }], "nextday"),
   /bag/
 );
 

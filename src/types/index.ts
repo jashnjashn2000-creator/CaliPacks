@@ -67,6 +67,10 @@ export interface Product {
   options?: ProductOption[];
   /** Flavour photos. The product page shows these in a strip under the main photo. */
   flavours?: ProductFlavour[];
+  /** Hayati line shared by a set of collection listings, e.g. "pro-max-6000". */
+  rangeId?: string;
+  /** Short collection title, e.g. "Blue Razz Collection". */
+  collectionName?: string;
   /** Show the saving as "Save £X" against originalPrice, instead of a percent. */
   saveAsAmount?: boolean;
   categoryId: string;
@@ -79,6 +83,8 @@ export interface Product {
   isFeatured?: boolean;
   minOrder?: number;
   sku: string;
+  /** Set on a cart line that is one Each or Box choice. */
+  pack?: "each" | "box";
   /**
    * Hide this product from customers without deleting it.
    * Hidden products stay in this file and keep their photos.
