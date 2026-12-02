@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Minus, Plus, ShoppingBag, Check } from "lucide-react";
 import { Product } from "@/types";
 import { formatPrice } from "@/lib/utils";
@@ -16,6 +17,7 @@ import {
   productUnit,
   savingAmountGbp,
   savingPercent,
+  thumbSrc,
 } from "@/lib/product";
 import { DELIVERY_NOTE, caliPackPostageLabel, iceCupPostageLabel, nextDayDeliveryFromLine, nextDayPostageTiers, postageLabel, productPostageGbp, standardBagPostageTiers, standardDeliveryFromLine, stashCanPostageLabel } from "@/lib/shipping";
 import { CALI_PACK_DEAL_BULLET, ZIPPER_BOX_DEAL_BULLET, isGripSealZipperBox, priceCartItems, projectAdd } from "@/lib/pricing";
@@ -23,6 +25,7 @@ import { useCart } from "@/context/CartContext";
 import { ProductTrustpilotBadge } from "@/components/layout/TrustpilotLink";
 import { FlavourConveyor } from "@/components/products/FlavourConveyor";
 import { VapeShippingNotes } from "@/components/products/VapeShipping";
+import { vapeRangeMates } from "@/data/vapes";
 
 interface ProductPurchaseProps {
   product: Product;
@@ -272,33 +275,68 @@ interface ProductColumnsProps {
 export function ProductColumns({ product, children }: ProductColumnsProps) {
   const options = product.options ?? [];
   const flavours = product.flavours ?? [];
-  const [optionId, setOptionId] = useState(options[0]?.id ?? product.id);
+  const starter = options.find((option) => option.pack === "each") ?? options[0];
+  const [optionId, setOptionId] = useState(starter?.id ?? product.id);
   const selected = options.find((option) => option.id === optionId) ?? options[0];
-  const galleryImages = selected?.images?.length
-    ? selected.images
-    : product.images.length
-      ? product.images
-      : [product.image];
+  const flavourImages = flavours.map((flavour) => flavour.image);
+  const setHero = Boolean(product.image && flavourImages.length > 1 && !flavourImages.includes(product.image));
+  const galleryImages = setHero
+    ? [product.image, ...flavourImages]
+    : selected?.images?.length
+      ? selected.images
+      : product.images.length
+        ? product.images
+        : [product.image];
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const safeIndex = galleryImages[galleryIndex] ? galleryIndex : 0;
+
+  useEffect(() => {
+    if (!setHero) setGalleryIndex(0);
+  }, [setHero, selected?.id]);
   const galleryProduct: Product = {
     ...product,
     name: selected?.flavourName ? `${product.name}, ${selected.flavourName}` : product.name,
-    image: galleryImages[0] || product.image,
+    image: galleryImages[safeIndex] || product.image,
     images: galleryImages,
   };
 
-  function selectFlavour(slug: string) {
+  function chooseFlavour(slug: string, nextGallery?: number) {
     const flavour = flavours.find((item) => item.slug === slug);
-    const pack = flavour?.boxOnly ? "box" : selected?.pack === "box" ? "box" : "each";
+    const leavingBoxOnly = Boolean(flavours.find((item) => item.slug === selected?.flavourSlug)?.boxOnly);
+    const pack = flavour?.boxOnly ? "box" : !leavingBoxOnly && selected?.pack === "box" ? "box" : "each";
     const next =
       options.find((option) => option.flavourSlug === slug && option.pack === pack) ??
       options.find((option) => option.flavourSlug === slug);
     if (next) setOptionId(next.id);
+    if (nextGallery != null) {
+      setGalleryIndex(nextGallery);
+      return;
+    }
+    if (setHero && flavour) {
+      const index = galleryImages.indexOf(flavour.image);
+      if (index >= 0) setGalleryIndex(index);
+    }
   }
+
+  function onGalleryIndex(index: number) {
+    setGalleryIndex(index);
+    if (!setHero) return;
+    const flavour = flavours.find((item) => item.image === galleryImages[index]);
+    if (!flavour || flavour.slug === selected?.flavourSlug) return;
+    chooseFlavour(flavour.slug, index);
+  }
+
+  const mates = vapeRangeMates(product);
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16">
       <div className="min-w-0">
-        <ProductGallery key={galleryImages.join("|")} product={galleryProduct} />
+        <ProductGallery
+          key={galleryImages.join("|")}
+          product={galleryProduct}
+          activeIndex={safeIndex}
+          onIndex={onGalleryIndex}
+        />
         {flavours.length > 1 ? (
           <FlavourConveyor
             items={flavours.map((flavour) => ({
@@ -307,9 +345,10 @@ export function ProductColumns({ product, children }: ProductColumnsProps) {
               image: flavour.image,
             }))}
             selectedId={selected?.flavourSlug ?? flavours[0].slug}
-            onSelect={selectFlavour}
+            onSelect={(slug) => chooseFlavour(slug)}
           />
         ) : null}
+        {mates.length > 0 ? <VapeRangeLinks mates={mates} /> : null}
       </div>
       <div className="min-w-0">
         {product.isNew && (
@@ -329,21 +368,33 @@ export function ProductColumns({ product, children }: ProductColumnsProps) {
 
 interface ProductGalleryProps {
   product: Product;
+  activeIndex?: number;
+  onIndex?: (index: number) => void;
 }
 
-export function ProductGallery({ product }: ProductGalleryProps) {
-  const [activeImage, setActiveImage] = useState(0);
+export function ProductGallery({ product, activeIndex = 0, onIndex }: ProductGalleryProps) {
+  const [activeImage, setActiveImage] = useState(activeIndex);
   const images = Array.from(
     new Set(
       (product.images.length > 0 ? product.images : [product.image]).filter(Boolean)
     )
   );
+  const shown = images[activeImage] ? activeImage : 0;
+
+  useEffect(() => {
+    setActiveImage(activeIndex);
+  }, [activeIndex]);
+
+  function choose(index: number) {
+    setActiveImage(index);
+    onIndex?.(index);
+  }
 
   return (
     <div className="space-y-4">
         <div className="relative aspect-square rounded-2xl overflow-hidden bg-white ring-1 ring-black/5 shadow-[0_10px_30px_rgba(5,31,32,0.06)]">
         <Image
-          src={images[activeImage]}
+          src={images[shown]}
           alt={product.name}
           fill
           sizes="(max-width: 1024px) 100vw, 480px"
@@ -353,13 +404,14 @@ export function ProductGallery({ product }: ProductGalleryProps) {
         />
       </div>
       {images.length > 1 && (
-        <div className="flex gap-3">
+        <div className="flex flex-wrap gap-3">
           {images.map((img, i) => (
             <button
-              key={i}
-              onClick={() => setActiveImage(i)}
-              className={`relative w-20 h-20 rounded-lg overflow-hidden bg-white border-2 transition-colors ${
-                i === activeImage ? "border-gold" : "border-black/5"
+              key={img}
+              type="button"
+              onClick={() => choose(i)}
+              className={`relative h-20 w-20 rounded-lg overflow-hidden bg-white border-2 transition-colors ${
+                i === shown ? "border-gold" : "border-black/5"
               }`}
             >
               <Image src={img} alt="" fill sizes="80px" quality={70} loading="lazy" className="object-contain p-1" />
@@ -367,6 +419,40 @@ export function ProductGallery({ product }: ProductGalleryProps) {
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+/** Links to the other collections in this Hayati line. The conveyor stays on this listing's flavours. */
+function VapeRangeLinks({ mates }: { mates: Product[] }) {
+  return (
+    <div className="mt-4">
+      <p className="mb-2 text-sm font-semibold text-ink">More in this range</p>
+      <ul className="grid grid-cols-3 gap-2">
+        {mates.map((item) => (
+          <li key={item.slug}>
+            <Link
+              href={`/product/${item.slug}`}
+              className="block rounded-2xl bg-white p-1.5 text-center ring-1 ring-black/10 transition hover:ring-ink/30"
+            >
+              <span className="relative block aspect-square overflow-hidden rounded-xl bg-white">
+                <Image
+                  src={thumbSrc(item.image)}
+                  alt=""
+                  fill
+                  sizes="120px"
+                  quality={72}
+                  loading="lazy"
+                  className="object-contain p-1"
+                />
+              </span>
+              <span className="mt-1.5 block min-h-[2.2rem] text-[11px] font-semibold leading-tight text-ink">
+                {item.collectionName ?? item.name}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

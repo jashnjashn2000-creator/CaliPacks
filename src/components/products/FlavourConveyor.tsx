@@ -206,6 +206,15 @@ export function FlavourConveyor({
 
   if (items.length === 0) return null;
 
+  if (items.length <= 6) {
+    return (
+      <div className="mt-4">
+        <p className="mb-2 text-sm font-semibold text-ink">{label}</p>
+        <div className="overflow-x-auto">{renderList(false)}</div>
+      </div>
+    );
+  }
+
   return (
     <div className="mt-4">
       <p className="mb-2 text-sm font-semibold text-ink">{label}</p>

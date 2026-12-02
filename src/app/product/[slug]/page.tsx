@@ -20,6 +20,18 @@ interface ProductPageProps {
 
 /** The old Glass Nerds beaker is no longer sold. Medium Nerds bongs replace it. */
 const RETIRED_PRODUCTS: Record<string, { href: string; message: string }> = {
+  "hayati-pro-max-6000": {
+    href: "/shop/vapes/",
+    message: "This Hayati listing is now split into flavour collections. Taking you to Vapes…",
+  },
+  "hayati-pro-max-6000-refill-pods": {
+    href: "/shop/vapes/",
+    message: "These refill pods are now split into flavour collections. Taking you to Vapes…",
+  },
+  "hayati-pro-ultra-25000": {
+    href: "/shop/vapes/",
+    message: "This Hayati listing is now split into flavour collections. Taking you to Vapes…",
+  },
   "gummy-cluster-beaker": {
     href: "/shop/medium-bongs/",
     message: "This Nerds beaker has been replaced by the Medium Nerds bongs. Taking you there…",
@@ -104,6 +116,11 @@ export default async function ProductPage({ params }: ProductPageProps) {
   const parent = category?.parentSlug ? getCategoryBySlug(category.parentSlug) : undefined;
   const related = products
     .filter((p) => p.categorySlug === product.categorySlug && p.id !== product.id)
+    .sort((a, b) => {
+      const aSame = product.rangeId && a.rangeId === product.rangeId ? 0 : 1;
+      const bSame = product.rangeId && b.rangeId === product.rangeId ? 0 : 1;
+      return aSame - bSame;
+    })
     .slice(0, 4);
 
   return (
