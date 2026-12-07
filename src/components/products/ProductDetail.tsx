@@ -45,6 +45,22 @@ export function ProductPurchase({ product, optionId, onOptionId }: ProductPurcha
   const selected = options.find((o) => o.id === currentOptionId) ?? options[0];
   const selling = selected ? flattenOption(product, selected) : product;
   const postage = productPostageGbp(selling);
+  const flavourChoices = selected?.flavourSlug
+    ? options.filter((option) => option.flavourSlug === selected.flavourSlug)
+    : options;
+  const boxOnlyFlavour = Boolean(
+    product.flavours?.find((flavour) => flavour.slug === selected?.flavourSlug)?.boxOnly
+  );
+  const boxChoiceLabel = flavourChoices.find((option) => option.pack === "box")?.label;
+  const choiceHeading = selected?.flavourSlug
+    ? boxOnlyFlavour
+      ? boxChoiceLabel === "Box of 10"
+        ? "Box of 10 only"
+        : "Box only"
+      : "Each or box"
+    : (product.tags || []).includes("colour-options")
+      ? "Choose a colour"
+      : "Choose an option";
 
   return (
     <div>
@@ -90,21 +106,12 @@ export function ProductPurchase({ product, optionId, onOptionId }: ProductPurcha
           {selected?.flavourName ? (
             <p className="mb-2 text-sm font-semibold text-ink">Flavour: {selected.flavourName}</p>
           ) : null}
-          {product.flavours?.find((flavour) => flavour.slug === selected?.flavourSlug)?.boxOnly ? (
+          {boxOnlyFlavour && boxChoiceLabel !== "Box of 10" ? (
             <p className="mb-2 text-sm font-semibold text-ink">This flavour is sold as a box only.</p>
           ) : null}
-          <p className="mb-2 text-sm font-semibold text-ink">
-            {selected?.flavourSlug
-              ? "Each or box"
-              : (product.tags || []).includes("colour-options")
-                ? "Choose a colour"
-                : "Choose an option"}
-          </p>
+          <p className="mb-2 text-sm font-semibold text-ink">{choiceHeading}</p>
           <div className="grid gap-2 sm:grid-cols-2">
-            {(selected?.flavourSlug
-              ? options.filter((option) => option.flavourSlug === selected.flavourSlug)
-              : options
-            ).map((option) => {
+            {flavourChoices.map((option) => {
               const active = option.id === selling.id;
               return (
                 <button

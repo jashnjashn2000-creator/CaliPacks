@@ -670,6 +670,14 @@ expectSku("vape-ultra25000-pick-mr-blue-each", 1199, 310, /Mr Blue — Each/);
 expectSku("vape-ultra25000-pick-mr-blue-box", 5199, 399, /Mr Blue — Box/);
 expectSku("vape-ultra25000-street-fresh-mint-box", 5199, 399, /Fresh Mint — Box/);
 assert.equal(PRODUCT_CATALOG["vape-ultra25000-street-fresh-mint-each"], undefined);
+expectSku("vape-salt10-orchard-mr-blue-box", 1899, 399, /Mr Blue — Box of 10/);
+expectSku("vape-salt10-carnival-blue-razz-gb-box", 1899, 399, /Blue Razz Gummy Bear — Box of 10/);
+expectSku("vape-salt10-picnic-cola-ice-box", 1899, 399, /Cola Ice — Box of 10/);
+expectSku("vape-salt10-tropic-strawberry-raspberry-ice-box", 1899, 399, /Strawberry Raspberry Ice — Box of 10/);
+assert.match(PRODUCT_CATALOG["vape-salt10-orchard-mr-blue-box"].name, /10mg/);
+assert.match(PRODUCT_CATALOG["vape-salt10-orchard-mr-blue-box"].name, /Box of 10/);
+assert.equal(PRODUCT_CATALOG["vape-salt10-orchard-mr-blue-each"], undefined);
+assert.equal(PRODUCT_CATALOG["vape-salt10-carnival-blue-razz-gb-each"], undefined);
 assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-blueberry-raspberry-mr-blue-each"].name.includes("Blueberry Raspberry / Mr Blue"), true);
 assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-blueberry-hbubba-watermelon-hbubba-each"].name.includes("Blueberry H'Bubba / Watermelon H'Bubba"), true);
 assert.equal(PRODUCT_CATALOG["vape-ultra25000-fair-cola-ice-each"].pricePence, 1199);
@@ -693,6 +701,27 @@ assert.equal(singlePlusBox.shippingPence, 399);
 const threePodBoxes = buildTotals([{ productId: "vape-maxpods-corner-banana-ice-box", quantity: 3 }]);
 assert.equal(threePodBoxes.subtotalPence, 2599 * 3);
 assert.equal(threePodBoxes.shippingPence, 399);
+
+const tamperedSalt = buildTotals([{ productId: "vape-salt10-orchard-mr-blue-box", quantity: 1, unitPrice: 0.01 }]);
+assert.equal(tamperedSalt.lines[0].unitPence, 1899);
+assert.equal(tamperedSalt.shippingPence, 399);
+assert.equal(tamperedSalt.totalPence, 1899 + 399);
+
+const twoSaltBoxes = buildTotals([{ productId: "vape-salt10-picnic-cola-ice-box", quantity: 2 }]);
+assert.equal(twoSaltBoxes.subtotalPence, 1899 * 2);
+assert.equal(twoSaltBoxes.shippingPence, 399);
+
+const saltPlusSingle = buildTotals([
+  { productId: "vape-salt10-tropic-strawberry-raspberry-ice-box", quantity: 1 },
+  { productId: "vape-max6000-sorbet-mr-blue-each", quantity: 1 },
+]);
+assert.equal(saltPlusSingle.subtotalPence, 1899 + 799);
+assert.equal(saltPlusSingle.shippingPence, 399);
+
+assert.throws(
+  () => buildTotals([{ productId: "vape-salt10-orchard-mr-blue-each", quantity: 1 }]),
+  /no longer available/
+);
 
 const vapeWithFreeItem = buildTotals([
   { productId: "vape-ultra25000-street-fresh-mint-box", quantity: 1 },

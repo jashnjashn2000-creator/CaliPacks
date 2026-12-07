@@ -3530,5 +3530,117 @@ export const PRODUCT_CATALOG = {
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
+ },
+ "vape-salt10-orchard-blue-razz-cherry-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Blue Razz Cherry — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-orchard-banana-ice-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Banana Ice — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-orchard-mr-blue-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Mr Blue — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-orchard-summer-dream-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Summer Dream — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-picnic-pink-lemonade-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Pink Lemonade — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-picnic-lemon-and-lime-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Lemon & Lime — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-picnic-mad-blue-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Mad Blue — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-picnic-cola-ice-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Cola Ice — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-tropic-juicy-peach-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Juicy Peach — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-tropic-blueberry-raspberry-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Blueberry Raspberry — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-tropic-mango-peach-pineapple-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Mango Peach Pineapple — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-tropic-strawberry-raspberry-ice-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Strawberry Raspberry Ice — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-carnival-fresh-mint-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Fresh Mint — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-carnival-blue-razz-gb-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Blue Razz Gummy Bear — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-carnival-berry-lemonade-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Berry Lemonade — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
+ },
+ "vape-salt10-carnival-blue-sour-raspberry-box": {
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Blue Sour Raspberry — Box of 10",
+  "pricePence": 1899,
+  "postagePence": 399,
+  "minOrder": 1,
+  "inStock": true
  }
 };
