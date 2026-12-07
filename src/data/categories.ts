@@ -18,9 +18,9 @@ export const categories: Category[] = [
     slug: "vapes",
     tagline: "From £5.99 · singles £3.10 · 18+",
     description:
-      "Hayati Pro Max+ 6000 and Pro Ultra+ 25000, 20mg, in mixed flavour sets. Sold each or by the box. Postage £3.10 on a single, or £3.99 when the order includes a box. 18+ only.",
+      "Hayati Pro Max+ 6000 and Pro Ultra+ 25000, 20mg, in mixed flavour sets. Sold each or by the box. Hayati Pro Max 10ml nic salts, 10mg, are a box of 10 only at £18.99. Postage £3.10 on a single, or £3.99 when the order includes a box. 18+ only.",
     image: "/shop/vapes/pro-max-6000/set-corner-shop.webp",
-    productCount: 12,
+    productCount: 16,
   },
   {
     id: "stash-cans",

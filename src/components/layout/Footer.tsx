@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { footerLinks, footerNav } from "@/data/navigation";
+import { footerLinks } from "@/data/navigation";
 import { Logo } from "@/components/layout/Logo";
 import { contactInfo, socialLinks } from "@/data/social";
 import { SecuredByViva } from "@/components/payments/VivaBadge";
 import { TrustpilotLink } from "@/components/layout/TrustpilotLink";
+import { LOCAL_BUSINESS } from "@/lib/local-business";
 
 function FacebookIcon({ className }: { className?: string }) {
   return (
@@ -58,6 +59,32 @@ function YouTubeIcon({ className }: { className?: string }) {
   );
 }
 
+const helpLinks = [
+  { label: "FAQ", href: "/faq" },
+  { label: "Delivery", href: "/shipping" },
+  { label: "Returns", href: "/returns" },
+  { label: "Custom orders", href: "/custom-orders" },
+  { label: "Terms", href: "/terms" },
+  { label: "Privacy", href: "/privacy" },
+];
+
+function CardMarks() {
+  return (
+    <div className="flex items-center gap-2" aria-label="Visa and Mastercard">
+      <span className="inline-flex h-7 items-center rounded-md bg-white px-2 text-[13px] font-black italic tracking-tight text-[#1a1f71]">
+        VISA
+      </span>
+      <span className="inline-flex h-7 items-center gap-1 rounded-md bg-white px-2" title="Mastercard">
+        <span className="relative h-4 w-7" aria-hidden>
+          <span className="absolute left-0 top-0 h-4 w-4 rounded-full bg-[#eb001b]" />
+          <span className="absolute right-0 top-0 h-4 w-4 rounded-full bg-[#f79e1b] mix-blend-multiply" />
+        </span>
+        <span className="sr-only">Mastercard</span>
+      </span>
+    </div>
+  );
+}
+
 const socialItems = [
   { ...socialLinks.facebook, icon: FacebookIcon },
   { ...socialLinks.whatsapp, icon: WhatsAppIcon },
@@ -69,43 +96,20 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-white border-t border-gold/30">
       <div className="container-site py-14 relative z-10">
-        <nav className="mb-12 flex flex-wrap items-center justify-center gap-x-6 gap-y-3 border-b border-white/10 pb-8 sm:gap-x-9">
-          {footerNav.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-xs font-semibold uppercase tracking-[0.18em] text-white/70 transition hover:text-gold sm:text-[13px]"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <div className="mb-10 flex flex-col gap-4 border-b border-white/10 pb-8 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <Link href="/" className="inline-block mb-5">
+            <Link href="/" className="inline-block mb-4">
               <Logo size="md" variant="light" />
             </Link>
-            <p className="mb-6 text-sm font-medium leading-relaxed text-white/60">
-            Smoke Cali — Manchester&apos;s destination for wholesale Cali Packs.
-            £0.22 each · min 25 pcs · 50+ for £0.20. Shop online or visit us in store.
+            <p className="max-w-md text-sm font-medium leading-relaxed text-white/60">
+              Cali Packs, vapes, and accessories. Manchester shop with UK delivery.
+              £0.22 each · min 25 · 50+ for £0.20.
             </p>
-            <div className="flex gap-2.5">
-              {socialItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={item.label}
-                  className="w-9 h-9 rounded-full overflow-hidden ring-1 ring-white/15 hover:ring-gold hover:scale-110 transition"
-                >
-                  <item.icon className="w-9 h-9" />
-                </a>
-              ))}
-            </div>
           </div>
+          <CardMarks />
+        </div>
 
+        <div className="mb-12 grid grid-cols-2 gap-8 lg:grid-cols-4">
           <div>
             <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-gold">
               Shop
@@ -126,14 +130,14 @@ export function Footer() {
 
           <div>
             <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-gold">
-              Company
+              Help
             </h3>
             <ul className="space-y-2">
-              {footerLinks.company.map((link) => (
+              {helpLinks.map((link) => (
                 <li key={link.href}>
                   <Link
                     href={link.href}
-                    className="text-sm font-medium text-white/60 transition-colors hover:text-gold"
+                    className="inline-flex min-h-8 items-center text-sm font-medium text-white/60 transition-colors hover:text-gold"
                   >
                     {link.label}
                   </Link>
@@ -148,7 +152,7 @@ export function Footer() {
             </h3>
             <a
               href={contactInfo.phoneHref}
-              className="block text-sm font-semibold text-white hover:text-gold"
+              className="inline-flex min-h-8 items-center text-sm font-semibold text-white hover:text-gold"
             >
               {contactInfo.phone}
             </a>
@@ -156,23 +160,37 @@ export function Footer() {
             <p className="mt-3 text-sm font-medium leading-relaxed text-white/55">
               {contactInfo.address}
             </p>
+            <p className="mt-2 text-sm text-white/55">Open daily 9:30–19:30</p>
+          </div>
+
+          <div>
+            <h3 className="mb-5 text-xs font-bold uppercase tracking-[0.24em] text-gold">
+              Socials
+            </h3>
+            <div className="flex gap-2.5">
+              {socialItems.map((item) => (
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={item.label}
+                  className="h-11 w-11 overflow-hidden rounded-full ring-1 ring-white/15 transition hover:ring-gold"
+                >
+                  <item.icon className="h-11 w-11" />
+                </a>
+              ))}
+            </div>
+            <a
+              href={LOCAL_BUSINESS.googleBusinessProfileUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-white hover:text-gold"
+            >
+              Google reviews
+            </a>
           </div>
         </div>
-
-        <nav
-          aria-label="Legal"
-          className="mb-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-white/10 pt-6 sm:justify-start"
-        >
-          {footerLinks.legal.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="text-xs font-semibold uppercase tracking-[0.14em] text-white/60 transition-colors hover:text-gold"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </nav>
 
         <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
           <div className="text-center sm:text-left">

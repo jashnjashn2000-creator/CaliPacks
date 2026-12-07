@@ -7,6 +7,11 @@
  *   PHOTO_DIR=/path/to/hayati node scripts/make-vape-set-images.mjs
  *
  * Folders: vapes/, pods/, ultra/. File name is the flavour slug.
+ *
+ * 10ml nic salt bottles are already one bottle on white. Pass the folder of
+ * those JPGs to write the flavour WebPs and the four set rows:
+ *
+ *   LIQUIDS_DIR=/path/to/bottles node scripts/make-vape-set-images.mjs
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -14,8 +19,9 @@ import sharp from "sharp";
 
 const root = path.resolve(import.meta.dirname, "..");
 const photoDir = process.env.PHOTO_DIR;
-if (!photoDir) {
-  console.error("Set PHOTO_DIR to the folder that contains vapes/, pods/ and ultra/.");
+const liquidsDir = process.env.LIQUIDS_DIR;
+if (!photoDir && !liquidsDir) {
+  console.error("Set PHOTO_DIR (vapes/, pods/, ultra/) or LIQUIDS_DIR (10ml nic salt JPGs).");
   process.exit(1);
 }
 
@@ -37,6 +43,15 @@ const SETS = [
   { out: "public/shop/vapes/pro-ultra-25000/set-high-street.webp", files: ["ultra/strawberry-ice-strawberry-raspberry-ice.jpg", "ultra/fresh-mint.jpg", "ultra/blue-sour-raspberry.jpg", "ultra/mango-peach-pineapple.jpg"] },
   { out: "public/shop/vapes/pro-ultra-25000/set-fairground.webp", files: ["ultra/blueberry-hbubba-watermelon-hbubba.jpg", "ultra/cola-ice.jpg", "ultra/blueberry-raspberry-mr-blue.jpg", "ultra/strawberry-watermelon.jpg"] },
   { out: "public/shop/vapes/pro-ultra-25000/set-twist.webp", files: ["ultra/fruit-twist.jpg", "ultra/grape-gb-blue-razz-gb.jpg", "ultra/blue-razz-cherry-blue-razz-gb.jpg", "ultra/lemon-and-lime-summer-dream.jpg", "ultra/blue-razz-gb.jpg"] },
+];
+
+/** 10ml nic salt. Left to right matches the listing. Bottles are trimmed to the bottle, then lined up. */
+const SALT_DIR = "public/shop/vapes/pro-max-10ml-nic-salt";
+const SALT_SETS = [
+  { out: `${SALT_DIR}/set-orchard.webp`, files: ["blue-razz-cherry.jpg", "banana-ice.jpg", "mr-blue.jpg", "summer-dream.jpg"] },
+  { out: `${SALT_DIR}/set-picnic.webp`, files: ["pink-lemonade.jpg", "lemon-and-lime.jpg", "mad-blue.jpg", "cola-ice.jpg"] },
+  { out: `${SALT_DIR}/set-tropic.webp`, files: ["juicy-peach.jpg", "blueberry-raspberry.jpg", "mango-peach-pineapple.jpg", "strawberry-raspberry-ice.jpg"] },
+  { out: `${SALT_DIR}/set-carnival.webp`, files: ["fresh-mint.jpg", "blue-razz-gb.jpg", "berry-lemonade.jpg", "blue-sour-raspberry.jpg"] },
 ];
 
 const MANUAL_CROP = {
@@ -91,21 +106,46 @@ async function boxCrop(file) {
   return { left, top, width: boxRight - left + 1, height: bot - top + 1 };
 }
 
-async function loadBox(rel, height) {
-  const file = path.join(photoDir, rel);
-  const extract = await boxCrop(file);
+/** Tight bounds of a single bottle on white, with a little padding so the cap is not clipped. */
+async function bottleCrop(file) {
+  const { data, info } = await sharp(file).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const w = info.width;
+  const h = info.height;
+  const ch = info.channels;
+  const whiteAt = (x, y) => isWhite(data[(y * w + x) * ch], data[(y * w + x) * ch + 1], data[(y * w + x) * ch + 2]);
+  let top = 0;
+  let bot = h - 1;
+  let left = 0;
+  let right = w - 1;
+  const rowHas = (y) => { for (let x = 0; x < w; x++) if (!whiteAt(x, y)) return true; return false; };
+  const colHas = (x) => { for (let y = 0; y < h; y++) if (!whiteAt(x, y)) return true; return false; };
+  while (top < bot && !rowHas(top)) top++;
+  while (bot > top && !rowHas(bot)) bot--;
+  while (left < right && !colHas(left)) left++;
+  while (right > left && !colHas(right)) right--;
+  const pad = 18;
+  left = Math.max(0, left - pad);
+  top = Math.max(0, top - pad);
+  right = Math.min(w - 1, right + pad);
+  bot = Math.min(h - 1, bot + pad);
+  return { left, top, width: right - left + 1, height: bot - top + 1 };
+}
+
+async function loadBox(rel, height, opts = {}) {
+  const file = opts.base ? path.join(opts.base, rel) : path.join(photoDir, rel);
+  const extract = opts.trimOnly ? await bottleCrop(file) : await boxCrop(file);
   const buf = await sharp(file).extract(extract).resize({ height }).png().toBuffer();
   const meta = await sharp(buf).metadata();
   return { buf, w: meta.width, h: meta.height };
 }
 
-async function row(files) {
+async function row(files, opts) {
   const probe = [];
-  for (const rel of files) probe.push(await loadBox(rel, 1000));
+  for (const rel of files) probe.push(await loadBox(rel, 1000, opts));
   const rowW = probe.reduce((n, p) => n + p.w, 0) + GAP * (probe.length - 1);
   const height = Math.max(200, Math.round(1000 * (CANVAS_W - MARGIN_X * 2) / rowW));
   const fitted = [];
-  for (const rel of files) fitted.push(await loadBox(rel, height));
+  for (const rel of files) fitted.push(await loadBox(rel, height, opts));
   const width = fitted.reduce((n, p) => n + p.w, 0) + GAP * (fitted.length - 1);
   const maxH = Math.max(...fitted.map((p) => p.h));
   let x = Math.round((CANVAS_W - width) / 2);
@@ -120,13 +160,39 @@ async function row(files) {
     .webp({ quality: 84, effort: 6 });
 }
 
-for (const set of SETS) {
+async function writeSet(set, opts) {
   const dest = path.join(root, set.out);
   fs.mkdirSync(path.dirname(dest), { recursive: true });
-  await (await row(set.files)).toFile(dest);
+  await (await row(set.files, opts)).toFile(dest);
   const thumb = path.join(root, "public/shop/thumbs/vapes", path.relative("public/shop/vapes", set.out));
   fs.mkdirSync(path.dirname(thumb), { recursive: true });
   await sharp(dest).resize({ width: 480, withoutEnlargement: true }).webp({ quality: 72, effort: 6 }).toFile(thumb);
   const meta = await sharp(dest).metadata();
   console.log(`${set.out} ${meta.width}x${meta.height} ${(fs.statSync(dest).size / 1024).toFixed(0)}KB`);
+}
+
+if (photoDir) {
+  for (const set of SETS) await writeSet(set);
+}
+
+if (liquidsDir) {
+  const flavourDir = path.join(root, SALT_DIR);
+  fs.mkdirSync(flavourDir, { recursive: true });
+  const seen = new Set();
+  for (const set of SALT_SETS) {
+    for (const file of set.files) {
+      if (seen.has(file)) continue;
+      seen.add(file);
+      const dest = path.join(flavourDir, file.replace(/\.jpe?g$/i, ".webp"));
+      await sharp(path.join(liquidsDir, file))
+        .resize({ width: 1200, withoutEnlargement: true })
+        .webp({ quality: 82, effort: 6 })
+        .toFile(dest);
+      const thumb = path.join(root, "public/shop/thumbs/vapes/pro-max-10ml-nic-salt", path.basename(dest));
+      fs.mkdirSync(path.dirname(thumb), { recursive: true });
+      await sharp(dest).resize({ width: 480, withoutEnlargement: true }).webp({ quality: 72, effort: 6 }).toFile(thumb);
+      console.log(`${path.relative(root, dest)} ${(fs.statSync(dest).size / 1024).toFixed(0)}KB`);
+    }
+    await writeSet(set, { base: liquidsDir, trimOnly: true });
+  }
 }

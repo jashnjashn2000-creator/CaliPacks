@@ -5,11 +5,15 @@ import type { Product, ProductFlavour, ProductOption } from "@/types";
  * flavours (one Pro Ultra set has five). The main photo is those boxes in a
  * straight row. Each flavour photo is still the variation image.
  *
+ * Nic salts are a separate line: Hayati Pro Max 10ml, 10mg only, sold only
+ * as a box of 10 bottles of one flavour. There is no single bottle and no
+ * other strength. £18.99 a box. Postage is the same £3.99 box rate.
+ *
  * Box size: set a number in VAPE_BOX_QUANTITIES when you know how many
  * pieces are in a box. Leave it null and the button says "Box".
  * Set 10, for example, then rebuild the site and redeploy the checkout
  * worker. The button, the basket line and the bullets change to "Box of 10".
- * This object is the only place that number is set.
+ * This object is the only place that number is set. The nic salt line is 10.
  *
  * Postage is £3.10 on a single. It is £3.99 when the order includes a box.
  * The basket pays the highest postage once. See shipping-rates.js.
@@ -24,10 +28,13 @@ export const VAPE_BOX_QUANTITIES: {
   proMax6000: number | null;
   proMax6000Pods: number | null;
   proUltra25000: number | null;
+  /** 10ml nic salt. Always a box of 10. There is no single bottle. */
+  proMax10mlNicSalt: number;
 } = {
   proMax6000: null,
   proMax6000Pods: null,
   proUltra25000: null,
+  proMax10mlNicSalt: 10,
 };
 
 const AGE_LINE = "18+ only. Nicotine products are for customers aged 18 and over.";
@@ -180,15 +187,70 @@ function assertPartition(all: FlavourSpec[], collections: CollectionSpec[], labe
   }
 }
 
+/**
+ * 10ml nic salt bottles. Names are the flavour printed on the bottle.
+ * Blue Razz GB is printed "Blue Razz Gummy Bear". Every flavour is box only.
+ */
+const NIC_SALT_FLAVOURS: FlavourSpec[] = [
+  { slug: "banana-ice", name: "Banana Ice", boxOnly: true },
+  { slug: "berry-lemonade", name: "Berry Lemonade", boxOnly: true },
+  { slug: "blue-razz-cherry", name: "Blue Razz Cherry", boxOnly: true },
+  { slug: "blue-razz-gb", name: "Blue Razz Gummy Bear", boxOnly: true },
+  { slug: "blue-sour-raspberry", name: "Blue Sour Raspberry", boxOnly: true },
+  { slug: "blueberry-raspberry", name: "Blueberry Raspberry", boxOnly: true },
+  { slug: "cola-ice", name: "Cola Ice", boxOnly: true },
+  { slug: "fresh-mint", name: "Fresh Mint", boxOnly: true },
+  { slug: "juicy-peach", name: "Juicy Peach", boxOnly: true },
+  { slug: "lemon-and-lime", name: "Lemon & Lime", boxOnly: true },
+  { slug: "mad-blue", name: "Mad Blue", boxOnly: true },
+  { slug: "mango-peach-pineapple", name: "Mango Peach Pineapple", boxOnly: true },
+  { slug: "mr-blue", name: "Mr Blue", boxOnly: true },
+  { slug: "pink-lemonade", name: "Pink Lemonade", boxOnly: true },
+  { slug: "strawberry-raspberry-ice", name: "Strawberry Raspberry Ice", boxOnly: true },
+  { slug: "summer-dream", name: "Summer Dream", boxOnly: true },
+];
+
+/** Four contrasting colours in each set. Similar colours are not in the same set. */
+const NIC_SALT_COLLECTIONS: CollectionSpec[] = [
+  {
+    key: "orchard",
+    image: "set-orchard",
+    collection: "Orchard",
+    flavours: ["blue-razz-cherry", "banana-ice", "mr-blue", "summer-dream"],
+  },
+  {
+    key: "picnic",
+    image: "set-picnic",
+    collection: "Picnic",
+    flavours: ["pink-lemonade", "lemon-and-lime", "mad-blue", "cola-ice"],
+  },
+  {
+    key: "tropic",
+    image: "set-tropic",
+    collection: "Tropic",
+    flavours: ["juicy-peach", "blueberry-raspberry", "mango-peach-pineapple", "strawberry-raspberry-ice"],
+  },
+  {
+    key: "carnival",
+    image: "set-carnival",
+    collection: "Carnival",
+    flavours: ["fresh-mint", "blue-razz-gb", "berry-lemonade", "blue-sour-raspberry"],
+  },
+];
+
 assertPartition(PRO_MAX_FLAVOURS, PRO_MAX_COLLECTIONS, "Pro Max");
 assertPartition(PRO_ULTRA_FLAVOURS, PRO_ULTRA_COLLECTIONS, "Pro Ultra");
+assertPartition(NIC_SALT_FLAVOURS, NIC_SALT_COLLECTIONS, "Pro Max 10ml nic salt");
 
 function listing(args: {
   folder: string;
   rangeId: string;
   idPrefix: string;
   skuLine: string;
+  /** Card and page title. Includes the flavours in the set. */
   name: string;
+  /** Checkout line title, without the full flavour list. */
+  lineName: string;
   collectionName: string;
   slug: string;
   setImage: string;
@@ -214,7 +276,7 @@ function listing(args: {
       options.push({
         id: `${args.idPrefix}-${flavour.slug}-${pack}`,
         label,
-        name: `${args.name} — ${flavour.name} — ${label}`,
+        name: `${args.lineName} — ${flavour.name} — ${label}`,
         price: pack === "each" ? args.eachPrice : args.boxPrice,
         postage: pack === "each" ? VAPE_EACH_POSTAGE_GBP : VAPE_BOX_POSTAGE_GBP,
         sku: `SC-${args.skuLine}-${flavour.slug.toUpperCase()}-${pack === "each" ? "EACH" : "BOX"}`,
@@ -226,14 +288,16 @@ function listing(args: {
     }
   }
   const first = options[0];
+  const onlyBox = args.flavours.every((flavour) => flavour.boxOnly);
   return {
     id: first.id,
     name: args.name,
     slug: args.slug,
     description: args.bullets.join("\n"),
     shortDescription: args.shortDescription,
-    price: args.eachPrice,
-    postage: VAPE_EACH_POSTAGE_GBP,
+    price: onlyBox ? args.boxPrice : args.eachPrice,
+    postage: onlyBox ? VAPE_BOX_POSTAGE_GBP : VAPE_EACH_POSTAGE_GBP,
+    pack: onlyBox ? "box" : undefined,
     categoryId: "vapes",
     categorySlug: "vapes",
     image: args.setImage,
@@ -271,30 +335,37 @@ function lineListings(args: {
   collections: CollectionSpec[];
   intro: string;
   detailBullets: string[];
+  /** Whole line is a box only. No single is created, and the price line does not say "each". */
+  boxSale?: boolean;
 }): Product[] {
   return args.collections.map((collection) => {
     const flavours = pickFlavours(args.flavours, collection.flavours, collection.collection);
     const names = flavours.map((flavour) => flavour.name).join(", ");
-    const boxOnly = flavours.filter((flavour) => flavour.boxOnly).map((flavour) => flavour.name);
-    const name = `${args.productName} – ${collection.collection}`;
+    const boxSale = args.boxSale === true || flavours.every((flavour) => flavour.boxOnly);
+    const boxOnly = boxSale ? [] : flavours.filter((flavour) => flavour.boxOnly).map((flavour) => flavour.name);
+    const priced = boxSale
+      ? `${gbp(args.boxPrice)} for ${args.unitsPerBox != null && args.unitsPerBox > 0 ? `a box of ${args.unitsPerBox}` : "a box"}`
+      : priceLine(args.eachPrice, args.boxPrice, args.unitsPerBox);
+    const name = `${args.productName} – ${names}`;
     return listing({
       folder: args.folder,
       rangeId: args.rangeId,
       idPrefix: `${args.idPrefix}-${collection.key}`,
       skuLine: args.skuLine,
       name,
-      collectionName: collection.collection,
+      lineName: args.productName,
+      collectionName: names,
       slug: `${args.slugPrefix}-${collection.image.replace(/^set-/, "")}`,
       setImage: `/shop/vapes/${args.folder}/${collection.image}.webp`,
       eachPrice: args.eachPrice,
       boxPrice: args.boxPrice,
       unitsPerBox: args.unitsPerBox,
       flavours,
-      shortDescription: `${name}. ${args.intro} ${priceLine(args.eachPrice, args.boxPrice, args.unitsPerBox)}. Flavours: ${names}. 18+ only.`,
+      shortDescription: `${name}. ${args.intro} ${priced}. Flavours: ${names}. 18+ only.`,
       bullets: [
         ...args.detailBullets,
         `Flavours: ${names}`,
-        priceLine(args.eachPrice, args.boxPrice, args.unitsPerBox),
+        priced,
         ...boxOnly.map((flavourName) => `${flavourName} is sold as a box only`),
         `Postage ${gbp(VAPE_EACH_POSTAGE_GBP)} on a single`,
         `Postage ${gbp(VAPE_BOX_POSTAGE_GBP)} when the order includes a box`,
@@ -310,7 +381,7 @@ export const vapeProducts: Product[] = [
     rangeId: "pro-max-6000",
     idPrefix: "vape-max6000",
     skuLine: "MAX",
-    productName: "Hayati Pro Max+ 6000 Disposable Vape 20mg",
+    productName: "Hayati Pro Max+ 6000 20mg",
     slugPrefix: "hayati-pro-max-6000",
     eachPrice: maxEach,
     boxPrice: maxBox,
@@ -340,7 +411,7 @@ export const vapeProducts: Product[] = [
     rangeId: "pro-ultra-25000",
     idPrefix: "vape-ultra25000",
     skuLine: "ULT",
-    productName: "Hayati Pro Ultra+ 25000 Disposable Vape 20mg",
+    productName: "Hayati Pro Ultra+ 25000 20mg",
     slugPrefix: "hayati-pro-ultra-25000",
     eachPrice: ultraEach,
     boxPrice: ultraBox,
@@ -349,6 +420,27 @@ export const vapeProducts: Product[] = [
     collections: PRO_ULTRA_COLLECTIONS,
     intro: "Hayati Pro Ultra+. 25000+ puffs, 20mg.",
     detailBullets: ["Hayati Pro Ultra+", "25000+ puffs", "20mg"],
+  }),
+  ...lineListings({
+    folder: "pro-max-10ml-nic-salt",
+    rangeId: "pro-max-10ml-nic-salt",
+    idPrefix: "vape-salt10",
+    skuLine: "SALT",
+    productName: "Hayati Pro Max 10ml Nic Salts 10mg",
+    slugPrefix: "hayati-pro-max-10ml-nic-salts-10mg",
+    eachPrice: 18.99,
+    boxPrice: 18.99,
+    unitsPerBox: VAPE_BOX_QUANTITIES.proMax10mlNicSalt,
+    flavours: NIC_SALT_FLAVOURS,
+    collections: NIC_SALT_COLLECTIONS,
+    boxSale: true,
+    intro: "Hayati Pro Max 10ml nic salt. 10mg. Box of 10 only.",
+    detailBullets: [
+      "Hayati Pro Max 10ml nic salt",
+      "10mg",
+      "Box of 10 only",
+      "10 bottles of one flavour",
+    ],
   }),
 ];
 

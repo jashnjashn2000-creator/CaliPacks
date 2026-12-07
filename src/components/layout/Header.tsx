@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Search, ShoppingBag, User, Menu, X, ChevronDown } from "lucide-react";
+import { ShoppingBag, User, Menu, X, ChevronDown } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { categoryProductCount } from "@/data/categories";
 import { useCart } from "@/context/CartContext";
 import { Logo } from "@/components/layout/Logo";
+import { ProductSearch } from "@/components/layout/ProductSearch";
 import { PayNowButton } from "@/components/payments/PayNowButton";
 import { cn } from "@/lib/utils";
 
@@ -21,19 +22,17 @@ export function Header() {
   const { itemCount } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
 
   const navLinkClass =
     "relative px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100";
 
   const iconButtonClass =
-    "p-2 sm:p-2.5 rounded-full text-white/75 hover:text-gold hover:bg-white/5 transition-colors";
+    "inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/75 hover:text-gold hover:bg-white/5 transition-colors";
 
   return (
     <header className="sticky top-0 z-50 bg-ink/95 backdrop-blur-xl backdrop-saturate-150 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-gold/50 after:to-transparent">
       <div className="container-site">
-        <div className="flex items-center justify-between h-[84px] lg:h-[96px]">
+        <div className="flex items-center justify-between h-[76px] lg:h-[88px] gap-3">
           <Link
             href="/"
             className="rounded-xl px-1 py-0.5 transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
@@ -47,7 +46,11 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav — Shop → Contact Us */}
-          <nav className="hidden lg:flex items-center gap-4">
+          <div className="hidden min-w-0 max-w-sm flex-1 md:block">
+            <ProductSearch />
+          </div>
+
+          <nav className="hidden lg:flex items-center gap-3">
             {mainNav.map((item) =>
               item.children ? (
                 <div
@@ -108,17 +111,6 @@ export function Header() {
 
           <div className="flex items-center gap-1 sm:gap-2">
             <PayNowButton compact className="!w-auto shrink-0" />
-            <button
-              type="button"
-              onClick={() => {
-                setSearchOpen((open) => !open);
-                setMobileOpen(false);
-              }}
-              className={iconButtonClass}
-              aria-label="Search"
-            >
-              <Search className="w-5 h-5" />
-            </button>
             <Link
               href="/account"
               className={cn("hidden sm:flex", iconButtonClass)}
@@ -145,22 +137,9 @@ export function Header() {
           </div>
         </div>
 
-        {searchOpen && (
-          <div className="pb-4">
-            <form action="/shop/" method="get" className="relative">
-              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-white/40" />
-              <input
-                type="search"
-                name="q"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search products..."
-                className="w-full pl-12 pr-4 py-3 bg-graphite text-white placeholder:text-white/40 rounded-xl border border-white/10 focus:border-gold/70 focus:outline-none focus:ring-2 focus:ring-gold/25 transition-all text-sm font-medium"
-                autoFocus
-              />
-            </form>
-          </div>
-        )}
+        <div className="pb-3 md:hidden">
+          <ProductSearch />
+        </div>
       </div>
 
       {mobileOpen && (
@@ -178,8 +157,8 @@ export function Header() {
                       href={child.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "block px-4 py-2.5 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg",
-                        child.indent && "py-2 pl-8 text-sm"
+                        "block min-h-12 px-4 py-3 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg",
+                        child.indent && "min-h-11 py-2.5 pl-8 text-sm"
                       )}
                     >
                       {child.label}
@@ -191,7 +170,7 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block px-4 py-2.5 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
+                  className="block min-h-12 px-4 py-3 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
                 >
                   {item.label}
                 </Link>
@@ -200,7 +179,7 @@ export function Header() {
             <Link
               href="/account"
               onClick={() => setMobileOpen(false)}
-              className="block px-4 py-2.5 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
+              className="block min-h-12 px-4 py-3 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
             >
               My Account
             </Link>

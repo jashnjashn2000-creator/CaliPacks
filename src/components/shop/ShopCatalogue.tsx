@@ -145,7 +145,7 @@ function ShopView({ categorySlug, query, isNew }: ShopViewProps) {
               <p className="mt-1 text-sm font-semibold text-black/60">
                 {displayProducts.length} item{displayProducts.length !== 1 ? "s" : ""}
                 {categorySlug === "cali-packs"
-                  ? " · £0.22 each · min 25 · 50+ for £0.20 · Postage £2.99 up to 200 packs, £3.50 over 200 packs"
+                  ? " · £0.22 each · min 25 · 50+ for £0.20"
                   : ""}
                 {category?.tagline && categorySlug !== "cali-packs" ? ` · ${category.tagline}` : ""}
               </p>

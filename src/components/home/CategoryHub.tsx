@@ -4,29 +4,36 @@ import { ArrowRight } from "lucide-react";
 import { topLevelCategories } from "@/data/categories";
 import { thumbSrc } from "@/lib/product";
 
+const TILE_NOTE: Record<string, string> = {
+  "cali-packs": "From 18p",
+  vapes: "Hayati · 18+",
+  "stash-cans": "Packs of 10",
+  grinders: "From £6.99",
+  lighters: "From £1.79",
+  scales: "Pocket scales",
+  hookahs: "From £49.99",
+  bongs: "Glass, from £8.99",
+  "zipper-bags": "Boxes, from £8.19",
+  accessories: "Shop stock",
+};
+
 export function CategoryHub() {
   return (
-    <section className="relative overflow-hidden py-14 md:py-20">
+    <section className="relative overflow-hidden py-10 md:py-14">
       <div className="container-site relative">
-        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-3 flex items-center gap-3 text-[11px] font-bold uppercase tracking-[0.26em] text-brand-700">
-              <span className="h-px w-8 bg-gold" />
-              Shop by category
-            </p>
-            <h2 className="font-serif text-3xl font-normal tracking-tight text-ink md:text-[2.75rem]">
-              Cali Packs & shop stock
-            </h2>
-            <p className="mt-2 max-w-xl text-sm font-medium text-graphite/65 md:text-base">
-              Named HD products from the Manchester floor — packs, grinders, bongs, hookahs, and more.
+            <h2 className="text-3xl text-ink md:text-4xl">Shop by category</h2>
+            <p className="mt-2 max-w-xl text-sm font-medium text-graphite/70 md:text-base">
+              Cali Packs, vapes, and accessories from the Manchester shop.
             </p>
           </div>
           <Link
             href="/shop"
-            className="group inline-flex w-fit items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.12),0_10px_24px_-12px_rgba(5,31,32,0.6)] transition hover:-translate-y-px hover:bg-graphite"
+            className="btn-primary inline-flex min-h-11 w-fit items-center gap-2 rounded-full px-5 text-sm"
           >
             Browse all
-            <ArrowRight className="h-4 w-4 text-gold transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4" />
           </Link>
         </div>
 
@@ -53,8 +60,8 @@ export function CategoryHub() {
                   <h3 className="font-display text-base font-bold leading-tight text-ink sm:text-lg">
                     {category.name}
                   </h3>
-                  <p className="mt-0.5 truncate text-[10px] font-bold uppercase tracking-[0.14em] text-brand-700">
-                    {category.tagline}
+                  <p className="mt-0.5 truncate text-xs font-semibold text-graphite/70">
+                    {TILE_NOTE[category.slug] ?? category.name}
                   </p>
                 </div>
                 <p className="shrink-0 text-[11px] font-semibold tabular-nums text-graphite/70">

@@ -27,10 +27,12 @@
  *   ZAPIER_WEBHOOK_URL, RESEND_API_KEY, OWNER_NOTIFY_EMAIL, RESEND_FROM_EMAIL
  *   CUSTOMER_EMAIL_FROM   Verified sender for the customer confirmation, e.g.
  *                         Smoke Cali <orders@smokecali.co.uk>
- *                         Leave unset (or set to onboarding@resend.dev) to skip that
- *                         email. onboarding@resend.dev can only deliver to the Resend
- *                         account owner, so it is never used for the customer copy.
- *                         A skip is logged and does not fail the paid order.
+ *   RESEND_FROM_EMAIL     Shop-alert sender. Also used for the customer copy when
+ *                         CUSTOMER_EMAIL_FROM is unset.
+ *                         Leave both unset, or set either to onboarding@resend.dev,
+ *                         to skip the customer email. That address can only deliver
+ *                         to the Resend account owner. A skip or a send failure is
+ *                         logged and does not fail the paid order.
  */
 
 import {
@@ -621,11 +623,23 @@ const SHOP_EMAIL = "smokecaliltd@gmail.com";
 const SHOP_WHATSAPP = "07473 108067";
 const SHOP_ADDRESS = "5 Sagar Street, M8 8EU, Manchester, United Kingdom";
 
-/** Sender for the customer copy. onboarding@resend.dev cannot deliver to buyers. */
-function customerFromAddress(env) {
-  const from = String(env.CUSTOMER_EMAIL_FROM || "").trim();
+function usableFrom(value) {
+  const from = String(value || "").trim();
   if (!from || /onboarding@resend\.dev/i.test(from)) return "";
   return from;
+}
+
+/** Sender for the customer copy. onboarding@resend.dev cannot deliver to buyers. */
+function customerFromAddress(env) {
+  return usableFrom(env.CUSTOMER_EMAIL_FROM) || usableFrom(env.RESEND_FROM_EMAIL);
+}
+
+function escapeHtml(value) {
+  return String(value || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
 function siteBase(env) {
@@ -670,9 +684,7 @@ function buildCustomerConfirmation(env, { order, paidPence }) {
         `We send in-stock orders by ${DELIVERY_SERVICE}. We dispatch within 2–3 business days, and delivery then usually takes 2–3 working days.`,
       ];
 
-  return {
-    subject: `Your Smoke Cali order ${reference}`,
-    text: [
+  const text = [
       "Thank you for your order from Smoke Cali.",
       "",
       "Seller",
@@ -701,7 +713,48 @@ function buildCustomerConfirmation(env, { order, paidPence }) {
       `Terms: ${base}/terms/`,
       "",
       "This does not affect your statutory rights under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 or the Consumer Rights Act 2015.",
-    ].join("\n"),
+    ].join("\n");
+
+  const itemHtml = escapeHtml(itemLines).replace(/\n/g, "<br>");
+  const deliveryHtml = deliveryCopy.map((line) => `<p style="margin:0 0 8px;">${escapeHtml(line)}</p>`).join("");
+  const html = `<!doctype html>
+<html lang="en-GB">
+<body style="margin:0;padding:0;background:#f7f4ee;color:#12211c;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f7f4ee;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;background:#ffffff;border-radius:16px;overflow:hidden;">
+        <tr><td style="background:#163832;padding:22px 24px;">
+          <p style="margin:0;font-size:20px;font-weight:700;color:#ffffff;">Smoke Cali</p>
+          <p style="margin:6px 0 0;font-size:13px;color:#d7bc78;">Order confirmation</p>
+        </td></tr>
+        <tr><td style="padding:24px;font-size:15px;line-height:1.5;">
+          <p style="margin:0 0 16px;">Thank you for your order.</p>
+          <p style="margin:0 0 16px;"><strong>Order reference:</strong> ${escapeHtml(reference)}</p>
+          <p style="margin:0 0 8px;font-weight:700;">Items</p>
+          <p style="margin:0 0 16px;">${itemHtml}</p>
+          <p style="margin:0 0 4px;">Postage: ${escapeHtml(postage)}</p>
+          ${o.shippingBand ? `<p style="margin:0 0 4px;">Service: ${escapeHtml(o.shippingBand)}</p>` : ""}
+          <p style="margin:0 0 16px;font-size:18px;font-weight:700;color:#7a4e12;">Total: ${escapeHtml(money(paidPence))}</p>
+          ${deliveryHtml}
+          <p style="margin:16px 0 8px;font-weight:700;">Seller</p>
+          <p style="margin:0 0 12px;">Smoke Cali Ltd<br>Company number 16543027<br>${escapeHtml(SHOP_ADDRESS)}<br>Email: ${escapeHtml(SHOP_EMAIL)}<br>WhatsApp: ${escapeHtml(SHOP_WHATSAPP)}</p>
+          <p style="margin:0 0 8px;font-weight:700;">Cancellation and returns</p>
+          <p style="margin:0 0 8px;">You can cancel within 14 days of delivery. The 14 days start on the day after the goods are delivered. You then have 14 days to send them back, and we refund you within 14 days of receiving them (or of proof of postage, if earlier).</p>
+          <p style="margin:0 0 8px;">If you cancel before we dispatch, we refund the full amount, including postage, and the parcel is not sent. Email or WhatsApp us as soon as you can.</p>
+          <p style="margin:0 0 8px;">If you change your mind after delivery, you pay the return postage. If the goods are faulty, damaged or not what you ordered, we pay the return postage.</p>
+          <p style="margin:0 0 8px;"><a href="${escapeHtml(base)}/returns/" style="color:#163832;">Returns</a> · <a href="${escapeHtml(base)}/terms/" style="color:#163832;">Terms</a></p>
+          <p style="margin:16px 0 0;font-size:12px;color:#3d4a46;">This does not affect your statutory rights under the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 or the Consumer Rights Act 2015.</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+
+  return {
+    subject: `Your Smoke Cali order ${reference}`,
+    text,
+    html,
   };
 }
 
@@ -719,7 +772,7 @@ async function notifyCustomerEmail(env, { order, paidPence }) {
   const from = customerFromAddress(env);
   if (!from) {
     console.log(
-      "customer confirmation skipped: set CUSTOMER_EMAIL_FROM to a verified sender. onboarding@resend.dev can only deliver to the Resend account owner."
+      "customer confirmation skipped: set CUSTOMER_EMAIL_FROM or RESEND_FROM_EMAIL to a verified sender such as Smoke Cali <orders@smokecali.co.uk>. onboarding@resend.dev can only deliver to the Resend account owner."
     );
     return { skipped: true, reason: "CUSTOMER_EMAIL_FROM not set" };
   }
@@ -742,6 +795,7 @@ async function notifyCustomerEmail(env, { order, paidPence }) {
         reply_to: SHOP_EMAIL,
         subject: message.subject,
         text: message.text,
+        html: message.html,
       }),
     });
     const data = await resp.json().catch(() => ({}));
