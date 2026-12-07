@@ -32,12 +32,12 @@ const inter = localFont({
   ],
 });
 
-const outfit = localFont({
-  src: "../fonts/outfit-latin.woff2",
-  weight: "100 900",
+const jakarta = localFont({
+  src: "../fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
   style: "normal",
   display: "swap",
-  variable: "--font-outfit",
+  variable: "--font-jakarta",
   preload: true,
   adjustFontFallback: "Arial",
   declarations: [
@@ -49,14 +49,14 @@ const outfit = localFont({
   ],
 });
 
-const sourceSans = localFont({
-  src: "../fonts/source-sans-3-latin.woff2",
-  weight: "200 900",
+const fraunces = localFont({
+  src: "../fonts/fraunces-latin.woff2",
+  weight: "100 900",
   style: "normal",
   display: "swap",
-  variable: "--font-source",
+  variable: "--font-fraunces",
   preload: true,
-  adjustFontFallback: "Arial",
+  adjustFontFallback: "Times New Roman",
   declarations: [
     {
       prop: "unicode-range",
@@ -67,7 +67,7 @@ const sourceSans = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#12211c",
+  themeColor: "#051f20",
   width: "device-width",
   initialScale: 1,
 };
@@ -151,7 +151,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${outfit.variable} ${sourceSans.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${jakarta.variable} ${fraunces.variable}`}>
       <body className="antialiased">
         <JsonLd data={localBusinessJsonLd()} />
         <CartProvider>
