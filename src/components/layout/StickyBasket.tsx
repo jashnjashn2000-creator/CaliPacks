@@ -28,13 +28,13 @@ export function StickyBasket() {
       <div className="fixed inset-x-0 bottom-0 z-40 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
         <Link
           href="/cart"
-          className="btn-primary flex min-h-14 items-center justify-between rounded-2xl px-4 shadow-[0_12px_30px_rgba(18,33,28,0.2)]"
+          className="flex min-h-14 items-center justify-between rounded-2xl bg-ink px-4 text-white shadow-[0_12px_30px_rgba(5,31,32,0.28)]"
         >
           <span className="inline-flex items-center gap-2 text-sm font-bold">
-            <ShoppingBag className="h-5 w-5" />
+            <ShoppingBag className="h-5 w-5 text-gold" />
             Basket · {itemCount} {itemCount === 1 ? "item" : "items"}
           </span>
-          <span className="text-base font-extrabold tabular-nums">{formatPrice(total)}</span>
+          <span className="text-base font-extrabold tabular-nums text-gold">{formatPrice(total)}</span>
         </Link>
       </div>
     </>

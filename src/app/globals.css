@@ -4,29 +4,29 @@
   /* Forest → sage palette from the Smoke Cali colour board.
      Token names ink/cream/gold/graphite/tangerine stay for compatibility;
      "gold" is the soft sage accent, "tangerine" is the deep evergreen for sale marks. */
-  --color-ink: #12211c;
-  /* Warm paper. Forest is the brand colour. Honey is the only accent. */
-  --color-cream: #f7f4ee;
-  --color-gold: #c4a35a;
-  --color-graphite: #1c3330;
+  --color-ink: #051f20;
+  /* Near-white mint so the page feels boutique; full board mint stays on brand-100 */
+  --color-cream: #f3faf5;
+  --color-gold: #8eb69b;
+  --color-graphite: #0b2b26;
   --color-teal: #235347;
   --color-tangerine: #163832;
 
-  --color-brand-50: #f7f4ee;
-  --color-brand-100: #f1e8d6;
-  --color-brand-200: #e4d9c4;
-  --color-brand-300: #d7bc78;
-  --color-brand-400: #2f6f5e;
+  --color-brand-50: #f3faf5;
+  --color-brand-100: #daf1de;
+  --color-brand-200: #c5e2cd;
+  --color-brand-300: #8eb69b;
+  --color-brand-400: #6a9e80;
   --color-brand-500: #235347;
   --color-brand-600: #1c463c;
   --color-brand-700: #163832;
   --color-brand-800: #0b2b26;
-  --color-brand-900: #12211c;
-  --color-brand-950: #0c1916;
+  --color-brand-900: #051f20;
+  --color-brand-950: #041618;
 
-  --color-gold-400: #d7bc78;
-  --color-gold-500: #c4a35a;
-  --color-gold-600: #9a7a38;
+  --color-gold-400: #a3c4b0;
+  --color-gold-500: #8eb69b;
+  --color-gold-600: #6a9e80;
 
   --color-surface-50: #ffffff;
   --color-surface-100: #f3faf5;
@@ -35,9 +35,9 @@
   --color-surface-900: #051f20;
   --color-surface-950: #041618;
 
-  --font-sans: var(--font-source), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, serif;
   --font-logo: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
 }
 
@@ -51,18 +51,19 @@
   body {
     @apply bg-cream text-ink font-sans;
     background-image:
-      radial-gradient(48rem 28rem at 100% 0%, rgba(196, 163, 90, 0.14), transparent 60%),
-      radial-gradient(40rem 28rem at 0% 40%, rgba(22, 56, 50, 0.05), transparent 62%);
+      radial-gradient(56rem 38rem at 100% 0%, rgba(218, 241, 222, 0.85), transparent 62%),
+      radial-gradient(48rem 34rem at 0% 50%, rgba(142, 182, 155, 0.18), transparent 60%),
+      radial-gradient(52rem 36rem at 90% 100%, rgba(218, 241, 222, 0.55), transparent 55%);
   }
 
-  /* Very light grain. Sits behind the page content. */
+  /* Film grain over the page background only — sits behind all content */
   body::before {
     content: "";
     position: fixed;
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    opacity: 0.035;
+    opacity: 0.07;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.06 0 0 0 0 0.2 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 
@@ -70,15 +71,13 @@
   h2,
   h3 {
     text-wrap: balance;
-    font-family: var(--font-display);
-    font-weight: 650;
-    letter-spacing: -0.03em;
   }
 
-  .font-serif,
-  .font-display {
-    font-family: var(--font-display);
-    letter-spacing: -0.03em;
+  /* Fraunces: soft, low-contrast cut at display sizes stays elegant and easy to read */
+  .font-serif {
+    letter-spacing: -0.02em;
+    font-variation-settings: "SOFT" 60;
+    font-optical-sizing: auto;
   }
 
   :focus-visible {
@@ -137,14 +136,11 @@
     contain-intrinsic-size: auto 420px;
   }
 
-  .pack-fill {
-    object-fit: contain;
-    object-position: center;
-    padding: 3%;
-    background: #ffffff;
-  }
-
+  /* Same white square and inset on every card image. */
+  .pack-fill,
   .product-fit {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
     object-position: center;
     padding: 4%;
@@ -1032,65 +1028,14 @@
   }
 }
 
-.price {
-  color: #7a4e12;
-}
-
-.mark {
-  display: inline-flex;
-  align-items: center;
-  border-radius: 999px;
-  background: #c4a35a;
-  color: #12211c;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 0.2rem 0.45rem;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
-.btn-primary {
-  background: #c4a35a;
-  color: #12211c;
-  font-weight: 700;
-  transition:
-    transform 0.2s ease,
-    background-color 0.2s ease,
-    box-shadow 0.2s ease;
-}
-
-.btn-primary:hover {
-  background: #d7bc78;
-  transform: translateY(-1px);
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(10px);
-  transition:
-    opacity 0.55s ease,
-    transform 0.55s ease;
-}
-
-.reveal.is-in {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .reveal,
-  .reveal.is-in {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  .btn-primary:hover,
-  a.surface-card:hover,
-  .surface-card.is-interactive:hover {
-    transform: none;
+/* Sections ease up as they scroll into view — CSS only, no JS; browsers without support show them as normal */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    main > section:not(:first-of-type) > .container-site {
+      animation: section-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
   }
 }
 
@@ -1102,5 +1047,17 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.surface-card:hover,
+  .surface-card.is-interactive:hover,
+  .conveyor-item:hover,
+  .conveyor-item:focus-visible,
+  .btn-glow:hover,
+  .btn-shine-white:hover,
+  .pay-now-btn:hover {
+    transform: none;
   }
 }

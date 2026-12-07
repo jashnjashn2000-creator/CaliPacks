@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { ShoppingBag, User, Menu, X, ChevronDown } from "lucide-react";
+import { Search, ShoppingBag, User, Menu, X, ChevronDown } from "lucide-react";
 import { mainNav } from "@/data/navigation";
 import { categoryProductCount } from "@/data/categories";
 import { useCart } from "@/context/CartContext";
@@ -22,6 +22,7 @@ export function Header() {
   const { itemCount } = useCart();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const navLinkClass =
     "relative px-3 py-2 text-[13px] font-semibold uppercase tracking-[0.16em] text-white/80 transition-colors hover:text-white after:absolute after:inset-x-3 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform hover:after:scale-x-100";
@@ -32,7 +33,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 bg-ink/95 backdrop-blur-xl backdrop-saturate-150 shadow-[0_10px_30px_-12px_rgba(0,0,0,0.45)] after:pointer-events-none after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-gradient-to-r after:from-transparent after:via-gold/50 after:to-transparent">
       <div className="container-site">
-        <div className="flex items-center justify-between h-[76px] lg:h-[88px] gap-3">
+        <div className="flex items-center justify-between h-[84px] lg:h-[96px]">
           <Link
             href="/"
             className="rounded-xl px-1 py-0.5 transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/60"
@@ -46,11 +47,7 @@ export function Header() {
           </Link>
 
           {/* Desktop Nav — Shop → Contact Us */}
-          <div className="hidden min-w-0 max-w-sm flex-1 md:block">
-            <ProductSearch />
-          </div>
-
-          <nav className="hidden lg:flex items-center gap-3">
+          <nav className="hidden lg:flex items-center gap-4">
             {mainNav.map((item) =>
               item.children ? (
                 <div
@@ -111,9 +108,21 @@ export function Header() {
 
           <div className="flex items-center gap-1 sm:gap-2">
             <PayNowButton compact className="!w-auto shrink-0" />
+            <button
+              type="button"
+              onClick={() => {
+                setSearchOpen((open) => !open);
+                setMobileOpen(false);
+              }}
+              className={iconButtonClass}
+              aria-label="Search"
+              aria-expanded={searchOpen}
+            >
+              <Search className="w-5 h-5" />
+            </button>
             <Link
               href="/account"
-              className={cn("hidden sm:flex", iconButtonClass)}
+              className={cn("max-sm:hidden", iconButtonClass)}
               aria-label="Account"
             >
               <User className="w-5 h-5" />
@@ -137,9 +146,11 @@ export function Header() {
           </div>
         </div>
 
-        <div className="pb-3 md:hidden">
-          <ProductSearch />
-        </div>
+        {searchOpen && (
+          <div className="pb-4">
+            <ProductSearch autoFocus onNavigate={() => setSearchOpen(false)} />
+          </div>
+        )}
       </div>
 
       {mobileOpen && (
@@ -157,8 +168,8 @@ export function Header() {
                       href={child.href}
                       onClick={() => setMobileOpen(false)}
                       className={cn(
-                        "block min-h-12 px-4 py-3 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg",
-                        child.indent && "min-h-11 py-2.5 pl-8 text-sm"
+                        "flex min-h-11 items-center px-4 py-2.5 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg",
+                        child.indent && "min-h-11 py-2 pl-8 text-sm"
                       )}
                     >
                       {child.label}
@@ -170,7 +181,7 @@ export function Header() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block min-h-12 px-4 py-3 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
+                  className="flex min-h-11 items-center px-4 py-2.5 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
                 >
                   {item.label}
                 </Link>
@@ -179,7 +190,7 @@ export function Header() {
             <Link
               href="/account"
               onClick={() => setMobileOpen(false)}
-              className="block min-h-12 px-4 py-3 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
+              className="flex min-h-11 items-center px-4 py-2.5 text-base font-semibold text-white hover:text-gold hover:bg-white/5 rounded-lg"
             >
               My Account
             </Link>
