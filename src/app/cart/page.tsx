@@ -202,7 +202,7 @@ export default function CartPage() {
               ) : null}
               <div className="border-t border-surface-200 pt-3 flex justify-between text-sm">
                 <span className="font-semibold">Total</span>
-                <span className="font-bold text-lg">{formatPrice(total)}</span>
+                <span className="price text-lg font-bold">{formatPrice(total)}</span>
               </div>
               <PayNowButton href="/checkout" className="mt-6" />
               <Link

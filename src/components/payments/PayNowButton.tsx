@@ -17,7 +17,7 @@ export function PayNowButton({
     <Link
       href={href}
       className={cn(
-        "pay-now-btn inline-flex items-center justify-center gap-2 rounded-xl bg-gold font-bold text-ink shadow-[0_8px_22px_rgba(142,182,155,0.25)] transition hover:bg-brand-400 hover:-translate-y-0.5",
+        "pay-now-btn btn-primary inline-flex items-center justify-center gap-2 rounded-xl shadow-[0_8px_22px_rgba(18,33,28,0.12)]",
         compact ? "p-2.5 text-xs sm:px-3.5 sm:text-sm" : "w-full px-6 py-4 text-base",
         className
       )}

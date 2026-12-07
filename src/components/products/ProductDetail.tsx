@@ -23,6 +23,7 @@ import { DELIVERY_NOTE, caliPackPostageLabel, iceCupPostageLabel, nextDayDeliver
 import { CALI_PACK_DEAL_BULLET, ZIPPER_BOX_DEAL_BULLET, isGripSealZipperBox, priceCartItems, projectAdd } from "@/lib/pricing";
 import { useCart } from "@/context/CartContext";
 import { ProductTrustpilotBadge } from "@/components/layout/TrustpilotLink";
+import { ProductBadges } from "@/components/products/ProductBadges";
 import { FlavourConveyor } from "@/components/products/FlavourConveyor";
 import { VapeShippingNotes } from "@/components/products/VapeShipping";
 import { VAPE_BOX_POSTAGE_GBP, VAPE_EACH_POSTAGE_GBP, vapeRangeMates } from "@/data/vapes";
@@ -65,7 +66,7 @@ export function ProductPurchase({ product, optionId, onOptionId }: ProductPurcha
   return (
     <div>
       <div className="flex flex-wrap items-center gap-3 mb-3 tabular-nums">
-        <span className="text-2xl font-extrabold text-ink">{formatPrice(selling.price)}</span>
+        <span className="price text-2xl font-extrabold">{formatPrice(selling.price)}</span>
         {selling.originalPrice ? (
           <span className="price-was text-lg font-semibold">{formatPrice(selling.originalPrice)}</span>
         ) : null}
@@ -213,7 +214,7 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
       <button
         onClick={handleAdd}
         disabled={!product.inStock}
-        className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-ink text-white font-semibold rounded-xl hover:bg-gold hover:text-ink disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+        className="btn-primary flex min-h-12 w-full items-center justify-center gap-2 rounded-xl px-6 py-4 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {added ? (
           <>
@@ -358,12 +359,8 @@ export function ProductColumns({ product, children }: ProductColumnsProps) {
         {mates.length > 0 ? <VapeRangeLinks mates={mates} /> : null}
       </div>
       <div className="min-w-0">
-        {product.isNew && (
-          <span className="inline-block px-2.5 py-1 bg-ink text-brand-300 text-[10px] font-bold uppercase tracking-[0.18em] rounded-full mb-3">
-            New Arrival
-          </span>
-        )}
-        <h1 className="font-serif text-3xl md:text-[2.6rem] font-normal leading-tight tracking-tight mb-4 text-ink">
+        <ProductBadges product={product} className="mb-3" />
+        <h1 className="mb-4 text-3xl leading-tight text-ink md:text-[2.4rem]">
           {product.name}
         </h1>
         <ProductPurchase product={product} optionId={optionId} onOptionId={setOptionId} />
@@ -435,7 +432,7 @@ function VapeRangeLinks({ mates }: { mates: Product[] }) {
   return (
     <div className="mt-4">
       <p className="mb-2 text-sm font-semibold text-ink">More in this range</p>
-      <ul className="grid grid-cols-3 gap-2">
+      <ul className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         {mates.map((item) => (
           <li key={item.slug}>
             <Link
@@ -453,7 +450,7 @@ function VapeRangeLinks({ mates }: { mates: Product[] }) {
                   className="object-contain p-1"
                 />
               </span>
-              <span className="mt-1.5 block min-h-[2.2rem] text-[11px] font-semibold leading-tight text-ink">
+              <span className="mt-1.5 block text-left text-[11px] font-semibold leading-tight text-ink line-clamp-4">
                 {item.collectionName ?? item.name}
               </span>
             </Link>

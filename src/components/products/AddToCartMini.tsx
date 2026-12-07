@@ -15,7 +15,7 @@ export function AddToCartMini({ product }: { product: Product }) {
     return (
       <Link
         href={`/product/${product.slug}`}
-        className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-sm text-white bg-ink hover:bg-gold hover:text-ink transition-colors"
+        className="btn-primary mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 text-sm"
       >
         {product.slug === "vacuum-sealer-rolls"
           ? "Choose size"
@@ -40,7 +40,7 @@ export function AddToCartMini({ product }: { product: Product }) {
     <button
       type="button"
       onClick={handleAdd}
-      className="mt-3 w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl font-semibold text-sm text-white bg-ink hover:bg-gold hover:text-ink transition-colors active:scale-[0.98]"
+      className="btn-primary mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl px-3 text-sm"
     >
       {added ? (
         <>

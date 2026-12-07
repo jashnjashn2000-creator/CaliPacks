@@ -535,7 +535,31 @@ assert.match(customerMail.text, /Evri tracked delivery/);
 assert.match(customerMail.text, /https:\/\/smokecali\.co\.uk\/returns\//);
 assert.match(customerMail.text, /https:\/\/smokecali\.co\.uk\/terms\//);
 assert.match(customerMail.text, /you pay the return postage/i);
+assert.match(customerMail.html, /Smoke Cali/);
+assert.match(customerMail.html, /50× Rainbow Candy/);
+assert.match(customerMail.html, /Postage: £2\.99/);
+assert.match(customerMail.html, /Total: £12\.99/);
+assert.match(customerMail.html, /https:\/\/smokecali\.co\.uk\/returns\//);
 assert.equal(ownerMail.subject.startsWith("New Smoke Cali order"), true);
+assert.equal(ownerMail.html, undefined);
+
+const TXG = "99999999-2222-3333-4444-555555555555";
+paidTx(TXG);
+const beforeSharedFrom = resendCalls().length;
+r = await call("/api/viva/webhook", {
+  method: "POST",
+  body: rawHook(hook({ TransactionId: TXG })),
+  env: {
+    RESEND_API_KEY: "re_test",
+    RESEND_FROM_EMAIL: "Smoke Cali <orders@smokecali.co.uk>",
+  },
+});
+data = await r.json();
+assert.equal(r.status, 200, JSON.stringify(data));
+assert.equal(data.notified.customer.ok, true);
+const sharedFrom = resendCalls().slice(beforeSharedFrom).map(resendBody);
+const sharedCustomer = sharedFrom.find((body) => body.to[0] === "buyer@example.com");
+assert.equal(sharedCustomer.from, "Smoke Cali <orders@smokecali.co.uk>");
 
 failCustomerEmail = true;
 const TXF = "ffffffff-2222-3333-4444-555555555555";

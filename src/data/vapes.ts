@@ -247,7 +247,10 @@ function listing(args: {
   rangeId: string;
   idPrefix: string;
   skuLine: string;
+  /** Card and page title. Includes the flavours in the set. */
   name: string;
+  /** Checkout line title, without the full flavour list. */
+  lineName: string;
   collectionName: string;
   slug: string;
   setImage: string;
@@ -273,7 +276,7 @@ function listing(args: {
       options.push({
         id: `${args.idPrefix}-${flavour.slug}-${pack}`,
         label,
-        name: `${args.name} — ${flavour.name} — ${label}`,
+        name: `${args.lineName} — ${flavour.name} — ${label}`,
         price: pack === "each" ? args.eachPrice : args.boxPrice,
         postage: pack === "each" ? VAPE_EACH_POSTAGE_GBP : VAPE_BOX_POSTAGE_GBP,
         sku: `SC-${args.skuLine}-${flavour.slug.toUpperCase()}-${pack === "each" ? "EACH" : "BOX"}`,
@@ -343,14 +346,15 @@ function lineListings(args: {
     const priced = boxSale
       ? `${gbp(args.boxPrice)} for ${args.unitsPerBox != null && args.unitsPerBox > 0 ? `a box of ${args.unitsPerBox}` : "a box"}`
       : priceLine(args.eachPrice, args.boxPrice, args.unitsPerBox);
-    const name = `${args.productName} – ${collection.collection}`;
+    const name = `${args.productName} – ${names}`;
     return listing({
       folder: args.folder,
       rangeId: args.rangeId,
       idPrefix: `${args.idPrefix}-${collection.key}`,
       skuLine: args.skuLine,
       name,
-      collectionName: collection.collection,
+      lineName: args.productName,
+      collectionName: names,
       slug: `${args.slugPrefix}-${collection.image.replace(/^set-/, "")}`,
       setImage: `/shop/vapes/${args.folder}/${collection.image}.webp`,
       eachPrice: args.eachPrice,
@@ -377,7 +381,7 @@ export const vapeProducts: Product[] = [
     rangeId: "pro-max-6000",
     idPrefix: "vape-max6000",
     skuLine: "MAX",
-    productName: "Hayati Pro Max+ 6000 Disposable Vape 20mg",
+    productName: "Hayati Pro Max+ 6000 20mg",
     slugPrefix: "hayati-pro-max-6000",
     eachPrice: maxEach,
     boxPrice: maxBox,
@@ -407,7 +411,7 @@ export const vapeProducts: Product[] = [
     rangeId: "pro-ultra-25000",
     idPrefix: "vape-ultra25000",
     skuLine: "ULT",
-    productName: "Hayati Pro Ultra+ 25000 Disposable Vape 20mg",
+    productName: "Hayati Pro Ultra+ 25000 20mg",
     slugPrefix: "hayati-pro-ultra-25000",
     eachPrice: ultraEach,
     boxPrice: ultraBox,
@@ -422,7 +426,7 @@ export const vapeProducts: Product[] = [
     rangeId: "pro-max-10ml-nic-salt",
     idPrefix: "vape-salt10",
     skuLine: "SALT",
-    productName: "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10",
+    productName: "Hayati Pro Max 10ml Nic Salts 10mg",
     slugPrefix: "hayati-pro-max-10ml-nic-salts-10mg",
     eachPrice: 18.99,
     boxPrice: 18.99,

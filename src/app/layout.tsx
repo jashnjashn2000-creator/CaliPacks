@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { AnnouncementBar } from "@/components/layout/AnnouncementBar";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { StickyBasket } from "@/components/layout/StickyBasket";
 import { AgeGate } from "@/components/legal/AgeGate";
 import { CartProvider } from "@/context/CartContext";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -31,12 +32,12 @@ const inter = localFont({
   ],
 });
 
-const jakarta = localFont({
-  src: "../fonts/plus-jakarta-sans-latin.woff2",
-  weight: "200 800",
+const outfit = localFont({
+  src: "../fonts/outfit-latin.woff2",
+  weight: "100 900",
   style: "normal",
   display: "swap",
-  variable: "--font-jakarta",
+  variable: "--font-outfit",
   preload: true,
   adjustFontFallback: "Arial",
   declarations: [
@@ -48,14 +49,14 @@ const jakarta = localFont({
   ],
 });
 
-const fraunces = localFont({
-  src: "../fonts/fraunces-latin.woff2",
-  weight: "100 900",
+const sourceSans = localFont({
+  src: "../fonts/source-sans-3-latin.woff2",
+  weight: "200 900",
   style: "normal",
   display: "swap",
-  variable: "--font-fraunces",
+  variable: "--font-source",
   preload: true,
-  adjustFontFallback: "Times New Roman",
+  adjustFontFallback: "Arial",
   declarations: [
     {
       prop: "unicode-range",
@@ -66,7 +67,7 @@ const fraunces = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#051f20",
+  themeColor: "#12211c",
   width: "device-width",
   initialScale: 1,
 };
@@ -150,7 +151,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en-GB" className={`${inter.variable} ${jakarta.variable} ${fraunces.variable}`}>
+    <html lang="en-GB" className={`${inter.variable} ${outfit.variable} ${sourceSans.variable}`}>
       <body className="antialiased">
         <JsonLd data={localBusinessJsonLd()} />
         <CartProvider>
@@ -159,6 +160,7 @@ export default function RootLayout({
           <Header />
           <main className="min-h-[60vh]">{children}</main>
           <Footer />
+          <StickyBasket />
         </CartProvider>
       </body>
     </html>

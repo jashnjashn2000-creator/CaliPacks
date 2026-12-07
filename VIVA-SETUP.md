@@ -95,7 +95,62 @@ Each command asks you to paste the value.
 
 **Order emails (same as before, keep what you already had):** `ZAPIER_WEBHOOK_URL`, `RESEND_API_KEY`, `OWNER_NOTIFY_EMAIL`, `RESEND_FROM_EMAIL`. The old `STRIPE_*` secrets are no longer used and can be deleted.
 
-**Customer confirmation:** `CUSTOMER_EMAIL_FROM`, a verified sender such as `Smoke Cali <orders@smokecali.co.uk>`. Leave it unset while the sender is still `onboarding@resend.dev`. That address can only deliver to the Resend account owner, so the worker skips the customer email, writes a log line, and still marks the order paid. The shop alert email is unchanged.
+**Customer confirmation:** see “Customer order emails” below. Leave `CUSTOMER_EMAIL_FROM` unset until `orders@smokecali.co.uk` is verified in Resend. The worker then skips the customer email, writes a log line, and still marks the order paid.
+
+### Customer order emails (orders@smokecali.co.uk)
+
+The website does not send these. The checkout worker sends them with Resend after a payment is confirmed. No API key is stored in the website or in git.
+
+Until the domain is verified, checkout keeps working. The customer does not get a confirmation, the worker logs the reason, and the shop alert email is unchanged.
+
+**1. Add the domain in Resend**
+
+1. Sign in at [resend.com](https://resend.com) → **Domains** → **Add domain**.
+2. Enter `smokecali.co.uk`.
+3. Resend shows the DNS records for that domain. Copy those. Do not use sample values from the web. The records are unique to your Resend domain. They are usually a DKIM record (TXT or CNAME, often on a host like `resend._domainkey`) plus an MX and a TXT on a host Resend names (often `send`) for the return path.
+
+**2. Add those records at GoDaddy**
+
+The domain DNS is at GoDaddy.
+
+1. GoDaddy → **My Products** → `smokecali.co.uk` → **DNS** → **Add**.
+2. Add each record Resend listed, with the same type, host, and value.
+3. GoDaddy adds the domain name for you. If Resend’s host is `resend._domainkey.smokecali.co.uk`, type only `resend._domainkey` in the Host box. Typing the full name saves `resend._domainkey.smokecali.co.uk.smokecali.co.uk`, and verification fails.
+4. Do not delete the website’s A records, or any MX records that already receive mail. Only add what Resend shows.
+5. If a TXT record for SPF already exists on that same host, edit it so there is still only one SPF record, and include the Resend value in it. Two SPF records on one host do not work.
+6. Back in Resend, click **Verify**. DNS can take a while. Wait until the domain says **Verified**.
+
+You do not need a mailbox at `orders@`. Replies go to `smokecaliltd@gmail.com`, which the worker sets as the reply-to address.
+
+**3. Set the worker secrets**
+
+From the `cloudflare/checkout-worker` folder, after the domain is verified:
+
+```
+npx wrangler secret put RESEND_API_KEY
+npx wrangler secret put CUSTOMER_EMAIL_FROM
+npx wrangler secret put RESEND_FROM_EMAIL
+npx wrangler secret put OWNER_NOTIFY_EMAIL
+```
+
+Paste these values when each command asks. Do not put them in a file.
+
+| Secret | Value |
+| --- | --- |
+| `RESEND_API_KEY` | The API key from Resend → API Keys. Sending access is enough. |
+| `CUSTOMER_EMAIL_FROM` | `Smoke Cali <orders@smokecali.co.uk>` |
+| `RESEND_FROM_EMAIL` | The same sender, if the shop alert should also come from `orders@`. |
+| `OWNER_NOTIFY_EMAIL` | The inbox that should receive the new-order alert. |
+
+`CUSTOMER_EMAIL_FROM` is used first. If it is empty, the worker uses `RESEND_FROM_EMAIL`. If that is also empty, or either value is `onboarding@resend.dev`, the customer email is skipped. `onboarding@resend.dev` can only deliver to the Resend account owner.
+
+**4. Deploy the worker**
+
+```
+npx wrangler deploy
+```
+
+Place a small test order. The customer should get the confirmation from `orders@smokecali.co.uk`. If Resend rejects the send because the domain is not verified yet, the payment still completes and the error is only in the worker logs.
 
 **Then deploy the worker yourself** (I have not deployed anything): `npx wrangler deploy` from `cloudflare/checkout-worker`. Also publish the updated website as you normally do. The website's `NEXT_PUBLIC_CHECKOUT_API_URL` setting stays the same as before (your worker's address).
 

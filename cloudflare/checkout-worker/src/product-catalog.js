@@ -2853,791 +2853,791 @@ export const PRODUCT_CATALOG = {
   "inStock": true
  },
  "vape-max6000-corner-blackberry-raspberry-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Blackberry Raspberry — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Blackberry Raspberry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-blackberry-raspberry-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Blackberry Raspberry — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Blackberry Raspberry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-banana-ice-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Banana Ice — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Banana Ice — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-banana-ice-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Banana Ice — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Banana Ice — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-mad-blue-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Mad Blue — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Mad Blue — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-mad-blue-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Mad Blue — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Mad Blue — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-strawberry-watermelon-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Strawberry Watermelon — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Strawberry Watermelon — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-corner-strawberry-watermelon-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Corner Shop — Strawberry Watermelon — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Strawberry Watermelon — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-strawberry-raspberry-cherry-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Strawberry Raspberry Cherry — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Cherry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-strawberry-raspberry-cherry-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Strawberry Raspberry Cherry — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Cherry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-lemon-and-lime-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Lemon & Lime — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Lemon & Lime — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-lemon-and-lime-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Lemon & Lime — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Lemon & Lime — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-blue-sour-raspberry-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Blue Sour Raspberry — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Blue Sour Raspberry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-blue-sour-raspberry-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Blue Sour Raspberry — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Blue Sour Raspberry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-juicy-peach-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Juicy Peach — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Juicy Peach — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-market-juicy-peach-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Market — Juicy Peach — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Juicy Peach — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-strawberry-raspberry-ice-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Strawberry Raspberry Ice — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Ice — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-strawberry-raspberry-ice-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Strawberry Raspberry Ice — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Ice — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-pink-lemonade-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Pink Lemonade — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Pink Lemonade — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-pink-lemonade-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Pink Lemonade — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Pink Lemonade — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-mr-blue-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Mr Blue — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Mr Blue — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-mr-blue-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Mr Blue — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Mr Blue — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-summer-dream-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Summer Dream — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Summer Dream — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-sorbet-summer-dream-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Sorbet — Summer Dream — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Summer Dream — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-berry-lemonade-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Berry Lemonade — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Berry Lemonade — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-berry-lemonade-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Berry Lemonade — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Berry Lemonade — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-blue-razz-pineapple-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Blue Razz Pineapple — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Blue Razz Pineapple — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-blue-razz-pineapple-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Blue Razz Pineapple — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Blue Razz Pineapple — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-blueberry-raspberry-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Blueberry Raspberry — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Blueberry Raspberry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-blueberry-raspberry-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Blueberry Raspberry — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Blueberry Raspberry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-blue-razz-gb-each": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Blue Razz GB — Each",
+  "name": "Hayati Pro Max+ 6000 20mg — Blue Razz GB — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-max6000-electric-blue-razz-gb-box": {
-  "name": "Hayati Pro Max+ 6000 Disposable Vape 20mg – Electric — Blue Razz GB — Box",
+  "name": "Hayati Pro Max+ 6000 20mg — Blue Razz GB — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-blackberry-raspberry-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Blackberry Raspberry — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blackberry Raspberry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-blackberry-raspberry-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Blackberry Raspberry — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blackberry Raspberry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-banana-ice-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Banana Ice — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Banana Ice — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-banana-ice-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Banana Ice — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Banana Ice — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-mad-blue-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Mad Blue — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mad Blue — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-mad-blue-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Mad Blue — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mad Blue — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-strawberry-watermelon-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Strawberry Watermelon — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Watermelon — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-corner-strawberry-watermelon-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Corner Shop — Strawberry Watermelon — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Watermelon — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-strawberry-raspberry-cherry-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Strawberry Raspberry Cherry — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Cherry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-strawberry-raspberry-cherry-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Strawberry Raspberry Cherry — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Cherry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-lemon-and-lime-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Lemon & Lime — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Lemon & Lime — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-lemon-and-lime-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Lemon & Lime — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Lemon & Lime — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-blue-sour-raspberry-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Blue Sour Raspberry — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Sour Raspberry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-blue-sour-raspberry-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Blue Sour Raspberry — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Sour Raspberry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-juicy-peach-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Juicy Peach — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Juicy Peach — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-market-juicy-peach-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Market — Juicy Peach — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Juicy Peach — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-strawberry-raspberry-ice-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Strawberry Raspberry Ice — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Ice — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-strawberry-raspberry-ice-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Strawberry Raspberry Ice — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Ice — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-pink-lemonade-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Pink Lemonade — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Pink Lemonade — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-pink-lemonade-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Pink Lemonade — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Pink Lemonade — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-mr-blue-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Mr Blue — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mr Blue — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-mr-blue-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Mr Blue — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mr Blue — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-summer-dream-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Summer Dream — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Summer Dream — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-sorbet-summer-dream-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Sorbet — Summer Dream — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Summer Dream — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-berry-lemonade-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Berry Lemonade — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Berry Lemonade — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-berry-lemonade-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Berry Lemonade — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Berry Lemonade — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-blue-razz-pineapple-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Blue Razz Pineapple — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz Pineapple — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-blue-razz-pineapple-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Blue Razz Pineapple — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz Pineapple — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-blueberry-raspberry-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Blueberry Raspberry — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blueberry Raspberry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-blueberry-raspberry-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Blueberry Raspberry — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blueberry Raspberry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-blue-razz-gb-each": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Blue Razz GB — Each",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz GB — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-maxpods-electric-blue-razz-gb-box": {
-  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg – Electric — Blue Razz GB — Box",
+  "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz GB — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-cherry-berry-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Cherry Berry — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Cherry Berry — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-cherry-berry-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Cherry Berry — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Cherry Berry — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-lemon-and-lime-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Lemon & Lime — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-lemon-and-lime-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Lemon & Lime — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-mr-blue-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Mr Blue — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Mr Blue — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-mr-blue-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Mr Blue — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Mr Blue — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-grape-gb-strawberry-gb-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Grape GB / Strawberry GB — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Strawberry GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-pick-grape-gb-strawberry-gb-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Pick & Mix — Grape GB / Strawberry GB — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Strawberry GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-strawberry-ice-strawberry-raspberry-ice-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Strawberry Ice / Strawberry Raspberry Ice — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Ice / Strawberry Raspberry Ice — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-strawberry-ice-strawberry-raspberry-ice-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Strawberry Ice / Strawberry Raspberry Ice — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Ice / Strawberry Raspberry Ice — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-fresh-mint-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Fresh Mint — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Fresh Mint — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-blue-sour-raspberry-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Blue Sour Raspberry — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blue Sour Raspberry — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-blue-sour-raspberry-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Blue Sour Raspberry — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blue Sour Raspberry — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-mango-peach-pineapple-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Mango Peach Pineapple — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Mango Peach Pineapple — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-street-mango-peach-pineapple-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – High Street — Mango Peach Pineapple — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Mango Peach Pineapple — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-blueberry-hbubba-watermelon-hbubba-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Blueberry H'Bubba / Watermelon H'Bubba — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry H'Bubba / Watermelon H'Bubba — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-blueberry-hbubba-watermelon-hbubba-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Blueberry H'Bubba / Watermelon H'Bubba — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry H'Bubba / Watermelon H'Bubba — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-cola-ice-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Cola Ice — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Cola Ice — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-cola-ice-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Cola Ice — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Cola Ice — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-blueberry-raspberry-mr-blue-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Blueberry Raspberry / Mr Blue — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry Raspberry / Mr Blue — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-blueberry-raspberry-mr-blue-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Blueberry Raspberry / Mr Blue — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry Raspberry / Mr Blue — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-strawberry-watermelon-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Strawberry Watermelon — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Watermelon — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-fair-strawberry-watermelon-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Fairground — Strawberry Watermelon — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Watermelon — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-fruit-twist-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Fruit Twist — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Fruit Twist — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-fruit-twist-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Fruit Twist — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Fruit Twist — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-grape-gb-blue-razz-gb-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Grape GB / Blue Razz GB — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Blue Razz GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-grape-gb-blue-razz-gb-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Grape GB / Blue Razz GB — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Blue Razz GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-blue-razz-cherry-blue-razz-gb-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Blue Razz Cherry / Blue Razz GB — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz Cherry / Blue Razz GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-blue-razz-cherry-blue-razz-gb-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Blue Razz Cherry / Blue Razz GB — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz Cherry / Blue Razz GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-lemon-and-lime-summer-dream-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Lemon & Lime / Summer Dream — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime / Summer Dream — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-lemon-and-lime-summer-dream-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Lemon & Lime / Summer Dream — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime / Summer Dream — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-blue-razz-gb-each": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Blue Razz GB — Each",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
   "inStock": true
  },
  "vape-ultra25000-twist-blue-razz-gb-box": {
-  "name": "Hayati Pro Ultra+ 25000 Disposable Vape 20mg – Twist — Blue Razz GB — Box",
+  "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-orchard-blue-razz-cherry-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Blue Razz Cherry — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blue Razz Cherry — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-orchard-banana-ice-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Banana Ice — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Banana Ice — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-orchard-mr-blue-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Mr Blue — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Mr Blue — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-orchard-summer-dream-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Orchard — Summer Dream — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Summer Dream — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-picnic-pink-lemonade-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Pink Lemonade — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Pink Lemonade — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-picnic-lemon-and-lime-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Lemon & Lime — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Lemon & Lime — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-picnic-mad-blue-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Mad Blue — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Mad Blue — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-picnic-cola-ice-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Picnic — Cola Ice — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Cola Ice — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-tropic-juicy-peach-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Juicy Peach — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Juicy Peach — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-tropic-blueberry-raspberry-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Blueberry Raspberry — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blueberry Raspberry — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-tropic-mango-peach-pineapple-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Mango Peach Pineapple — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Mango Peach Pineapple — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-tropic-strawberry-raspberry-ice-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Tropic — Strawberry Raspberry Ice — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Strawberry Raspberry Ice — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-carnival-fresh-mint-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Fresh Mint — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Fresh Mint — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-carnival-blue-razz-gb-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Blue Razz Gummy Bear — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blue Razz Gummy Bear — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-carnival-berry-lemonade-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Berry Lemonade — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Berry Lemonade — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true
  },
  "vape-salt10-carnival-blue-sour-raspberry-box": {
-  "name": "Hayati Pro Max 10ml Nic Salts 10mg – Box of 10 – Carnival — Blue Sour Raspberry — Box of 10",
+  "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blue Sour Raspberry — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
