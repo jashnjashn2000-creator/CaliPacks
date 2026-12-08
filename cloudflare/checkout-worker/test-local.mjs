@@ -237,7 +237,7 @@ assert.equal(rolls.subtotalPence, 599 + 699 + 799);
 assert.equal(rolls.shippingPence, 399);
 
 // 10. Cali Packs: £0.22 from 25, £0.20 once that line is 50+.
-// Postage is £2.99 up to and including 200 packs in the order, £3.50 over 200.
+// Postage is £2.99 up to 200 packs in the order, £3.99 for 201–400, £5.50 for 401–600, £6.59 over 600.
 assert.throws(() => buildTotals([{ productId: "pack-001", quantity: 24 }]), /minimum order/);
 const pack25 = buildTotals([{ productId: "pack-001", quantity: 25, unitPrice: 0.01 }]);
 assert.equal(pack25.lines[0].unitPence, 22);
@@ -264,17 +264,20 @@ assert.equal(pack200.shippingPence, 299);
 const pack201 = buildTotals([{ productId: "pack-001", quantity: 201 }]);
 assert.equal(pack201.lines[0].unitPence, 18);
 assert.equal(pack201.subtotalPence, 201 * 18);
-assert.equal(pack201.shippingPence, 350);
+assert.equal(pack201.shippingPence, 399);
+for (const [qty, expected] of [[400, 399], [401, 550], [600, 550], [601, 659], [650, 659]]) {
+  assert.equal(buildTotals([{ productId: "pack-001", quantity: qty }]).shippingPence, expected, `${qty} packs`);
+}
 const packsAcrossDesigns = buildTotals([
   { productId: "pack-001", quantity: 100 },
   { productId: "pack-002", quantity: 101 },
 ]);
-assert.equal(packsAcrossDesigns.shippingPence, 350);
+assert.equal(packsAcrossDesigns.shippingPence, 399);
 const packsWithFree = buildTotals([
   { productId: "pack-001", quantity: 250 },
   { productId: "shop-mz100", quantity: 1 },
 ]);
-assert.equal(packsWithFree.shippingPence, 350);
+assert.equal(packsWithFree.shippingPence, 399);
 const packsWithMedium = buildTotals([
   { productId: "pack-001", quantity: 50 },
   { productId: "shop-bong-m-01", quantity: 1 },
@@ -284,7 +287,7 @@ const packsWithSmall = buildTotals([
   { productId: "pack-001", quantity: 250 },
   { productId: "shop-swan-pipe", quantity: 1 },
 ]);
-assert.equal(packsWithSmall.shippingPence, 399); // £3.99 beats the £3.50 pack band, charged once
+assert.equal(packsWithSmall.shippingPence, 399); // £3.99 swan pipe equals the £3.99 pack band, charged once
 // 25 + 25 of the same design merges to 50 and takes the £0.20 price.
 const merged = buildTotals([
   { productId: "pack-003", quantity: 25 },
@@ -422,7 +425,11 @@ const standardStill = buildTotals([{ productId: "pack-001", quantity: 25 }]);
 assert.equal(standardStill.shippingPence, 299);
 
 assert.equal(quotePostagePence([{ caliPack: true, quantity: 200, postagePence: 399 }]), 299);
-assert.equal(quotePostagePence([{ caliPack: true, quantity: 201, postagePence: 9999 }]), 350);
+assert.equal(quotePostagePence([{ caliPack: true, quantity: 201, postagePence: 9999 }]), 399);
+assert.equal(quotePostagePence([{ caliPack: true, quantity: 400, postagePence: 9999 }]), 399);
+assert.equal(quotePostagePence([{ caliPack: true, quantity: 401, postagePence: 9999 }]), 550);
+assert.equal(quotePostagePence([{ caliPack: true, quantity: 600, postagePence: 9999 }]), 550);
+assert.equal(quotePostagePence([{ caliPack: true, quantity: 601, postagePence: 9999 }]), 659);
 assert.equal(
   quotePostagePence([
     { caliPack: true, quantity: 25, postagePence: 399 },
@@ -541,7 +548,10 @@ assert.match(customerMail.html, /Postage: £2\.99/);
 assert.match(customerMail.html, /Total: £12\.99/);
 assert.match(customerMail.html, /https:\/\/smokecali\.co\.uk\/returns\//);
 assert.equal(ownerMail.subject.startsWith("New Smoke Cali order"), true);
-assert.equal(ownerMail.html, undefined);
+assert.match(ownerMail.text, /50× Rainbow Candy/);
+assert.match(ownerMail.html, /<img src="https:\/\/smokecali\.co\.uk\/products\/thumbs\/pack-001\.webp" alt="Rainbow Candy" width="72"/);
+assert.match(ownerMail.html, /50×<\/strong> Rainbow Candy/);
+assert.doesNotMatch(customerMail.html, /<img/);
 
 const TXG = "99999999-2222-3333-4444-555555555555";
 paidTx(TXG);

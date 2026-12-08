@@ -11,7 +11,8 @@
  * Cali Packs and stash can packs of 10 are the exceptions. Their postage is
  * not the figure stored on the product; it depends on how many of that kind
  * are in the basket:
- *   Cali Packs: £2.99 up to and including 200 packs, £3.50 when over 200.
+ *   Cali Packs: £2.99 up to and including 200 packs, £3.99 for 201–400,
+ *   £5.50 for 401–600, £6.59 over 600.
  *   Stash can packs of 10: £2.99 for 1 to 4 packs, £3.99 for 5 or more packs.
  *   Ice cream cup cans: sold as packs of 10. Postage counts the cups
  *   (10 per pack): £2.99 up to and including 40 cups, £3.50 above 40.
@@ -21,7 +22,7 @@
  * It replaces standard postage. It is not added on top.
  * It counts bags the same way as standard bag postage, with its own tiers:
  * £4.99 up to and including 200 bags, £5.99 for 201–600 bags, £7.50 over 600.
- * Standard bag postage is unchanged (£2.99 up to 200, £3.50 over 200).
+ * Standard bag postage has its own four tiers (see below).
  * A basket that also contains anything else cannot use next day.
  *
  * Basket postage is the HIGHEST single postage, charged ONCE.
@@ -49,12 +50,16 @@ export const VAPE_BOX_POSTAGE_PENCE = 399;
 
 /** Cali Pack postage bands, in pence. Up to and including this many packs is the lower rate. */
 export const CALI_PACK_POSTAGE_MAX_QTY = 200;
+export const CALI_PACK_POSTAGE_MID_QTY = 400;
+export const CALI_PACK_POSTAGE_HIGH_QTY = 600;
 export const CALI_PACK_POSTAGE_UP_TO_PENCE = 299;
-export const CALI_PACK_POSTAGE_OVER_PENCE = 350;
+export const CALI_PACK_POSTAGE_UP_TO_400_PENCE = 399;
+export const CALI_PACK_POSTAGE_UP_TO_600_PENCE = 550;
+export const CALI_PACK_POSTAGE_OVER_600_PENCE = 659;
 
 /** Customer-facing Cali Pack postage line. */
 export const CALI_PACK_POSTAGE_LABEL =
-  "Postage £2.99 up to 200 packs, £3.50 over 200 packs";
+  "Postage £2.99 up to 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs, £6.59 over 600 packs";
 
 /** Stash can pack-of-10 postage bands, in pence. Up to and including this many packs is the lower rate. */
 export const STASH_CAN_POSTAGE_MAX_PACKS = 4;
@@ -105,7 +110,9 @@ export const NEXT_DAY_DELIVERY_FROM_LINE = "Next day from £4.99 (order by 10am,
 /** Bullets for the delivery-price expander and the delivery page. */
 export const STANDARD_BAG_POSTAGE_TIERS = [
   { label: "Up to 200 bags", price: "£2.99" },
-  { label: "Over 200 bags", price: "£3.50" },
+  { label: "201–400 bags", price: "£3.99" },
+  { label: "401–600 bags", price: "£5.50" },
+  { label: "Over 600 bags", price: "£6.59" },
 ];
 
 export const NEXT_DAY_POSTAGE_TIERS = [
@@ -118,7 +125,7 @@ export const DELIVERY_SERVICE = "Evri tracked delivery";
 
 /** Shown beside the postage total. Postage is not calculated from weight. */
 export const POSTAGE_RULE =
-  "Cali Packs are postage £2.99 up to 200 packs in the order, and £3.50 over 200 packs. Stash can packs of 10 are postage £2.99, or £3.99 if you order 5 or more packs. Ice cream cup cans are postage £2.99 up to 40 cups, and £3.50 above 40. Hayati vapes are postage £3.10 each. Postage is £3.99 when the order includes a vape box. Every other product shows its own UK postage, or free UK delivery. When you order several items you pay the highest postage once. If every item includes free delivery, postage is £0.";
+  "Cali Packs are postage £2.99 up to 200 packs in the order, £3.99 for 201–400 packs, £5.50 for 401–600 packs, and £6.59 over 600 packs. Stash can packs of 10 are postage £2.99, or £3.99 if you order 5 or more packs. Ice cream cup cans are postage £2.99 up to 40 cups, and £3.50 above 40. Hayati vapes are postage £3.10 each. Postage is £3.99 when the order includes a vape box. Every other product shows its own UK postage, or free UK delivery. When you order several items you pay the highest postage once. If every item includes free delivery, postage is £0.";
 
 /**
  * Postage in pence for one non-pack line. Missing or non-numeric values use the default.
@@ -131,13 +138,17 @@ export function linePostagePence(postagePence) {
   return Math.max(0, Math.round(n));
 }
 
-/** One Cali Pack postage for the whole basket, from the total number of packs. */
+/**
+ * One Cali Pack postage for the whole basket, from the total number of packs.
+ * £2.99 up to 200, £3.99 for 201–400, £5.50 for 401–600, £6.59 over 600.
+ */
 export function caliPackPostagePence(totalPacks) {
   const qty = Math.floor(Number(totalPacks) || 0);
   if (qty < 1) return 0;
-  return qty <= CALI_PACK_POSTAGE_MAX_QTY
-    ? CALI_PACK_POSTAGE_UP_TO_PENCE
-    : CALI_PACK_POSTAGE_OVER_PENCE;
+  if (qty <= CALI_PACK_POSTAGE_MAX_QTY) return CALI_PACK_POSTAGE_UP_TO_PENCE;
+  if (qty <= CALI_PACK_POSTAGE_MID_QTY) return CALI_PACK_POSTAGE_UP_TO_400_PENCE;
+  if (qty <= CALI_PACK_POSTAGE_HIGH_QTY) return CALI_PACK_POSTAGE_UP_TO_600_PENCE;
+  return CALI_PACK_POSTAGE_OVER_600_PENCE;
 }
 
 /** One stash can pack postage for the whole basket, from the total number of packs of 10. */

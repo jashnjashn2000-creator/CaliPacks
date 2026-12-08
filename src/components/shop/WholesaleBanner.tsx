@@ -30,7 +30,9 @@ export function WholesaleBanner() {
               UK postage
             </p>
             <p className="text-lg font-black leading-tight">£2.99 up to 200</p>
-            <p className="text-xs font-semibold text-white/70">£3.50 over 200 packs</p>
+            <p className="text-xs font-semibold text-white/70">£3.99 for 201–400 packs</p>
+            <p className="text-xs font-semibold text-white/70">£5.50 for 401–600 packs</p>
+            <p className="text-xs font-semibold text-white/70">£6.59 over 600 packs</p>
           </div>
         </div>
       </div>
