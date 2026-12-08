@@ -66,7 +66,7 @@ export default function HomePage() {
       />
       <CategorySection
         title="Latest Cali Packs"
-        subtitle="HD studio photography. £0.22 each · minimum 25 pcs · 50+ for £0.20 each. Postage £2.99 up to 200 packs, £3.50 over 200 packs."
+        subtitle="HD studio photography. £0.22 each · minimum 25 pcs · 50+ for £0.20 each. Postage £2.99 up to 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs, £6.59 over 600 packs."
         products={latest}
         viewAllHref="/shop/cali-packs"
         eagerCount={0}

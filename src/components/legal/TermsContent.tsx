@@ -85,7 +85,8 @@ export function TermsContent() {
       <p>
         We deliver to UK addresses only, by <strong>{deliveryService}</strong>. Each product shows its own
         UK postage, or free UK delivery. Cali Packs are postage £2.99 when the order contains up to and
-        including 200 packs, and £3.50 when it contains more than 200 packs. That rate uses the total
+        including 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs,
+        and £6.59 when it contains more than 600 packs. That rate uses the total
         number of Cali Packs in the order. Stash can packs of 10 are postage £2.99, or £3.99 if the order
         contains 5 or more of those packs. Ice cream cup cans are postage £2.99 up to 40 cups in the
         order, and £3.50 above 40. Hayati vapes are postage £3.10 on a single. Postage is £3.99 when the

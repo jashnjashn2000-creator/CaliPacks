@@ -90,7 +90,7 @@ export default function AboutPage() {
               <div><dt className="font-semibold text-ink">Opening hours</dt><dd className="text-graphite/70">Monday–Sunday, 9:30am–7:30pm</dd></div>
               <div><dt className="font-semibold text-ink">Phone &amp; WhatsApp</dt><dd className="text-graphite/70"><a href={contactInfo.phoneHref} className="hover:underline">{contactInfo.phone}</a></dd></div>
               <div><dt className="font-semibold text-ink">Email</dt><dd className="text-graphite/70"><a href={`mailto:${contactInfo.email}`} className="hover:underline">{contactInfo.email}</a></dd></div>
-              <div><dt className="font-semibold text-ink">Online store</dt><dd className="text-graphite/70">Evri tracked delivery, usually 2–3 working days after dispatch. Cali Packs are postage £2.99 up to 200 packs and £3.50 over 200. Other products show their own postage. Ordering several items, you pay the highest postage once. Dispatched in 2–3 business days</dd></div>
+              <div><dt className="font-semibold text-ink">Online store</dt><dd className="text-graphite/70">Evri tracked delivery, usually 2–3 working days after dispatch. Cali Packs are postage £2.99 up to 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs, and £6.59 over 600 packs. Other products show their own postage. Ordering several items, you pay the highest postage once. Dispatched in 2–3 business days</dd></div>
               <div><dt className="font-semibold text-ink">Age policy</dt><dd className="text-graphite/70">Customers must be 18 or over</dd></div>
             </dl>
             <p className="mt-6 text-sm text-graphite/60">

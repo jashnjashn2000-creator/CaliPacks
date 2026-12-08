@@ -1852,7 +1852,7 @@ function withCaliPackOffer(product: Product): Product {
     "£0.22 each, or £0.20 each from 50 of this design",
     CALI_PACK_DEAL_BULLET,
     "Minimum order 25",
-    "Postage £2.99 up to 200 packs, £3.50 over 200",
+    "Postage £2.99 up to 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs, £6.59 over 600 packs",
   ];
   return {
     ...priced,

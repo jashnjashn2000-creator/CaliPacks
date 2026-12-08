@@ -3,7 +3,8 @@
  * Trusted price list used by the checkout worker. Prices and postage are in PENCE.
  * postagePence 0 means free UK delivery. Omitted product postage becomes 399 (£3.99).
  * caliPack products ignore that stored postage: the basket rate is £2.99 up to 200
- * packs in the order and £3.50 over 200 (see shipping-rates.js).
+ * packs in the order, £3.99 for 201–400, £5.50 for 401–600 and £6.59 over 600
+ * (see shipping-rates.js).
  * stashCan products (packs of 10) ignore stored postage: £2.99 for 1 to 4 packs,
  * £3.99 for 5 or more packs.
  * iceCup products are packs of 10. Postage ignores the stored figure and counts
@@ -14,6 +15,7 @@
  * zipperBox products are grip seal boxes. 3 or more in an order are 5% off each box.
  * 128 or more caliPack bags are £0.18 each (see order-deals.js). That price is not stored here.
  * bulkPricePence replaces pricePence when the line quantity is at least bulkMinQty.
+ * image is the site path of the product photo (shown as a small thumbnail in the owner order email).
  * Generated from src/data/products.ts + src/data/shop-stock.ts.
  */
 export const PRODUCT_CATALOG = {
@@ -24,6 +26,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-001.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -34,6 +37,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-002.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -44,6 +48,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-003.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -54,6 +59,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-004.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -64,6 +70,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-005.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -74,6 +81,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-006.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -84,6 +92,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-007.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -94,6 +103,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-008.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -104,6 +114,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-009.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -114,6 +125,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-010.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -124,6 +136,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-011.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -134,6 +147,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-012.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -144,6 +158,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-013.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -154,6 +169,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-014.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -164,6 +180,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-015.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -174,6 +191,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-016.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -184,6 +202,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-017.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -194,6 +213,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-018.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -204,6 +224,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-019.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -214,6 +235,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-020.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -224,6 +246,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-021.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -234,6 +257,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-022.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -244,6 +268,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-023.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -254,6 +279,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-024.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -264,6 +290,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-025.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -274,6 +301,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-026.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -284,6 +312,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-027.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -294,6 +323,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-028.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -304,6 +334,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-029.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -314,6 +345,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-030.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -324,6 +356,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-031.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -334,6 +367,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-032.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -344,6 +378,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-033.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -354,6 +389,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-034.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -364,6 +400,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-035.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -374,6 +411,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-036.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -384,6 +422,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-037.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -394,6 +433,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-038.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -404,6 +444,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-039.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -414,6 +455,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-040.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -424,6 +466,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-041.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -434,6 +477,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-042.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -444,6 +488,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-043.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -454,6 +499,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-044.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -464,6 +510,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-045.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -474,6 +521,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-046.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -484,6 +532,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-047.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -494,6 +543,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-048.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -504,6 +554,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-049.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -514,6 +565,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-050.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -524,6 +576,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-051.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -534,6 +587,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-052.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -544,6 +598,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-053.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -554,6 +609,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-054.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -564,6 +620,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-055.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -574,6 +631,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-056.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -584,6 +642,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-057.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -594,6 +653,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-058.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -604,6 +664,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-059.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -614,6 +675,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-060.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -624,6 +686,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-061.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -634,6 +697,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-062.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -644,6 +708,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-063.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -654,6 +719,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-064.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -664,6 +730,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-065.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -674,6 +741,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-066.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -684,6 +752,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-067.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -694,6 +763,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-068.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -704,6 +774,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-069.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -714,6 +785,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-070.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -724,6 +796,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-071.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -734,6 +807,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-072.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -744,6 +818,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-073.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -754,6 +829,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-074.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -764,6 +840,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-075.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -774,6 +851,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-076.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -784,6 +862,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-077.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -794,6 +873,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-078.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -804,6 +884,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-079.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -814,6 +895,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-080.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -824,6 +906,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-081.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -834,6 +917,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-082.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -844,6 +928,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-083.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -854,6 +939,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-084.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -864,6 +950,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-085.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -874,6 +961,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-086.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -884,6 +972,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-087.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -894,6 +983,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-088.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -904,6 +994,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-089.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -914,6 +1005,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-090.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -924,6 +1016,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-091.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -934,6 +1027,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-092.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -944,6 +1038,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-093.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -954,6 +1049,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-094.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -964,6 +1060,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-095.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -974,6 +1071,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-096.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -984,6 +1082,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-097.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -994,6 +1093,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-098.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1004,6 +1104,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-099.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1014,6 +1115,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-100.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1024,6 +1126,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-101.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1034,6 +1137,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-102.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1044,6 +1148,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-103.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1054,6 +1159,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-104.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1064,6 +1170,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-105.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1074,6 +1181,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-106.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1084,6 +1192,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-107.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1094,6 +1203,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-108.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1104,6 +1214,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-109.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1114,6 +1225,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-110.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1124,6 +1236,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-111.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1134,6 +1247,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-112.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1144,6 +1258,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-113.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1154,6 +1269,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-114.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1164,6 +1280,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-115.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1174,6 +1291,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-116.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1184,6 +1302,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-117.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1194,6 +1313,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-118.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1204,6 +1324,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-119.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1214,6 +1335,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-120.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1224,6 +1346,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-121.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1234,6 +1357,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-122.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1244,6 +1368,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-123.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1254,6 +1379,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-124.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1264,6 +1390,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-125.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1274,6 +1401,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-126.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1284,6 +1412,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-127.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1294,6 +1423,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-128.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1304,6 +1434,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-129.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1314,6 +1445,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-130.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1324,6 +1456,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-131.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1334,6 +1467,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-132.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1344,6 +1478,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-133.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1354,6 +1489,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-134.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1364,6 +1500,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-135.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1374,6 +1511,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-136.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1384,6 +1522,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-137.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1394,6 +1533,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-138.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1404,6 +1544,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-139.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1414,6 +1555,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-140.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1424,6 +1566,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-141.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1434,6 +1577,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-142.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1444,6 +1588,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-143.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1454,6 +1599,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-144.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1464,6 +1610,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-145.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1474,6 +1621,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-146.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1484,6 +1632,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-147.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1494,6 +1643,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-148.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1504,6 +1654,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-149.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1514,6 +1665,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-150.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1524,6 +1676,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-151.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1534,6 +1687,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-152.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1544,6 +1698,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-153.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1554,6 +1709,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-154.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1564,6 +1720,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-155.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1574,6 +1731,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-156.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1584,6 +1742,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-157.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1594,6 +1753,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-158.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1604,6 +1764,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-159.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1614,6 +1775,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-160.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1624,6 +1786,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-161.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1634,6 +1797,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-162.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1644,6 +1808,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-163.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1654,6 +1819,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-164.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1664,6 +1830,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-165.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1674,6 +1841,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-166.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1684,6 +1852,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-167.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1694,6 +1863,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-168.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1704,6 +1874,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-169.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1714,6 +1885,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-170.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1724,6 +1896,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-171.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1734,6 +1907,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-172.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1744,6 +1918,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "image": "/products/pack-173.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
  },
@@ -1753,7 +1928,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-cherry-pie-gelato.webp"
  },
  "shop-can-alien-space": {
   "name": "Alien Space Stash Can – Pack of 10",
@@ -1761,7 +1937,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-alien-space.webp"
  },
  "shop-can-gorilla-glue": {
   "name": "Gorilla Glue Stash Can – Pack of 10",
@@ -1769,7 +1946,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-gorilla-glue.webp"
  },
  "shop-can-zkittles": {
   "name": "Zkittles Stash Can – Pack of 10",
@@ -1777,7 +1955,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-zkittles.webp"
  },
  "shop-can-blue-cheese": {
   "name": "Blue Cheese Stash Can – Pack of 10",
@@ -1785,7 +1964,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-blue-cheese.webp"
  },
  "shop-can-gush": {
   "name": "Gush Stash Can – Pack of 10",
@@ -1793,7 +1973,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-gush.webp"
  },
  "shop-can-skittlez": {
   "name": "Skittlez Stash Can – Pack of 10",
@@ -1801,7 +1982,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-skittlez.webp"
  },
  "shop-can-rainbow-belts": {
   "name": "Rainbow Belts Stash Can – Pack of 10",
@@ -1809,7 +1991,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-rainbow-belts.webp"
  },
  "shop-can-gelato-45": {
   "name": "Gelato 45 Stash Can – Pack of 10",
@@ -1817,7 +2000,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-gelato-45.webp"
  },
  "shop-can-lemonhead": {
   "name": "Lemonhead Stash Can – Pack of 10",
@@ -1825,7 +2009,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "stashCan": true
+  "stashCan": true,
+  "image": "/shop/can-lemonhead.webp"
  },
  "shop-cup-kool-aid-sharkleberry-fin": {
   "name": "Kool-Aid Sharkleberry Fin Can – Pack of 10",
@@ -1833,7 +2018,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-kool-aid-sharkleberry-fin.webp"
  },
  "shop-cup-candy-chups": {
   "name": "Candy Chups Can – Pack of 10",
@@ -1841,7 +2027,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-candy-chups.webp"
  },
  "shop-cup-gelato-runtz": {
   "name": "Gelato Runtz Can – Pack of 10",
@@ -1849,7 +2036,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-gelato-runtz.webp"
  },
  "shop-cup-hi-cheu-strawberry": {
   "name": "Hi-Cheu Strawberry Can – Pack of 10",
@@ -1857,7 +2045,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-hi-cheu-strawberry.webp"
  },
  "shop-cup-canada-za-lemon-cherry-ginger-ale": {
   "name": "Canada Za Lemon Cherry Ginger Ale Can – Pack of 10",
@@ -1865,7 +2054,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-canada-za-lemon-cherry-ginger-ale.webp"
  },
  "shop-cup-whoppers": {
   "name": "Whoppers Can – Pack of 10",
@@ -1873,7 +2063,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-whoppers.webp"
  },
  "shop-cup-zabubu-macaroonz": {
   "name": "Zabubu Macaroonz Can – Pack of 10",
@@ -1881,7 +2072,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-zabubu-macaroonz.webp"
  },
  "shop-cup-fanta-bomb-pop-watermelon": {
   "name": "Fanta Bomb Pop Watermelon Can – Pack of 10",
@@ -1889,7 +2081,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-fanta-bomb-pop-watermelon.webp"
  },
  "shop-cup-strawberry-nerdz": {
   "name": "Strawberry Nerdz Can – Pack of 10",
@@ -1897,7 +2090,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-strawberry-nerdz.webp"
  },
  "shop-cup-jolly-rancher-tropical": {
   "name": "Jolly Rancher Tropical Can – Pack of 10",
@@ -1905,7 +2099,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-jolly-rancher-tropical.webp"
  },
  "shop-cup-bubblicious-pink-lemonade": {
   "name": "Bubblicious Pink Lemonade Can – Pack of 10",
@@ -1913,7 +2108,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-bubblicious-pink-lemonade.webp"
  },
  "shop-cup-hersheys-milk-chocolate": {
   "name": "Hershey's Milk Chocolate Can – Pack of 10",
@@ -1921,7 +2117,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-hersheys-milk-chocolate.webp"
  },
  "shop-cup-trop-cherry": {
   "name": "Trop Cherry Can – Pack of 10",
@@ -1929,7 +2126,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-trop-cherry.webp"
  },
  "shop-cup-ice-cream-cake": {
   "name": "Ice Cream Cake Can – Pack of 10",
@@ -1937,7 +2135,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-ice-cream-cake.webp"
  },
  "shop-cup-reeses-peanut-butter-cups": {
   "name": "Reese's Peanut Butter Cups Can – Pack of 10",
@@ -1945,175 +2144,200 @@ export const PRODUCT_CATALOG = {
   "postagePence": 299,
   "minOrder": 1,
   "inStock": true,
-  "iceCup": true
+  "iceCup": true,
+  "image": "/shop/cup-reeses-peanut-butter-cups.webp"
  },
  "shop-vacuum-rolls": {
   "name": "Black Vacuum Sealer Rolls — 15 cm wide",
   "pricePence": 599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vacuum-sealer-rolls.webp"
  },
  "shop-vacuum-rolls-m": {
   "name": "Black Vacuum Sealer Rolls — 20 cm wide",
   "pricePence": 699,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vacuum-sealer-rolls.webp"
  },
  "shop-vacuum-rolls-l": {
   "name": "Black Vacuum Sealer Rolls — 28 cm wide",
   "pricePence": 799,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vacuum-sealer-rolls.webp"
  },
  "shop-vacuum-rolls-all": {
   "name": "Black Vacuum Sealer Rolls — 15 cm, 20 cm and 28 cm wide",
   "pricePence": 2199,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vacuum-sealer-rolls.webp"
  },
  "shop-vacuum-sealer": {
   "name": "Compact Vacuum Sealer Machine",
   "pricePence": 1999,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vacuum-sealer.webp"
  },
  "shop-bnd-vac-rolls": {
   "name": "Vacuum Sealer + 3 Black Rolls Bundle",
   "pricePence": 3699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/sealer-machine.webp"
  },
  "shop-bnd-gr-gold-mz": {
   "name": "Grinder + Digital Scale Bundle — Gold Honeycomb Grinder and On Balance MZ-100 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-gold-t3": {
   "name": "Grinder + Digital Scale Bundle — Gold Honeycomb Grinder and My Weigh Triton T3 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-teal-mz": {
   "name": "Grinder + Digital Scale Bundle — Teal 4-Piece Grinder and On Balance MZ-100 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-teal-t3": {
   "name": "Grinder + Digital Scale Bundle — Teal 4-Piece Grinder and My Weigh Triton T3 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-clover-mz": {
   "name": "Grinder + Digital Scale Bundle — Crystal Clover Grinder and On Balance MZ-100 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-clover-t3": {
   "name": "Grinder + Digital Scale Bundle — Crystal Clover Grinder and My Weigh Triton T3 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-charm-mz": {
   "name": "Grinder + Digital Scale Bundle — Crystal Charm Grinder and On Balance MZ-100 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-bnd-gr-charm-t3": {
   "name": "Grinder + Digital Scale Bundle — Crystal Charm Grinder and My Weigh Triton T3 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bundle-grinder-scale.webp"
  },
  "shop-travel-kit": {
   "name": "Cartoon Smoking Travel Kit",
   "pricePence": 1599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/cartoon-travel-kit.webp"
  },
  "shop-gold-grinder": {
   "name": "Gold Honeycomb Grinder",
   "pricePence": 799,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/gold-honeycomb-grinder.webp"
  },
  "shop-mz100": {
   "name": "On Balance MZ-100 Digital Scale",
   "pricePence": 899,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/onbalance-mz100.webp"
  },
  "shop-triton-t3": {
   "name": "My Weigh Triton T3 Digital Scale",
   "pricePence": 1699,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/triton-front.webp"
  },
  "shop-colour-hookah": {
   "name": "Pink AK-47 Hookah",
   "pricePence": 5499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/colour-novelty-hookah.webp"
  },
  "shop-glass-hookah": {
   "name": "Glass Stem Hookah",
   "pricePence": 4999,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/glass-hookah.webp"
  },
  "shop-chrome-hookah": {
   "name": "Chrome Novelty Hookah",
   "pricePence": 9499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/chrome-novelty-hookah.webp"
  },
  "shop-mini-bubblers": {
   "name": "Mini Glass Bubblers",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/mini-glass-bubblers.webp"
  },
  "shop-spiral-bubblers": {
   "name": "Spiral Perc Glass Bubbler",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/spiral-glass-bubblers.webp"
  },
  "shop-swan-pipe": {
   "name": "Swan Shape Glass Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/swan-glass-pipe.webp"
  },
  "shop-clipper-lighters": {
   "name": "Clipper Lighters",
@@ -2121,203 +2345,232 @@ export const PRODUCT_CATALOG = {
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/clipper-lighters.webp"
  },
  "shop-character-ashtray": {
   "name": "Character Statue Ashtray",
   "pricePence": 1499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/character-ashtray.webp"
  },
  "shop-teal-grinder": {
   "name": "Teal 4-Piece Grinder",
   "pricePence": 699,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/teal-four-piece-grinder.webp"
  },
  "shop-clover-grinders": {
   "name": "Crystal Clover Grinders",
   "pricePence": 999,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/crystal-clover-grinders.webp"
  },
  "shop-charm-grinders": {
   "name": "Crystal Charm Grinders",
   "pricePence": 999,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/crystal-charm-grinders.webp"
  },
  "shop-bong-m-7461": {
   "name": "Medium Runtz Green Apple Glass Beaker Bong with Ice Catcher",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7461-runtz-green-apple.webp"
  },
  "shop-bong-m-7462": {
   "name": "Medium Nerds Big Chewy Glass Beaker Bong with Ice Catcher",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7462-nerds-big-chewy.webp"
  },
  "shop-bong-m-7463": {
   "name": "Medium Nerds Gummy Clusters Rainbow Glass Beaker Bong with Ice Catcher",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7463-nerds-gummy-clusters-rainbow.webp"
  },
  "shop-bong-m-7464": {
   "name": "Medium Skittles Glass Beaker Bong with Ice Catcher",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7464-skittles.webp"
  },
  "shop-bong-m-7467": {
   "name": "Medium Nerds Gummy Clusters Blue Glass Beaker Bong with Ice Catcher",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7467-nerds-gummy-clusters-blue.webp"
  },
  "shop-bong-m-7468": {
   "name": "Medium Bob Marley Glass Beaker Bong with Ice Catcher",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7468-bob-marley.webp"
  },
  "shop-bong-m-7469": {
   "name": "Medium Orange Rick and Morty Honeycomb Glass Beaker Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7469-orange-rick-honeycomb.webp"
  },
  "shop-bong-m-7471": {
   "name": "Medium Blue Rick and Morty Honeycomb Glass Beaker Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-7471-blue-rick-honeycomb.webp"
  },
  "shop-bong-l-7474": {
   "name": "Large Skittles Glass Beaker Bong with Ice Catcher",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7474-skittles.webp"
  },
  "shop-bong-l-7475": {
   "name": "Large Green Rick and Morty Honeycomb Glass Beaker Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7475-green-rick-honeycomb.webp"
  },
  "shop-bong-l-7476": {
   "name": "Large Bob Marley Glass Beaker Bong with Ice Catcher",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7476-bob-marley.webp"
  },
  "shop-bong-l-7477": {
   "name": "Large Red Rick and Morty Skull Honeycomb Glass Beaker Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7477-red-rick-skull.webp"
  },
  "shop-bong-l-7479": {
   "name": "Large Pink Runtz Glass Beaker Bong with Ice Catcher",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7479-pink-runtz.webp"
  },
  "shop-bong-l-7481": {
   "name": "Large Pink Sculpted Face Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7481-pink-sculpted-face.webp"
  },
  "shop-bong-l-7483": {
   "name": "Large Blue Mushroom Monster Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7483-blue-mushroom-monster.webp"
  },
  "shop-bong-l-7485": {
   "name": "Large Purple Galaxy Sculpted Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7485-purple-galaxy.webp"
  },
  "shop-bong-l-7486": {
   "name": "Large Clown Wizard Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7486-clown-wizard.webp"
  },
  "shop-bong-l-7487": {
   "name": "Large Lime Green Black Cat Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7487-lime-black-cat.webp"
  },
  "shop-bong-l-7490": {
   "name": "Large Mushroom Drip Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7490-mushroom-drip.webp"
  },
  "shop-bong-l-7491": {
   "name": "Large Cosmic Planets Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7491-cosmic-planets.webp"
  },
  "shop-bong-l-7493": {
   "name": "Large Brown Tree Eye Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7493-brown-tree-eye.webp"
  },
  "shop-bong-l-7495": {
   "name": "Large Ocean Starfish Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7495-ocean-starfish.webp"
  },
  "shop-bong-l-7496": {
   "name": "Large Green Slime Eyeball Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7496-green-slime-eyeball.webp"
  },
  "shop-bong-l-7502": {
   "name": "Large Blue Octopus Glass Bong",
   "pricePence": 2499,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-l-7502-blue-octopus.webp"
  },
  "shop-lgt-4smoke": {
   "name": "4smoke Disposable Lighters – Clear, 5 Colours (Box of 50)",
@@ -2325,7 +2578,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-4smoke.webp"
  },
  "shop-lgt-skulls": {
   "name": "Blu Flame Click Lighters – Skull Designs (Box of 50)",
@@ -2333,7 +2587,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-skulls.webp"
  },
  "shop-lgt-portraits": {
   "name": "Blu Flame Click Lighters – Portrait Designs (Box of 50)",
@@ -2341,7 +2596,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-portraits.webp"
  },
  "shop-lgt-aces": {
   "name": "Blu Flame Click Lighters – Ace Designs (Box of 50)",
@@ -2349,7 +2605,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-aces.webp"
  },
  "shop-lgt-rasta": {
   "name": "Blu Flame Click Lighters – Rasta Designs (Box of 50)",
@@ -2357,7 +2614,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-rasta.webp"
  },
  "shop-lgt-cardsuits": {
   "name": "Blu Flame Click Lighters – Card Suit Designs (Box of 50)",
@@ -2365,7 +2623,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-cardsuits.webp"
  },
  "shop-lgt-unionjack": {
   "name": "Blu Flame Click Lighters – Union Jack Designs (Box of 50)",
@@ -2373,7 +2632,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-unionjack.webp"
  },
  "shop-lgt-glamour": {
   "name": "Blu Flame Click Lighters – Glamour Designs (Box of 50)",
@@ -2381,7 +2641,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-glamour.webp"
  },
  "shop-lgt-leaf": {
   "name": "Blu Flame Click Lighters – Leaf Designs (Box of 50)",
@@ -2389,7 +2650,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-leaf.webp"
  },
  "shop-lgt-bigben": {
   "name": "Blu Flame Click Lighters – Big Ben Designs (Box of 50)",
@@ -2397,7 +2659,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-bigben.webp"
  },
  "shop-lgt-casino": {
   "name": "Blu Flame Click Lighters – Casino Designs (Box of 50)",
@@ -2405,7 +2668,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-casino.webp"
  },
  "shop-lgt-london": {
   "name": "Blu Flame Click Lighters – London Designs (Box of 50)",
@@ -2413,7 +2677,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-london.webp"
  },
  "shop-lgt-love": {
   "name": "Blu Flame Click Lighters – Love Designs (Box of 50)",
@@ -2421,210 +2686,240 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "hidden": true
+  "hidden": true,
+  "image": "/shop/lighter-love.webp"
  },
  "shop-bong-m-01": {
   "name": "Medium Green Frog Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-01-frog-green-sculpted.webp"
  },
  "shop-bong-m-02": {
   "name": "Medium Teal and Lime Recycler Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-02-recycler-teal-lime.webp"
  },
  "shop-bong-m-03": {
   "name": "Medium Amber and Purple Recycler Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-03-recycler-yellow-purple.webp"
  },
  "shop-bong-m-04": {
   "name": "Medium Pink and Teal Recycler Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-04-recycler-pink-teal.webp"
  },
  "shop-bong-m-05": {
   "name": "Medium Green and Lime Recycler Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-05-recycler-green-lime.webp"
  },
  "shop-bong-m-06": {
   "name": "Medium Yellow Coca-Cola Can Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-06-can-coca-cola-yellow.webp"
  },
  "shop-bong-m-07": {
   "name": "Medium Orange Fanta Can Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-07-can-fanta-orange.webp"
  },
  "shop-bong-m-08": {
   "name": "Medium Purple Fanta Cherry Can Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-08-can-fanta-cherry.webp"
  },
  "shop-bong-m-09": {
   "name": "Medium Green Sprite Can Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-09-can-sprite.webp"
  },
  "shop-bong-m-10": {
   "name": "Medium Blue Pepsi Can Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-10-can-pepsi.webp"
  },
  "shop-bong-m-11": {
   "name": "Medium Red Coca-Cola Can Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-11-can-coca-cola-red.webp"
  },
  "shop-bong-m-12": {
   "name": "Medium Pink One-Eye Monster Glass Bong",
   "pricePence": 1699,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-12-monster-pink-one-eye.webp"
  },
  "shop-bong-m-13": {
   "name": "Medium Yellow Teeth Monster Glass Bong",
   "pricePence": 1699,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-13-monster-yellow-teeth.webp"
  },
  "shop-bong-m-14": {
   "name": "Medium Peach Grin Face Glass Bong",
   "pricePence": 1699,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-14-face-peach-grin.webp"
  },
  "shop-bong-m-15": {
   "name": "Medium Blue Octopus Beaker Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-15-octopus-blue-clear-tube.webp"
  },
  "shop-bong-m-16": {
   "name": "Medium Rasta Skull Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-16-skull-rasta-green.webp"
  },
  "shop-bong-m-17": {
   "name": "Medium Purple and Blue Skull Glass Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-17-skull-purple-blue.webp"
  },
  "shop-bong-m-18": {
   "name": "Medium Yellow Gold-Ring Beaker Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-18-beaker-yellow-gold.webp"
  },
  "shop-bong-m-19": {
   "name": "Medium Green Gold-Ring Beaker Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-19-beaker-green-gold.webp"
  },
  "shop-bong-m-20": {
   "name": "Medium Blue Gold-Ring Beaker Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-20-beaker-blue-gold.webp"
  },
  "shop-bong-m-21": {
   "name": "Medium Navy Gold-Ring Beaker Bong",
   "pricePence": 1499,
   "postagePence": 350,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-m-21-beaker-navy-gold.webp"
  },
  "shop-bong-s-22": {
   "name": "Small Swan Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-22-swan-rig-with-pipe.webp"
  },
  "shop-bong-s-23": {
   "name": "Small Blue Coil Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-23-rig-blue-coil-with-pipe.webp"
  },
  "shop-bong-s-24": {
   "name": "Small Pink Flower Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-24-rig-pink-flower-with-pipe.webp"
  },
  "shop-bong-s-25": {
   "name": "Small Green Spiral Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-25-rig-green-spiral-with-pipe.webp"
  },
  "shop-bong-s-26": {
   "name": "Small Orange and Yellow Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-26-rig-orange-yellow-with-pipe.webp"
  },
  "shop-bong-s-27": {
   "name": "Small Amber Coil Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-27-rig-amber-coil-with-pipe.webp"
  },
  "shop-bong-s-28": {
   "name": "Small Drops and Moon Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-28-rig-drops-moon-with-pipe.webp"
  },
  "shop-bong-s-29": {
   "name": "Small Blue Crescent Rig with Pipe",
   "pricePence": 899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/bong-s-29-rig-blue-crescent-with-pipe.webp"
  },
  "shop-zip-25x25-clear": {
   "name": "Grip Seal Zipper Bags 25mm x 25mm – Box of 500 – Clear",
@@ -2632,7 +2927,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip25-clear.webp"
  },
  "shop-zip-25x25-black": {
   "name": "Grip Seal Zipper Bags 25mm x 25mm – Box of 500 – Black",
@@ -2640,7 +2936,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip25-black.webp"
  },
  "shop-zip-25x25-purple": {
   "name": "Grip Seal Zipper Bags 25mm x 25mm – Box of 500 – Purple",
@@ -2648,7 +2945,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip25-purple.webp"
  },
  "shop-zip-25x25-red": {
   "name": "Grip Seal Zipper Bags 25mm x 25mm – Box of 500 – Red",
@@ -2656,7 +2954,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip25-red.webp"
  },
  "shop-zip-25x25-orange": {
   "name": "Grip Seal Zipper Bags 25mm x 25mm – Box of 500 – Orange",
@@ -2664,7 +2963,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip25-orange.webp"
  },
  "shop-zip-30x30-clear": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Clear",
@@ -2672,7 +2972,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-clear.webp"
  },
  "shop-zip-30x30-black": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Black",
@@ -2680,7 +2981,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-black.webp"
  },
  "shop-zip-30x30-orange": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Orange",
@@ -2688,7 +2990,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-orange.webp"
  },
  "shop-zip-30x30-purple": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Purple",
@@ -2696,7 +2999,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-purple.webp"
  },
  "shop-zip-30x30-red": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Red",
@@ -2704,7 +3008,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-red.webp"
  },
  "shop-zip-30x30-blue": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Blue",
@@ -2712,7 +3017,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-blue.webp"
  },
  "shop-zip-30x30-pink": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Pink",
@@ -2720,7 +3026,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-pink.webp"
  },
  "shop-zip-30x30-green": {
   "name": "Grip Seal Zipper Bags 30mm x 30mm – Box of 500 – Green",
@@ -2728,7 +3035,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip30-green.webp"
  },
  "shop-zip-60x60-clear": {
   "name": "Grip Seal Zipper Bags 60mm x 60mm – Box of 500 – Clear",
@@ -2736,7 +3044,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-60x60.webp"
  },
  "shop-zip-60x90-clear": {
   "name": "Grip Seal Zipper Bags 60mm x 90mm – Box of 500 – Clear",
@@ -2744,7 +3053,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-60x90.webp"
  },
  "shop-zip-70x70-clear": {
   "name": "Grip Seal Zipper Bags 70mm x 70mm – Box of 500 – Clear",
@@ -2752,7 +3062,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-70x70.webp"
  },
  "shop-zip-70x105-clear": {
   "name": "Grip Seal Zipper Bags 70mm x 105mm – Box of 500 – Clear",
@@ -2760,7 +3071,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-70x105.webp"
  },
  "shop-zip-75x75-clear": {
   "name": "Grip Seal Zipper Bags 75mm x 75mm – Box of 500 – Clear",
@@ -2768,7 +3080,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-75x75.webp"
  },
  "shop-zip-80x80-clear": {
   "name": "Grip Seal Zipper Bags 80mm x 80mm – Box of 500 – Clear",
@@ -2776,7 +3089,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-80x80.webp"
  },
  "shop-zip-90x90-clear": {
   "name": "Grip Seal Zipper Bags 90mm x 90mm – Box of 500 – Clear",
@@ -2784,7 +3098,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-90x90.webp"
  },
  "shop-zip-100x100-clear": {
   "name": "Grip Seal Zipper Bags 100mm x 100mm – Box of 500 – Clear",
@@ -2792,7 +3107,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-100x100.webp"
  },
  "shop-zip-100x150-clear": {
   "name": "Grip Seal Zipper Bags 100mm x 150mm – Box of 500 – Clear",
@@ -2800,7 +3116,8 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-100x150.webp"
  },
  "shop-zip-125x125-clear": {
   "name": "Grip Seal Zipper Bags 125mm x 125mm – Box of 500 – Clear",
@@ -2808,839 +3125,959 @@ export const PRODUCT_CATALOG = {
   "postagePence": 0,
   "minOrder": 1,
   "inStock": true,
-  "zipperBox": true
+  "zipperBox": true,
+  "image": "/shop/zip-125x125.webp"
  },
  "shop-puff-3x3": {
   "name": "Puff Black Smelly Proof Bags 3\" x 3\" – 100 pcs",
   "pricePence": 1249,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/puff-box-3x3.webp"
  },
  "shop-puff-3x4": {
   "name": "Puff Black Smelly Proof Bags 3\" x 4\" – 100 pcs",
   "pricePence": 1449,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/puff-box-3x4.webp"
  },
  "shop-puff-4x6": {
   "name": "Puff Black Smelly Proof Bags 4\" x 6\" – 100 pcs",
   "pricePence": 1749,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/puff-box-4x6.webp"
  },
  "shop-puff-65x75": {
   "name": "Puff Black Smelly Proof Bags Matt 6.5\" x 7.5\" – 100 pcs",
   "pricePence": 2149,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/puff-box-6.5x7.5.webp"
  },
  "shop-puff-85x10": {
   "name": "Puff Black Smelly Proof Bags 8.5\" x 10\" – 25 pcs",
   "pricePence": 2049,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/puff-box-8.5x10.webp"
  },
  "shop-puff-12x16": {
   "name": "Puff Black Smelly Proof Bags 12\" x 16\" – 25 pcs",
   "pricePence": 2349,
   "postagePence": 0,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/puff-box-12x16.webp"
  },
  "vape-max6000-corner-blackberry-raspberry-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Blackberry Raspberry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blackberry-raspberry.webp"
  },
  "vape-max6000-corner-blackberry-raspberry-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Blackberry Raspberry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blackberry-raspberry.webp"
  },
  "vape-max6000-corner-banana-ice-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Banana Ice — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/banana-ice.webp"
  },
  "vape-max6000-corner-banana-ice-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Banana Ice — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/banana-ice.webp"
  },
  "vape-max6000-corner-mad-blue-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Mad Blue — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/mad-blue.webp"
  },
  "vape-max6000-corner-mad-blue-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Mad Blue — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/mad-blue.webp"
  },
  "vape-max6000-corner-strawberry-watermelon-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Strawberry Watermelon — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/strawberry-watermelon.webp"
  },
  "vape-max6000-corner-strawberry-watermelon-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Strawberry Watermelon — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/strawberry-watermelon.webp"
  },
  "vape-max6000-market-strawberry-raspberry-cherry-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Cherry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/strawberry-raspberry-cherry.webp"
  },
  "vape-max6000-market-strawberry-raspberry-cherry-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Cherry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/strawberry-raspberry-cherry.webp"
  },
  "vape-max6000-market-lemon-and-lime-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Lemon & Lime — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/lemon-and-lime.webp"
  },
  "vape-max6000-market-lemon-and-lime-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Lemon & Lime — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/lemon-and-lime.webp"
  },
  "vape-max6000-market-blue-sour-raspberry-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Blue Sour Raspberry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blue-sour-raspberry.webp"
  },
  "vape-max6000-market-blue-sour-raspberry-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Blue Sour Raspberry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blue-sour-raspberry.webp"
  },
  "vape-max6000-market-juicy-peach-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Juicy Peach — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/juicy-peach.webp"
  },
  "vape-max6000-market-juicy-peach-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Juicy Peach — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/juicy-peach.webp"
  },
  "vape-max6000-sorbet-strawberry-raspberry-ice-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Ice — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/strawberry-raspberry-ice.webp"
  },
  "vape-max6000-sorbet-strawberry-raspberry-ice-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Strawberry Raspberry Ice — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/strawberry-raspberry-ice.webp"
  },
  "vape-max6000-sorbet-pink-lemonade-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Pink Lemonade — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/pink-lemonade.webp"
  },
  "vape-max6000-sorbet-pink-lemonade-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Pink Lemonade — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/pink-lemonade.webp"
  },
  "vape-max6000-sorbet-mr-blue-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Mr Blue — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/mr-blue.webp"
  },
  "vape-max6000-sorbet-mr-blue-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Mr Blue — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/mr-blue.webp"
  },
  "vape-max6000-sorbet-summer-dream-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Summer Dream — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/summer-dream.webp"
  },
  "vape-max6000-sorbet-summer-dream-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Summer Dream — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/summer-dream.webp"
  },
  "vape-max6000-electric-berry-lemonade-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Berry Lemonade — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/berry-lemonade.webp"
  },
  "vape-max6000-electric-berry-lemonade-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Berry Lemonade — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/berry-lemonade.webp"
  },
  "vape-max6000-electric-blue-razz-pineapple-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Blue Razz Pineapple — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blue-razz-pineapple.webp"
  },
  "vape-max6000-electric-blue-razz-pineapple-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Blue Razz Pineapple — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blue-razz-pineapple.webp"
  },
  "vape-max6000-electric-blueberry-raspberry-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Blueberry Raspberry — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blueberry-raspberry.webp"
  },
  "vape-max6000-electric-blueberry-raspberry-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Blueberry Raspberry — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blueberry-raspberry.webp"
  },
  "vape-max6000-electric-blue-razz-gb-each": {
   "name": "Hayati Pro Max+ 6000 20mg — Blue Razz GB — Each",
   "pricePence": 799,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blue-razz-gb.webp"
  },
  "vape-max6000-electric-blue-razz-gb-box": {
   "name": "Hayati Pro Max+ 6000 20mg — Blue Razz GB — Box",
   "pricePence": 3199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000/blue-razz-gb.webp"
  },
  "vape-maxpods-corner-blackberry-raspberry-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blackberry Raspberry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blackberry-raspberry.webp"
  },
  "vape-maxpods-corner-blackberry-raspberry-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blackberry Raspberry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blackberry-raspberry.webp"
  },
  "vape-maxpods-corner-banana-ice-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Banana Ice — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/banana-ice.webp"
  },
  "vape-maxpods-corner-banana-ice-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Banana Ice — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/banana-ice.webp"
  },
  "vape-maxpods-corner-mad-blue-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mad Blue — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/mad-blue.webp"
  },
  "vape-maxpods-corner-mad-blue-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mad Blue — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/mad-blue.webp"
  },
  "vape-maxpods-corner-strawberry-watermelon-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Watermelon — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/strawberry-watermelon.webp"
  },
  "vape-maxpods-corner-strawberry-watermelon-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Watermelon — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/strawberry-watermelon.webp"
  },
  "vape-maxpods-market-strawberry-raspberry-cherry-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Cherry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/strawberry-raspberry-cherry.webp"
  },
  "vape-maxpods-market-strawberry-raspberry-cherry-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Cherry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/strawberry-raspberry-cherry.webp"
  },
  "vape-maxpods-market-lemon-and-lime-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Lemon & Lime — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/lemon-and-lime.webp"
  },
  "vape-maxpods-market-lemon-and-lime-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Lemon & Lime — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/lemon-and-lime.webp"
  },
  "vape-maxpods-market-blue-sour-raspberry-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Sour Raspberry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blue-sour-raspberry.webp"
  },
  "vape-maxpods-market-blue-sour-raspberry-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Sour Raspberry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blue-sour-raspberry.webp"
  },
  "vape-maxpods-market-juicy-peach-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Juicy Peach — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/juicy-peach.webp"
  },
  "vape-maxpods-market-juicy-peach-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Juicy Peach — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/juicy-peach.webp"
  },
  "vape-maxpods-sorbet-strawberry-raspberry-ice-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Ice — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/strawberry-raspberry-ice.webp"
  },
  "vape-maxpods-sorbet-strawberry-raspberry-ice-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Strawberry Raspberry Ice — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/strawberry-raspberry-ice.webp"
  },
  "vape-maxpods-sorbet-pink-lemonade-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Pink Lemonade — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/pink-lemonade.webp"
  },
  "vape-maxpods-sorbet-pink-lemonade-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Pink Lemonade — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/pink-lemonade.webp"
  },
  "vape-maxpods-sorbet-mr-blue-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mr Blue — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/mr-blue.webp"
  },
  "vape-maxpods-sorbet-mr-blue-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Mr Blue — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/mr-blue.webp"
  },
  "vape-maxpods-sorbet-summer-dream-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Summer Dream — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/summer-dream.webp"
  },
  "vape-maxpods-sorbet-summer-dream-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Summer Dream — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/summer-dream.webp"
  },
  "vape-maxpods-electric-berry-lemonade-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Berry Lemonade — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/berry-lemonade.webp"
  },
  "vape-maxpods-electric-berry-lemonade-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Berry Lemonade — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/berry-lemonade.webp"
  },
  "vape-maxpods-electric-blue-razz-pineapple-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz Pineapple — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blue-razz-pineapple.webp"
  },
  "vape-maxpods-electric-blue-razz-pineapple-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz Pineapple — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blue-razz-pineapple.webp"
  },
  "vape-maxpods-electric-blueberry-raspberry-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blueberry Raspberry — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blueberry-raspberry.webp"
  },
  "vape-maxpods-electric-blueberry-raspberry-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blueberry Raspberry — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blueberry-raspberry.webp"
  },
  "vape-maxpods-electric-blue-razz-gb-each": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz GB — Each",
   "pricePence": 599,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blue-razz-gb.webp"
  },
  "vape-maxpods-electric-blue-razz-gb-box": {
   "name": "Hayati Pro Max+ 6000 Refill Pods 20mg — Blue Razz GB — Box",
   "pricePence": 2599,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-6000-pods/blue-razz-gb.webp"
  },
  "vape-ultra25000-pick-cherry-berry-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Cherry Berry — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/cherry-berry.webp"
  },
  "vape-ultra25000-pick-cherry-berry-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Cherry Berry — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/cherry-berry.webp"
  },
  "vape-ultra25000-pick-lemon-and-lime-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/lemon-and-lime.webp"
  },
  "vape-ultra25000-pick-lemon-and-lime-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/lemon-and-lime.webp"
  },
  "vape-ultra25000-pick-mr-blue-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Mr Blue — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/mr-blue.webp"
  },
  "vape-ultra25000-pick-mr-blue-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Mr Blue — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/mr-blue.webp"
  },
  "vape-ultra25000-pick-grape-gb-strawberry-gb-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Strawberry GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/grape-gb-strawberry-gb.webp"
  },
  "vape-ultra25000-pick-grape-gb-strawberry-gb-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Strawberry GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/grape-gb-strawberry-gb.webp"
  },
  "vape-ultra25000-street-strawberry-ice-strawberry-raspberry-ice-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Ice / Strawberry Raspberry Ice — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/strawberry-ice-strawberry-raspberry-ice.webp"
  },
  "vape-ultra25000-street-strawberry-ice-strawberry-raspberry-ice-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Ice / Strawberry Raspberry Ice — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/strawberry-ice-strawberry-raspberry-ice.webp"
  },
  "vape-ultra25000-street-fresh-mint-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Fresh Mint — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/fresh-mint.webp"
  },
  "vape-ultra25000-street-blue-sour-raspberry-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blue Sour Raspberry — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blue-sour-raspberry.webp"
  },
  "vape-ultra25000-street-blue-sour-raspberry-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blue Sour Raspberry — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blue-sour-raspberry.webp"
  },
  "vape-ultra25000-street-mango-peach-pineapple-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Mango Peach Pineapple — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/mango-peach-pineapple.webp"
  },
  "vape-ultra25000-street-mango-peach-pineapple-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Mango Peach Pineapple — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/mango-peach-pineapple.webp"
  },
  "vape-ultra25000-fair-blueberry-hbubba-watermelon-hbubba-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry H'Bubba / Watermelon H'Bubba — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blueberry-hbubba-watermelon-hbubba.webp"
  },
  "vape-ultra25000-fair-blueberry-hbubba-watermelon-hbubba-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry H'Bubba / Watermelon H'Bubba — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blueberry-hbubba-watermelon-hbubba.webp"
  },
  "vape-ultra25000-fair-cola-ice-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Cola Ice — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/cola-ice.webp"
  },
  "vape-ultra25000-fair-cola-ice-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Cola Ice — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/cola-ice.webp"
  },
  "vape-ultra25000-fair-blueberry-raspberry-mr-blue-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry Raspberry / Mr Blue — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blueberry-raspberry-mr-blue.webp"
  },
  "vape-ultra25000-fair-blueberry-raspberry-mr-blue-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blueberry Raspberry / Mr Blue — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blueberry-raspberry-mr-blue.webp"
  },
  "vape-ultra25000-fair-strawberry-watermelon-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Watermelon — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/strawberry-watermelon.webp"
  },
  "vape-ultra25000-fair-strawberry-watermelon-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Strawberry Watermelon — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/strawberry-watermelon.webp"
  },
  "vape-ultra25000-twist-fruit-twist-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Fruit Twist — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/fruit-twist.webp"
  },
  "vape-ultra25000-twist-fruit-twist-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Fruit Twist — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/fruit-twist.webp"
  },
  "vape-ultra25000-twist-grape-gb-blue-razz-gb-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Blue Razz GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/grape-gb-blue-razz-gb.webp"
  },
  "vape-ultra25000-twist-grape-gb-blue-razz-gb-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Grape GB / Blue Razz GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/grape-gb-blue-razz-gb.webp"
  },
  "vape-ultra25000-twist-blue-razz-cherry-blue-razz-gb-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz Cherry / Blue Razz GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blue-razz-cherry-blue-razz-gb.webp"
  },
  "vape-ultra25000-twist-blue-razz-cherry-blue-razz-gb-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz Cherry / Blue Razz GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blue-razz-cherry-blue-razz-gb.webp"
  },
  "vape-ultra25000-twist-lemon-and-lime-summer-dream-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime / Summer Dream — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/lemon-and-lime-summer-dream.webp"
  },
  "vape-ultra25000-twist-lemon-and-lime-summer-dream-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Lemon & Lime / Summer Dream — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/lemon-and-lime-summer-dream.webp"
  },
  "vape-ultra25000-twist-blue-razz-gb-each": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz GB — Each",
   "pricePence": 1199,
   "postagePence": 310,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blue-razz-gb.webp"
  },
  "vape-ultra25000-twist-blue-razz-gb-box": {
   "name": "Hayati Pro Ultra+ 25000 20mg — Blue Razz GB — Box",
   "pricePence": 5199,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-ultra-25000/blue-razz-gb.webp"
  },
  "vape-salt10-orchard-blue-razz-cherry-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blue Razz Cherry — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/blue-razz-cherry.webp"
  },
  "vape-salt10-orchard-banana-ice-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Banana Ice — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/banana-ice.webp"
  },
  "vape-salt10-orchard-mr-blue-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Mr Blue — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/mr-blue.webp"
  },
  "vape-salt10-orchard-summer-dream-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Summer Dream — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/summer-dream.webp"
  },
  "vape-salt10-picnic-pink-lemonade-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Pink Lemonade — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/pink-lemonade.webp"
  },
  "vape-salt10-picnic-lemon-and-lime-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Lemon & Lime — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/lemon-and-lime.webp"
  },
  "vape-salt10-picnic-mad-blue-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Mad Blue — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/mad-blue.webp"
  },
  "vape-salt10-picnic-cola-ice-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Cola Ice — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/cola-ice.webp"
  },
  "vape-salt10-tropic-juicy-peach-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Juicy Peach — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/juicy-peach.webp"
  },
  "vape-salt10-tropic-blueberry-raspberry-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blueberry Raspberry — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/blueberry-raspberry.webp"
  },
  "vape-salt10-tropic-mango-peach-pineapple-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Mango Peach Pineapple — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/mango-peach-pineapple.webp"
  },
  "vape-salt10-tropic-strawberry-raspberry-ice-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Strawberry Raspberry Ice — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/strawberry-raspberry-ice.webp"
  },
  "vape-salt10-carnival-fresh-mint-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Fresh Mint — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/fresh-mint.webp"
  },
  "vape-salt10-carnival-blue-razz-gb-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blue Razz Gummy Bear — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/blue-razz-gb.webp"
  },
  "vape-salt10-carnival-berry-lemonade-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Berry Lemonade — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/berry-lemonade.webp"
  },
  "vape-salt10-carnival-blue-sour-raspberry-box": {
   "name": "Hayati Pro Max 10ml Nic Salts 10mg — Blue Sour Raspberry — Box of 10",
   "pricePence": 1899,
   "postagePence": 399,
   "minOrder": 1,
-  "inStock": true
+  "inStock": true,
+  "image": "/shop/vapes/pro-max-10ml-nic-salt/blue-sour-raspberry.webp"
  }
 };

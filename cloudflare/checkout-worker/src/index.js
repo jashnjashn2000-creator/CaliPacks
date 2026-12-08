@@ -498,7 +498,7 @@ function decodeOrderRecord(text) {
         const product = Object.prototype.hasOwnProperty.call(PRODUCT_CATALOG, productId)
           ? PRODUCT_CATALOG[productId]
           : null;
-        return { productId, name: product ? product.name : productId, quantity: Number(qty) || 0 };
+        return { productId, name: product ? product.name : productId, quantity: Number(qty) || 0, image: product && product.image ? product.image : "" };
       }),
       notes: String(r.n || ""),
     };
@@ -510,6 +510,89 @@ function decodeOrderRecord(text) {
 // ---------------------------------------------------------------------------
 // Order notifications (Zapier / Resend) — unchanged behaviour, Viva data
 // ---------------------------------------------------------------------------
+
+const EMAIL_SITE_BASE = "https://smokecali.co.uk";
+const EMAIL_THUMB_PX = 72;
+
+/**
+ * Small copy of a product photo for emails. The site keeps 480px thumbnails:
+ *   /products/x.webp      -> /products/thumbs/x.webp
+ *   /shop/x.webp          -> /shop/thumbs/x.webp
+ *   /shop/vapes/a/x.webp  -> /shop/thumbs/vapes/a/x.webp
+ * Returns an absolute https URL on smokecali.co.uk, or "" when there is no photo.
+ */
+function emailThumbUrl(image) {
+  const img = String(image || "").trim();
+  if (/^https:\/\//i.test(img)) return img;
+  if (!img.startsWith("/")) return "";
+  let thumb = img;
+  const vape = img.match(/^\/shop\/vapes\/(.+)$/);
+  const plain = img.match(/^\/(products|shop)\/(?!thumbs\/)([^/]+)$/);
+  if (vape) thumb = `/shop/thumbs/vapes/${vape[1]}`;
+  else if (plain) thumb = `/${plain[1]}/thumbs/${plain[2]}`;
+  return EMAIL_SITE_BASE + thumb.split("/").map(encodeURIComponent).join("/").replace(/%2F/g, "/");
+}
+
+/** Table-based item list with a small photo beside each line (owner order email). */
+function ownerItemsHtml(items, shippingPence, shippingBand) {
+  if (!items.length) {
+    return `<p style="margin:0;">(Order details not available — see the Viva dashboard)</p>`;
+  }
+  const rows = items.map((li) => {
+    const src = emailThumbUrl(li.image);
+    const photo = src
+      ? `<img src="${escapeHtml(src)}" alt="${escapeHtml(li.name)}" width="${EMAIL_THUMB_PX}" height="${EMAIL_THUMB_PX}" style="display:block;width:${EMAIL_THUMB_PX}px;height:${EMAIL_THUMB_PX}px;object-fit:contain;border:0;background:#ffffff;">`
+      : "";
+    return `<tr>
+        <td width="${EMAIL_THUMB_PX}" valign="middle" style="width:${EMAIL_THUMB_PX}px;padding:6px 12px 6px 0;border-bottom:1px solid #ece7dc;">${photo}</td>
+        <td valign="middle" style="padding:6px 0;border-bottom:1px solid #ece7dc;font-size:15px;line-height:1.4;color:#12211c;"><strong>${escapeHtml(li.quantity)}×</strong> ${escapeHtml(li.name)}</td>
+      </tr>`;
+  });
+  const postage = shippingPence
+    ? `UK postage (${escapeHtml(shippingBand)}) — ${escapeHtml(money(shippingPence))}`
+    : "UK postage — free";
+  rows.push(`<tr>
+        <td width="${EMAIL_THUMB_PX}" style="width:${EMAIL_THUMB_PX}px;padding:6px 12px 6px 0;"></td>
+        <td valign="middle" style="padding:6px 0;font-size:15px;line-height:1.4;color:#12211c;">${postage}</td>
+      </tr>`);
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">
+      ${rows.join("\n      ")}
+    </table>`;
+}
+
+function buildOwnerEmailHtml({ reference, total, warning, name, email, phone, items, shippingPence, shippingBand, addressText, notes, orderCode, transactionId }) {
+  const line = (label, value) =>
+    `<p style="margin:0 0 4px;"><strong>${escapeHtml(label)}:</strong> ${escapeHtml(value)}</p>`;
+  return `<!doctype html>
+<html lang="en-GB">
+<body style="margin:0;padding:0;background:#f7f4ee;color:#12211c;font-family:Arial,Helvetica,sans-serif;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f7f4ee;padding:24px 12px;">
+    <tr><td align="center">
+      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:560px;background:#ffffff;border-radius:16px;">
+        <tr><td style="background:#163832;padding:22px 24px;">
+          <p style="margin:0;font-size:20px;font-weight:700;color:#ffffff;">Smoke Cali</p>
+          <p style="margin:6px 0 0;font-size:13px;color:#d7bc78;">New order</p>
+        </td></tr>
+        <tr><td style="padding:24px;font-size:15px;line-height:1.5;">
+          <p style="margin:0 0 16px;">A paid order was placed on smokecali.co.uk.</p>
+          ${warning ? `<p style="margin:0 0 16px;padding:10px 12px;background:#fff3cd;color:#7a4e12;font-weight:700;">${escapeHtml(warning)}</p>` : ""}
+          ${line("Reference", reference)}
+          ${line("Total paid", total)}
+          ${line("Customer", `${name || "—"} <${email || ""}>`)}
+          ${line("Phone", phone || "—")}
+          <p style="margin:16px 0 8px;font-weight:700;">Items</p>
+          ${ownerItemsHtml(items, shippingPence, shippingBand)}
+          <p style="margin:16px 0 4px;font-weight:700;">Delivery</p>
+          <p style="margin:0 0 4px;">${escapeHtml(addressText || "—")}</p>
+          ${notes ? `<p style="margin:8px 0 0;"><strong>Notes:</strong> ${escapeHtml(notes)}</p>` : ""}
+          <p style="margin:16px 0 0;font-size:12px;color:#3d4a46;">Viva order code: ${escapeHtml(orderCode)}<br>Viva transaction: ${escapeHtml(transactionId)}</p>
+        </td></tr>
+      </table>
+    </td></tr>
+  </table>
+</body>
+</html>`;
+}
 
 function buildOrderAlert({ order, orderCode, transactionId, paidPence, mismatch }) {
   const total = money(paidPence);
@@ -578,6 +661,21 @@ function buildOrderAlert({ order, orderCode, transactionId, paidPence, mismatch 
       `Viva order code: ${orderCode}`,
       `Viva transaction: ${transactionId}`,
     ].join("\n"),
+    email_html: buildOwnerEmailHtml({
+      reference,
+      total,
+      warning,
+      name,
+      email: o.email,
+      phone,
+      items: o.items,
+      shippingPence: o.shippingPence,
+      shippingBand: o.shippingBand,
+      addressText,
+      notes: o.notes,
+      orderCode,
+      transactionId,
+    }),
   };
 }
 
@@ -586,10 +684,12 @@ async function notifyZapier(env, payload) {
   if (!hook || !/^https:\/\//i.test(hook)) {
     return { skipped: true, reason: "ZAPIER_WEBHOOK_URL not set" };
   }
+  // The HTML version is only for the owner email. Zapier keeps the same fields as before.
+  const { email_html: _ownerHtml, ...zapierPayload } = payload;
   const resp = await fetch(hook, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
+    body: JSON.stringify(zapierPayload),
   });
   const text = await resp.text();
   if (!resp.ok) return { ok: false, status: resp.status, body: text.slice(0, 300) };
@@ -612,6 +712,7 @@ async function notifyOwnerEmail(env, payload) {
       to: [to],
       subject: payload.email_subject,
       text: payload.email_body,
+      ...(payload.email_html ? { html: payload.email_html } : {}),
     }),
   });
   const data = await resp.json().catch(() => ({}));

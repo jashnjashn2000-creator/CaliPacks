@@ -8,7 +8,7 @@ export const categories: Category[] = [
     slug: "cali-packs",
     tagline: "£0.22 each · Min 25 · Postage from £2.99",
     description:
-      `${CALI_PACK_COUNT} HD-photographed Cali Packs. £0.22 each, minimum order 25 pcs. Buy 50 or more of the same design for £0.20 each. Postage £2.99 up to 200 packs, £3.50 over 200 packs. Bag-only orders can choose next working day (usually) at checkout. 3.5g designs, dispatched within 2–3 business days by Evri tracked delivery.`,
+      `${CALI_PACK_COUNT} HD-photographed Cali Packs. £0.22 each, minimum order 25 pcs. Buy 50 or more of the same design for £0.20 each. Postage £2.99 up to 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs, £6.59 over 600 packs. Bag-only orders can choose next working day (usually) at checkout. 3.5g designs, dispatched within 2–3 business days by Evri tracked delivery.`,
     image: "/products/pack-001.webp",
     productCount: CALI_PACK_COUNT,
   },

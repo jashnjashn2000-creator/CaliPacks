@@ -4,7 +4,8 @@
  *   cloudflare/checkout-worker/src/shipping-rates.js
  * The worker recalculates postage server-side before charging through Viva.com.
  * Amounts live on each product (`postage` in GBP). Omit it to use £3.99. 0 = free.
- * Cali Packs use a quantity band instead (£2.99 up to 200 packs, £3.50 over 200).
+ * Cali Packs use quantity bands instead (£2.99 up to 200 packs, £3.99 for 201–400,
+ * £5.50 for 401–600, £6.59 over 600).
  * Stash can packs of 10 use a quantity band (£2.99, or £3.99 for 5 or more packs).
  * Ice cream cup cans are packs of 10. Postage counts the cups (10 per pack).
  */

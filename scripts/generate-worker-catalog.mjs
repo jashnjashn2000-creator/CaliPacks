@@ -57,7 +57,13 @@ function postagePence(value) {
 }
 
 const catalog = {};
-function addEntry(id, name, price, minOrder, inStock, postage, bulk, caliPack, stashCan, iceCup, zipperBox, hidden) {
+/** Site path of the product photo, e.g. "/products/pack-001.webp". Used for the owner order email thumbnail. */
+function imagePath(value) {
+  const img = typeof value === "string" ? value.trim() : "";
+  return img.startsWith("/") ? img : "";
+}
+
+function addEntry(id, name, price, minOrder, inStock, postage, bulk, caliPack, stashCan, iceCup, zipperBox, hidden, image) {
   if (!id || typeof price !== "number" || price <= 0) return;
   if (catalog[id]) throw new Error(`Duplicate product id in worker catalog: ${id}`);
   const row = {
@@ -72,6 +78,8 @@ function addEntry(id, name, price, minOrder, inStock, postage, bulk, caliPack, s
   if (iceCup) row.iceCup = true;
   if (zipperBox) row.zipperBox = true;
   if (hidden) row.hidden = true;
+  const img = imagePath(image);
+  if (img) row.image = img;
   if (bulk && bulk.price != null && bulk.minQty) {
     row.bulkPricePence = Math.round(Number(bulk.price) * 100);
     row.bulkMinQty = Math.floor(Number(bulk.minQty));
@@ -92,13 +100,14 @@ for (const p of all) {
     for (const opt of p.options) {
       const optZip =
         zipperBox || String(opt.id || "").startsWith("shop-zip-");
-      addEntry(opt.id, opt.name, opt.price, p.minOrder, p.inStock, opt.postage, null, false, false, false, optZip, hidden);
+      const optImage = (Array.isArray(opt.images) && opt.images[0]) || p.image;
+      addEntry(opt.id, opt.name, opt.price, p.minOrder, p.inStock, opt.postage, null, false, false, false, optZip, hidden, optImage);
     }
     if (!p.options.some((opt) => opt.id === p.id)) {
-      addEntry(p.id, p.name, p.price, p.minOrder, p.inStock, p.postage, bulk, caliPack, stashCan, iceCup, zipperBox, hidden);
+      addEntry(p.id, p.name, p.price, p.minOrder, p.inStock, p.postage, bulk, caliPack, stashCan, iceCup, zipperBox, hidden, p.image);
     }
   } else {
-    addEntry(p.id, p.name, p.price, p.minOrder, p.inStock, p.postage, bulk, caliPack, stashCan, iceCup, zipperBox, hidden);
+    addEntry(p.id, p.name, p.price, p.minOrder, p.inStock, p.postage, bulk, caliPack, stashCan, iceCup, zipperBox, hidden, p.image);
   }
 }
 
@@ -107,7 +116,8 @@ const header = `/**
  * Trusted price list used by the checkout worker. Prices and postage are in PENCE.
  * postagePence 0 means free UK delivery. Omitted product postage becomes 399 (£3.99).
  * caliPack products ignore that stored postage: the basket rate is £2.99 up to 200
- * packs in the order and £3.50 over 200 (see shipping-rates.js).
+ * packs in the order, £3.99 for 201–400, £5.50 for 401–600 and £6.59 over 600
+ * (see shipping-rates.js).
  * stashCan products (packs of 10) ignore stored postage: £2.99 for 1 to 4 packs,
  * £3.99 for 5 or more packs.
  * iceCup products are packs of 10. Postage ignores the stored figure and counts
@@ -118,6 +128,7 @@ const header = `/**
  * zipperBox products are grip seal boxes. 3 or more in an order are 5% off each box.
  * 128 or more caliPack bags are £0.18 each (see order-deals.js). That price is not stored here.
  * bulkPricePence replaces pricePence when the line quantity is at least bulkMinQty.
+ * image is the site path of the product photo (shown as a small thumbnail in the owner order email).
  * Generated from src/data/products.ts + src/data/shop-stock.ts.
  */
 `;

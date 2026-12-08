@@ -19,7 +19,7 @@ function bag(n: number, name: string, slug: string): Product {
       "3.5g pack",
       "£0.22 each, or £0.20 each from 50 of this design",
       "Minimum order 25",
-      "Postage £2.99 up to 200 packs, £3.50 over 200",
+      "Postage £2.99 up to 200 packs, £3.99 for 201–400 packs, £5.50 for 401–600 packs, £6.59 over 600 packs",
     ].join("\n"),
     shortDescription: `${name} — nice quality 3.5g bag. £0.22 each, minimum 25, or £0.20 from 50.`,
     price: 0.22,
