@@ -33,7 +33,7 @@ export default function AboutPage() {
         accent="Smoke Cali"
         description={`A real Manchester shop supplying ${CALI_PACK_COUNT} HD Cali Packs. £0.22 each, minimum 25 pcs, or £0.20 each from 50 — shop online or visit us on Sagar Street.`}
         images={[
-          "/cali-shop-hero.webp",
+          "/products/pack-010.webp",
           "/products/pack-030.webp",
           "/products/pack-060.webp",
         ]}

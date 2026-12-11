@@ -96,14 +96,6 @@ export function HeroBannerSlider({ products }: HeroBannerSliderProps) {
               href="/contact"
               className="group relative isolate flex min-h-[220px] overflow-hidden rounded-[1.75rem] bg-ink text-white shadow-[0_20px_50px_rgba(5,31,32,0.2)]"
             >
-              <Image
-                src="/cali-shop-hero.webp"
-                alt="Smoke Cali shop front in Manchester at night"
-                fill
-                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 460px"
-                quality={75}
-                className="-z-20 object-cover object-[60%_center] transition duration-500 group-hover:scale-105"
-              />
               <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
               <div className="mt-auto flex w-full items-end justify-between gap-3 p-5">
                 <div>

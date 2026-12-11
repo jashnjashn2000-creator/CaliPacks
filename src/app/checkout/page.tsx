@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MessageCircle, CreditCard, ArrowLeft, Loader2 } from "lucide-react";
+import { CreditCard, ArrowLeft, Loader2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
 import { formatPrice } from "@/lib/utils";
 import { productImageClass } from "@/lib/product";
 import { CALI_PACK_DEAL_CART_LABEL, priceCartItems } from "@/lib/pricing";
-import { contactInfo, whatsappOrderNumber } from "@/data/social";
 import { checkoutCreateUrl, LAST_ORDER_KEY } from "@/lib/payments";
 import { VivaPayOverlay } from "@/components/payments/VivaPayOverlay";
 import { SecuredByViva } from "@/components/payments/VivaBadge";
@@ -43,24 +42,6 @@ export default function CheckoutPage() {
   const delivery = quoteForCart(items, shippingMethod);
   const shipping = delivery.price;
   const total = subtotal + shipping;
-
-  const whatsappHref = useMemo(() => {
-    const byId = new Map(priceCartItems(items).lines.map((line) => [line.id, line]));
-    const lines = items.map((i) => {
-      const amount = (byId.get(i.product.id)?.linePence ?? 0) / 100;
-      return `• ${i.product.name} × ${i.quantity} = ${formatPrice(amount)}`;
-    });
-    const text = [
-      "Hi Smoke Cali — I'd like to place an order:",
-      "",
-      ...lines,
-      "",
-      `Subtotal: ${formatPrice(subtotal)}`,
-      `${shippingMethod === "nextday" ? "Next working day (usually)" : DELIVERY_LABEL}: ${formatPrice(shipping)}`,
-      `Total: ${formatPrice(total)}`,
-    ].join("\n");
-    return `https://wa.me/${whatsappOrderNumber}?text=${encodeURIComponent(text)}`;
-  }, [items, subtotal, shipping, shippingMethod, total]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -122,7 +103,7 @@ export default function CheckoutPage() {
       setOverlayOpen(true);
       setOverlayStatus("error");
       setOverlayMessage(
-        "Card checkout is being connected. Please order on WhatsApp for now, or try again soon."
+        "Card checkout is being connected. Please try again soon."
       );
       return;
     }
@@ -316,22 +297,6 @@ export default function CheckoutPage() {
                   />
                 </div>
               </div>
-            </div>
-
-            <div className="rounded-2xl border border-[#25D366]/35 bg-[#f3faf5] p-4">
-              <p className="mb-3 text-sm font-medium leading-relaxed text-ink">
-                We also take custom and wholesale orders. Got a bigger order or a question? Message us on WhatsApp.
-              </p>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-4 font-semibold text-white transition-colors hover:bg-[#1ebe57]"
-              >
-                <MessageCircle className="h-5 w-5" />
-                Order on WhatsApp
-              </a>
-              <p className="mt-2 text-center text-xs font-semibold text-ink/80">{contactInfo.phone}</p>
             </div>
 
             <p className="text-center text-sm font-medium leading-relaxed text-ink">

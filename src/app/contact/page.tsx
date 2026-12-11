@@ -76,7 +76,7 @@ export default function ContactPage() {
         accent="Smoke Cali"
         description="Questions about stock, wholesale, delivery or an order? Call, message or visit our Manchester shop."
         images={[
-          "/cali-smoke-storefront.webp",
+          "/products/pack-020.webp",
           "/products/pack-045.webp",
           "/products/pack-088.webp",
         ]}

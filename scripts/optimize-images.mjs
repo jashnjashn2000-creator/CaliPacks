@@ -26,16 +26,6 @@ await toWebp(
   path.join(root, "public/hero-cali-packs.webp"),
   { width: 1280, quality: 72 }
 );
-await toWebp(
-  path.join(root, "public/cali-smoke-storefront.jpg"),
-  path.join(root, "public/cali-smoke-storefront.webp"),
-  { width: 1100, quality: 68 }
-);
-await toWebp(
-  path.join(root, "public/cali-shop-hero.jpg"),
-  path.join(root, "public/cali-shop-hero.webp"),
-  { width: 1100, quality: 68 }
-);
 
 const packDir = path.join(root, "public/products");
 const packs = fs.readdirSync(packDir).filter((file) => /^pack-\d+\.jpg$/i.test(file));
