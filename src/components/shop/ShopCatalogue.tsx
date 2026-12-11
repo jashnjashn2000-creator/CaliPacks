@@ -49,7 +49,10 @@ function ShopView({ categorySlug, query, isNew }: ShopViewProps) {
       const slugs = new Set(listingSlugs(categorySlug));
       return hits.filter((p) => slugs.has(p.categorySlug));
     }
-    if (isNew) return scoped.filter((p) => p.isNew);
+    if (isNew) {
+      const fresh = scoped.filter((p) => p.isNew);
+      return [...fresh.filter((p) => p.tags.includes("new-arrival")), ...fresh.filter((p) => !p.tags.includes("new-arrival"))];
+    }
     if (!categorySlug) {
       const stock = scoped.filter((p) => p.categorySlug !== "cali-packs");
       const packs = scoped.filter((p) => p.categorySlug === "cali-packs");
