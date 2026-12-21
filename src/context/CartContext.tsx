@@ -138,7 +138,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
     subtotal,
     ready: hydrated,
     addItem: (product, quantity = product.minOrder || 1) => {
-      if (product.hidden || !resolveSellable(product.id)) return;
+      const live = resolveSellable(product.id);
+      if (product.hidden || !live || live.inStock === false) return;
       dispatch({ type: "ADD_ITEM", product, quantity });
     },
     removeItem: (productId) =>

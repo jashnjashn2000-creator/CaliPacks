@@ -63,11 +63,11 @@ const post = (path, body, e) =>
 const address = { name: "Test Buyer", phone: "07123456789", line1: "1 Test St", city: "Manchester", postcode: "M8 8EU" };
 
 // 1. price tampering: the browser's prices are ignored
-let totals = buildTotals([{ productId: "pack-001", quantity: 50, unitPrice: 0.0001, title: "hacked" }]);
+let totals = buildTotals([{ productId: "pack-002", quantity: 50, unitPrice: 0.0001, title: "hacked" }]);
 assert.equal(totals.subtotalPence, 1000); // 50 x 20p
 assert.equal(totals.shippingPence, 299); // 50 packs: £2.99, not the tampered browser price
 assert.equal(totals.totalPence, 1299);
-assert.throws(() => buildTotals([{ productId: "pack-001", quantity: 10 }]), /minimum order/);
+assert.throws(() => buildTotals([{ productId: "pack-002", quantity: 10 }]), /minimum order/);
 assert.throws(() => buildTotals([{ productId: "nope", quantity: 1 }]), /no longer available/);
 assert.throws(() => buildTotals([]), /empty/);
 
@@ -76,7 +76,7 @@ let r = await post("/api/checkout/create", {
   customerEmail: "buyer@example.com",
   shippingAddress: address,
   notes: "ring bell",
-  items: [{ productId: "pack-001", quantity: 50, unitPrice: 0.0001 }],
+  items: [{ productId: "pack-002", quantity: 50, unitPrice: 0.0001 }],
 });
 let data = await r.json();
 assert.equal(r.status, 200, JSON.stringify(data));
@@ -195,6 +195,8 @@ expectSku("shop-bnd-gr-teal-mz", 1699, 0, /Teal 4-Piece/);
 expectSku("shop-bnd-gr-charm-t3", 1699, 0, /Crystal Charm/);
 assert.equal(PRODUCT_CATALOG["shop-bnd-gr-gold-mz"].name.includes("Grinder + Digital Scale Bundle"), true);
 assert.equal(PRODUCT_CATALOG["pack-001"].caliPack, true);
+assert.equal(PRODUCT_CATALOG["pack-001"].inStock, false); // Rainbow Candy is out of stock
+assert.throws(() => buildTotals([{ productId: "pack-001", quantity: 25 }]), /out of stock/);
 assert.equal(PRODUCT_CATALOG["shop-mz100"].caliPack, undefined);
 
 // Browser postage is ignored. Bundle alone is free. Highest postage wins across lines.
@@ -238,13 +240,13 @@ assert.equal(rolls.shippingPence, 399);
 
 // 10. Cali Packs: £0.22 from 25, £0.20 once that line is 50+.
 // Postage is £2.99 up to 200 packs in the order, £3.99 for 201–400, £5.50 for 401–600, £6.59 over 600.
-assert.throws(() => buildTotals([{ productId: "pack-001", quantity: 24 }]), /minimum order/);
-const pack25 = buildTotals([{ productId: "pack-001", quantity: 25, unitPrice: 0.01 }]);
+assert.throws(() => buildTotals([{ productId: "pack-002", quantity: 24 }]), /minimum order/);
+const pack25 = buildTotals([{ productId: "pack-002", quantity: 25, unitPrice: 0.01 }]);
 assert.equal(pack25.lines[0].unitPence, 22);
 assert.equal(pack25.subtotalPence, 550);
 assert.equal(pack25.shippingPence, 299);
 assert.equal(pack25.totalPence, 849);
-const pack49 = buildTotals([{ productId: "pack-001", quantity: 49, unitPrice: 0.2 }]);
+const pack49 = buildTotals([{ productId: "pack-002", quantity: 49, unitPrice: 0.2 }]);
 assert.equal(pack49.lines[0].unitPence, 22);
 assert.equal(pack49.subtotalPence, 1078);
 assert.equal(pack49.shippingPence, 299);
@@ -254,37 +256,37 @@ assert.equal(pack50.lines[0].unitPence, 20);
 assert.equal(pack50.subtotalPence, 1000);
 assert.equal(pack50.shippingPence, 299);
 assert.equal(pack50.totalPence, 1299);
-const pack100 = buildTotals([{ productId: "pack-001", quantity: 100 }]);
+const pack100 = buildTotals([{ productId: "pack-002", quantity: 100 }]);
 assert.equal(pack100.lines[0].unitPence, 20);
 assert.equal(pack100.subtotalPence, 2000);
 assert.equal(pack100.shippingPence, 299);
 assert.equal(pack100.totalPence, 2299);
-const pack200 = buildTotals([{ productId: "pack-001", quantity: 200 }]);
+const pack200 = buildTotals([{ productId: "pack-002", quantity: 200 }]);
 assert.equal(pack200.shippingPence, 299);
-const pack201 = buildTotals([{ productId: "pack-001", quantity: 201 }]);
+const pack201 = buildTotals([{ productId: "pack-002", quantity: 201 }]);
 assert.equal(pack201.lines[0].unitPence, 18);
 assert.equal(pack201.subtotalPence, 201 * 18);
 assert.equal(pack201.shippingPence, 399);
 for (const [qty, expected] of [[400, 399], [401, 550], [600, 550], [601, 659], [650, 659]]) {
-  assert.equal(buildTotals([{ productId: "pack-001", quantity: qty }]).shippingPence, expected, `${qty} packs`);
+  assert.equal(buildTotals([{ productId: "pack-002", quantity: qty }]).shippingPence, expected, `${qty} packs`);
 }
 const packsAcrossDesigns = buildTotals([
-  { productId: "pack-001", quantity: 100 },
+  { productId: "pack-003", quantity: 100 },
   { productId: "pack-002", quantity: 101 },
 ]);
 assert.equal(packsAcrossDesigns.shippingPence, 399);
 const packsWithFree = buildTotals([
-  { productId: "pack-001", quantity: 250 },
+  { productId: "pack-002", quantity: 250 },
   { productId: "shop-mz100", quantity: 1 },
 ]);
 assert.equal(packsWithFree.shippingPence, 399);
 const packsWithMedium = buildTotals([
-  { productId: "pack-001", quantity: 50 },
+  { productId: "pack-002", quantity: 50 },
   { productId: "shop-bong-m-01", quantity: 1 },
 ]);
 assert.equal(packsWithMedium.shippingPence, 350); // £3.50 beats the £2.99 pack band, charged once
 const packsWithSmall = buildTotals([
-  { productId: "pack-001", quantity: 250 },
+  { productId: "pack-002", quantity: 250 },
   { productId: "shop-swan-pipe", quantity: 1 },
 ]);
 assert.equal(packsWithSmall.shippingPence, 399); // £3.99 swan pipe equals the £3.99 pack band, charged once
@@ -298,7 +300,7 @@ assert.equal(merged.lines[0].unitPence, 20);
 assert.equal(merged.subtotalPence, 1000);
 // Two different designs stay at £0.22 even though the basket has 50 packs.
 const split = buildTotals([
-  { productId: "pack-001", quantity: 25 },
+  { productId: "pack-003", quantity: 25 },
   { productId: "pack-002", quantity: 25 },
 ]);
 assert.equal(split.subtotalPence, 1100);
@@ -405,23 +407,23 @@ assert.equal(nextDayPostagePence(200), 499);
 assert.equal(nextDayPostagePence(201), 599);
 assert.equal(nextDayPostagePence(600), 599);
 assert.equal(nextDayPostagePence(601), 750);
-const nextDayOrder = buildTotals([{ productId: "pack-001", quantity: 25 }], "nextday");
+const nextDayOrder = buildTotals([{ productId: "pack-002", quantity: 25 }], "nextday");
 assert.equal(nextDayOrder.shippingPence, 499);
 assert.equal(nextDayOrder.shippingBand, "Next working day (usually)");
 assert.equal(nextDayOrder.totalPence, 25 * 22 + 499);
-const nextDayOver = buildTotals([{ productId: "pack-001", quantity: 201 }], "nextday");
+const nextDayOver = buildTotals([{ productId: "pack-002", quantity: 201 }], "nextday");
 assert.equal(nextDayOver.shippingPence, 599);
 assert.throws(
   () => buildTotals(
     [
-      { productId: "pack-001", quantity: 25 },
+      { productId: "pack-002", quantity: 25 },
       { productId: "shop-mz100", quantity: 1 },
     ],
     "nextday"
   ),
   /bag/
 );
-const standardStill = buildTotals([{ productId: "pack-001", quantity: 25 }]);
+const standardStill = buildTotals([{ productId: "pack-002", quantity: 25 }]);
 assert.equal(standardStill.shippingPence, 299);
 
 assert.equal(quotePostagePence([{ caliPack: true, quantity: 200, postagePence: 399 }]), 299);
@@ -535,7 +537,7 @@ assert.match(customerMail.text, /16543027/);
 assert.match(customerMail.text, /5 Sagar Street/);
 assert.match(customerMail.text, /smokecaliltd@gmail.com/);
 assert.match(customerMail.text, /07473 108067/);
-assert.match(customerMail.text, /50× Rainbow Candy/);
+assert.match(customerMail.text, /50× Black Cherry Runts/);
 assert.match(customerMail.text, /Postage: £2\.99/);
 assert.match(customerMail.text, /Total: £12\.99/);
 assert.match(customerMail.text, /Evri tracked delivery/);
@@ -543,14 +545,14 @@ assert.match(customerMail.text, /https:\/\/smokecali\.co\.uk\/returns\//);
 assert.match(customerMail.text, /https:\/\/smokecali\.co\.uk\/terms\//);
 assert.match(customerMail.text, /you pay the return postage/i);
 assert.match(customerMail.html, /Smoke Cali/);
-assert.match(customerMail.html, /50× Rainbow Candy/);
+assert.match(customerMail.html, /50× Black Cherry Runts/);
 assert.match(customerMail.html, /Postage: £2\.99/);
 assert.match(customerMail.html, /Total: £12\.99/);
 assert.match(customerMail.html, /https:\/\/smokecali\.co\.uk\/returns\//);
 assert.equal(ownerMail.subject.startsWith("New Smoke Cali order"), true);
-assert.match(ownerMail.text, /50× Rainbow Candy/);
-assert.match(ownerMail.html, /<img src="https:\/\/smokecali\.co\.uk\/products\/thumbs\/pack-001\.webp" alt="Rainbow Candy" width="72"/);
-assert.match(ownerMail.html, /50×<\/strong> Rainbow Candy/);
+assert.match(ownerMail.text, /50× Black Cherry Runts/);
+assert.match(ownerMail.html, /<img src="https:\/\/smokecali\.co\.uk\/products\/thumbs\/pack-002\.webp" alt="Black Cherry Runts" width="72"/);
+assert.match(ownerMail.html, /50×<\/strong> Black Cherry Runts/);
 assert.doesNotMatch(customerMail.html, /<img/);
 
 const TXG = "99999999-2222-3333-4444-555555555555";
@@ -592,7 +594,7 @@ r = await post("/api/checkout/create", {
   customerEmail: "buyer@example.com",
   shippingAddress: address,
   shippingMethod: "nextday",
-  items: [{ productId: "pack-001", quantity: 25 }],
+  items: [{ productId: "pack-002", quantity: 25 }],
 });
 data = await r.json();
 assert.equal(r.status, 200, JSON.stringify(data));
@@ -603,7 +605,7 @@ r = await post("/api/checkout/create", {
   shippingAddress: address,
   shippingMethod: "nextday",
   items: [
-    { productId: "pack-001", quantity: 25 },
+    { productId: "pack-002", quantity: 25 },
     { productId: "shop-cup-whoppers", quantity: 20 },
   ],
 });
@@ -640,24 +642,24 @@ function assertSameSubtotal(items, shippingMethod) {
   return { totals, priced };
 }
 
-const bags128 = assertSameSubtotal([{ productId: "pack-001", quantity: 128 }]);
+const bags128 = assertSameSubtotal([{ productId: "pack-002", quantity: 128 }]);
 assert.equal(bags128.totals.lines[0].unitPence, 18);
 assert.equal(bags128.totals.subtotalPence, 128 * 18);
 assert.equal(bags128.totals.shippingPence, 299);
 assert.equal(bags128.priced.bagSavingPence, 128 * 2);
 
-const bags127 = assertSameSubtotal([{ productId: "pack-001", quantity: 127 }]);
+const bags127 = assertSameSubtotal([{ productId: "pack-002", quantity: 127 }]);
 assert.equal(bags127.totals.lines[0].unitPence, 20);
 assert.equal(bags127.totals.subtotalPence, 127 * 20);
 assert.equal(bags127.priced.bagSavingPence, 0);
 
-const bags120 = assertSameSubtotal([{ productId: "pack-001", quantity: 120 }]);
+const bags120 = assertSameSubtotal([{ productId: "pack-002", quantity: 120 }]);
 assert.equal(bags120.totals.lines[0].unitPence, 20);
 assert.equal(bags120.totals.subtotalPence, 120 * 20);
 assert.equal(bags120.priced.bagSavingPence, 0);
 
 const mixed128 = assertSameSubtotal([
-  { productId: "pack-001", quantity: 25 },
+  { productId: "pack-003", quantity: 25 },
   { productId: "pack-002", quantity: 103 },
 ]);
 assert.equal(mixed128.totals.subtotalPence, 128 * 18);
@@ -665,20 +667,20 @@ assert.equal(mixed128.totals.lines.every((line) => line.unitPence === 18), true)
 assert.equal(mixed128.priced.bagSavingPence, (22 - 18) * 25 + (20 - 18) * 103);
 
 const mixed127 = assertSameSubtotal([
-  { productId: "pack-001", quantity: 25 },
+  { productId: "pack-003", quantity: 25 },
   { productId: "pack-002", quantity: 102 },
 ]);
 assert.equal(mixed127.totals.lines[0].unitPence, 22);
 assert.equal(mixed127.totals.lines[1].unitPence, 20);
 assert.equal(mixed127.priced.bagSavingPence, 0);
 
-const bags601 = assertSameSubtotal([{ productId: "pack-001", quantity: 601 }], "nextday");
+const bags601 = assertSameSubtotal([{ productId: "pack-002", quantity: 601 }], "nextday");
 assert.equal(bags601.totals.lines[0].unitPence, 18);
 assert.equal(bags601.totals.subtotalPence, 601 * 18);
 assert.equal(bags601.totals.shippingPence, 750);
 assert.equal(bags601.totals.totalPence, 601 * 18 + 750);
 
-const bags600 = buildTotals([{ productId: "pack-001", quantity: 600 }], "nextday");
+const bags600 = buildTotals([{ productId: "pack-002", quantity: 600 }], "nextday");
 assert.equal(bags600.lines[0].unitPence, 18);
 assert.equal(bags600.shippingPence, 599);
 

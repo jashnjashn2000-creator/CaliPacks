@@ -24,7 +24,7 @@ export const PRODUCT_CATALOG = {
   "pricePence": 22,
   "postagePence": 399,
   "minOrder": 25,
-  "inStock": true,
+  "inStock": false,
   "caliPack": true,
   "image": "/products/pack-001.webp",
   "bulkPricePence": 20,

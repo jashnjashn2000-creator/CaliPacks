@@ -17,7 +17,7 @@ const catalogue: Product[] = [
     image: "/products/pack-001.webp",
     images: ["/products/pack-001.webp"],
     tags: ["cali-packs", "mylar", "wholesale"],
-    inStock: true,
+    inStock: false,
     isNew: true,
     isFeatured: true,
     minOrder: 25,
