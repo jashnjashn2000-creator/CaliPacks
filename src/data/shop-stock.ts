@@ -134,7 +134,7 @@ function stashCanPack(
   const pack = `/shop/can-${slug}-pack.webp`;
   return shopItem({
     id: `shop-can-${slug}`,
-    name: `${name} Stash Can – Pack of 10`,
+    name: `${name} Can – Pack of 10`,
     slug: `${slug}-stash-can`,
     description: [
       `${name} can`,

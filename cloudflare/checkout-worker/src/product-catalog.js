@@ -3089,7 +3089,7 @@ export const PRODUCT_CATALOG = {
   "bulkMinQty": 50
  },
  "shop-can-cherry-pie-gelato": {
-  "name": "Cherry Pie Gelato Stash Can – Pack of 10",
+  "name": "Cherry Pie Gelato Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3098,7 +3098,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-cherry-pie-gelato.webp"
  },
  "shop-can-alien-space": {
-  "name": "Alien Space Stash Can – Pack of 10",
+  "name": "Alien Space Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3107,7 +3107,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-alien-space.webp"
  },
  "shop-can-gorilla-glue": {
-  "name": "Gorilla Glue Stash Can – Pack of 10",
+  "name": "Gorilla Glue Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3116,7 +3116,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-gorilla-glue.webp"
  },
  "shop-can-zkittles": {
-  "name": "Zkittles Stash Can – Pack of 10",
+  "name": "Zkittles Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3125,7 +3125,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-zkittles.webp"
  },
  "shop-can-blue-cheese": {
-  "name": "Blue Cheese Stash Can – Pack of 10",
+  "name": "Blue Cheese Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3134,7 +3134,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-blue-cheese.webp"
  },
  "shop-can-gush": {
-  "name": "Gush Stash Can – Pack of 10",
+  "name": "Gush Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3143,7 +3143,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-gush.webp"
  },
  "shop-can-skittlez": {
-  "name": "Skittlez Stash Can – Pack of 10",
+  "name": "Skittlez Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3152,7 +3152,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-skittlez.webp"
  },
  "shop-can-rainbow-belts": {
-  "name": "Rainbow Belts Stash Can – Pack of 10",
+  "name": "Rainbow Belts Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3161,7 +3161,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-rainbow-belts.webp"
  },
  "shop-can-gelato-45": {
-  "name": "Gelato 45 Stash Can – Pack of 10",
+  "name": "Gelato 45 Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
@@ -3170,7 +3170,7 @@ export const PRODUCT_CATALOG = {
   "image": "/shop/can-gelato-45.webp"
  },
  "shop-can-lemonhead": {
-  "name": "Lemonhead Stash Can – Pack of 10",
+  "name": "Lemonhead Can – Pack of 10",
   "pricePence": 750,
   "postagePence": 299,
   "minOrder": 1,
