@@ -12,6 +12,7 @@ import { DELIVERY_LABEL, DELIVERY_NOTE, bagsOnlyBasket, nextDayDeliveryFromLine,
 
 export default function CartPage() {
   const { items, updateQuantity, removeItem, clearCart, ready } = useCart();
+  const outOfStockItems = items.filter((item) => item.product.inStock === false);
 
   if (!ready) {
     return (
@@ -99,6 +100,11 @@ export default function CartPage() {
                   >
                     {item.product.name}
                   </Link>
+                  {item.product.inStock === false ? (
+                    <p className="text-xs font-bold text-red-600 mt-1">
+                      Out of stock. Please remove this item to continue.
+                    </p>
+                  ) : null}
                   <p className="text-sm text-surface-800/60 mt-1">
                     {formatPrice(unit)} {productUnit(item.product)}
                     {item.product.minOrder && item.product.minOrder > 1
@@ -204,7 +210,15 @@ export default function CartPage() {
                 <span className="font-semibold">Total</span>
                 <span className="font-bold text-lg">{formatPrice(total)}</span>
               </div>
-              <PayNowButton href="/checkout" className="mt-6" />
+              {outOfStockItems.length > 0 ? (
+                <p className="mt-6 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                  {outOfStockItems.map((item) => item.product.name).join(", ")}{" "}
+                  {outOfStockItems.length > 1 ? "are" : "is"} out of stock. Please remove{" "}
+                  {outOfStockItems.length > 1 ? "them" : "it"} to continue.
+                </p>
+              ) : (
+                <PayNowButton href="/checkout" className="mt-6" />
+              )}
               <Link
                 href="/shop"
                 className="block text-center text-sm text-brand-700 hover:underline mt-4"

@@ -220,6 +220,8 @@ export function AddToCartButton({ product }: AddToCartButtonProps) {
             <Check className="w-5 h-5" />
             Added to Cart
           </>
+        ) : !product.inStock ? (
+          <>Out of stock</>
         ) : (
           <>
             <ShoppingBag className="w-5 h-5" />
