@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { pageUrl } from "@/lib/site";
+import { OG_IMAGE, pageUrl } from "@/lib/site";
 import { SellerDetails } from "@/components/legal/SellerDetails";
 import { DeliveryTable } from "@/components/legal/DeliveryTable";
 import { TermsContent } from "@/components/legal/TermsContent";
@@ -41,6 +41,7 @@ export async function generateMetadata({ params }: LegalPageProps): Promise<Meta
       url: pageUrl(`/${slug}`),
       title: `${page.title} | Smoke Cali`,
       description: page.content.slice(0, 155),
+      images: [OG_IMAGE],
     },
   };
 }

@@ -12,11 +12,13 @@ import { StorefrontShowcase } from "@/components/home/StorefrontShowcase";
 import { TrustBadges } from "@/components/layout/AnnouncementBar";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CALI_PACK_COUNT, getHomepageSections } from "@/data/products";
-import { pageUrl } from "@/lib/site";
+import { OG_IMAGE, pageUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
+  description:
+    "Smoke Cali is a Manchester smoke shop for wholesale Cali Packs. HD designs at £0.22 each, minimum 25, or £0.20 each from 50. Visit 5 Sagar Street, Manchester.",
   alternates: { canonical: pageUrl("/") },
-  openGraph: { url: pageUrl("/") },
+  openGraph: { url: pageUrl("/"), images: [OG_IMAGE] },
 };
 
 export default function HomePage() {

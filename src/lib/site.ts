@@ -8,3 +8,11 @@ export function pageUrl(path = "/"): string {
   const trimmed = path.startsWith("/") ? path : `/${path}`;
   return `${SITE_URL}${trimmed.endsWith("/") ? trimmed : `${trimmed}/`}`;
 }
+
+/** Default link-preview picture (Open Graph) for pages without their own photo. */
+export const OG_IMAGE = {
+  url: "/hero-cali-packs.webp",
+  width: 1280,
+  height: 720,
+  alt: "Smoke Cali Cali Packs wholesale wall",
+};

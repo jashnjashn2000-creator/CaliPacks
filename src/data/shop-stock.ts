@@ -32,7 +32,7 @@ function bong(
   file: string,
   description: string,
   shortDescription: string,
-  extras?: { price?: number; heightCm?: number }
+  extras?: { price?: number; heightCm?: number; hidden?: boolean }
 ): Product {
   const sizeCode = size === "medium" ? "m" : size === "large" ? "l" : "s";
   const skuSize = size === "medium" ? "M" : size === "large" ? "L" : "S";
@@ -54,6 +54,7 @@ function bong(
     tags: ["bongs", category, "shop-stock"],
     minOrder: 1,
     sku: `SC-BNG-${skuSize}-${code}`,
+    ...(extras?.hidden ? { hidden: true } : {}),
   });
 }
 
@@ -815,7 +816,9 @@ export const shopStockProducts: Product[] = [
     "medium-orange-rick-and-morty-honeycomb-glass-beaker-bong",
     "bong-m-7469-orange-rick-honeycomb.webp",
     "Medium glass beaker bong with an orange honeycomb print and Rick and Morty cartoon artwork across the neck and base. Ice catcher under the neck, with a glass bowl. Sold each.",
-    "Medium orange Rick and Morty honeycomb beaker with ice catcher."
+    "Medium orange Rick and Morty honeycomb beaker with ice catcher.",
+    // Brand-marked (Rick and Morty). Hidden from the website.
+    { hidden: true },
   ),
   bong(
     "medium",
@@ -824,7 +827,9 @@ export const shopStockProducts: Product[] = [
     "medium-blue-rick-and-morty-honeycomb-glass-beaker-bong",
     "bong-m-7471-blue-rick-honeycomb.webp",
     "Medium glass beaker bong with a blue honeycomb print, Rick and Morty cartoon artwork and a pickle character on the neck. Ice catcher under the neck, with a glass bowl. Sold each.",
-    "Medium blue Rick and Morty honeycomb beaker with ice catcher."
+    "Medium blue Rick and Morty honeycomb beaker with ice catcher.",
+    // Brand-marked (Rick and Morty). Hidden from the website.
+    { hidden: true },
   ),
   bong(
     "large",
@@ -842,7 +847,9 @@ export const shopStockProducts: Product[] = [
     "large-green-rick-and-morty-honeycomb-glass-beaker-bong",
     "bong-l-7475-green-rick-honeycomb.webp",
     "Large glass beaker bong with a green honeycomb print and Rick and Morty cartoon artwork, including a rainbow-glasses character and a bee. Ice catcher under the neck, with a glass bowl. Sold each.",
-    "Large green Rick and Morty honeycomb beaker with ice catcher."
+    "Large green Rick and Morty honeycomb beaker with ice catcher.",
+    // Brand-marked (Rick and Morty). Hidden from the website.
+    { hidden: true },
   ),
   bong(
     "large",
@@ -860,7 +867,9 @@ export const shopStockProducts: Product[] = [
     "large-red-rick-and-morty-skull-honeycomb-glass-beaker-bong",
     "bong-l-7477-red-rick-skull.webp",
     "Large glass beaker bong with a red honeycomb print and Rick and Morty cartoon artwork, including a skull-style face and a bee. Ice catcher under the neck, with a glass bowl. Sold each.",
-    "Large red Rick and Morty skull honeycomb beaker with ice catcher."
+    "Large red Rick and Morty skull honeycomb beaker with ice catcher.",
+    // Brand-marked (Rick and Morty). Hidden from the website.
+    { hidden: true },
   ),
   bong(
     "large",

@@ -4,9 +4,9 @@ import { Product } from "@/types";
  * New bag designs from the approved 1024px photos.
  * Five photos replaced existing listings (pack-019, pack-025, pack-026, pack-028, pack-029)
  * and are not listed again here.
- * To hide one, set hidden: true. See README, Hiding a product.
+ * To hide one, set hidden: true (pass true as the 5th value of bag). See README, Hiding a product.
  */
-function bag(n: number, name: string, slug: string, newArrival = false): Product {
+function bag(n: number, name: string, slug: string, newArrival = false, hidden = false): Product {
   const id = `pack-${String(n).padStart(3, "0")}`;
   const image = `/products/${id}.webp`;
   return {
@@ -32,6 +32,7 @@ function bag(n: number, name: string, slug: string, newArrival = false): Product
     isNew: true,
     minOrder: 25,
     sku: `CP-${String(n).padStart(3, "0")}`,
+    ...(hidden ? { hidden: true } : {}),
   };
 }
 
@@ -76,7 +77,8 @@ export const newBagProducts: Product[] = [
   bag(149, "Odom Gelato", "odom-gelato"),
   bag(150, "Gusher Sherbert", "gusher-sherbert"),
   bag(151, "Sprinklez Loud", "sprinklez-loud"),
-  bag(152, "Coochie Popperz", "coochie-popperz"),
+  // Brand-marked (Popperz). Hidden from the website; see README, Hiding a product.
+  bag(152, "Coochie Popperz", "coochie-popperz", false, true),
   bag(153, "Peanut Butter Runtz", "peanut-butter-runtz"),
   bag(154, "Red Velvet Cupcakes", "red-velvet-cupcakes"),
   bag(155, "Candy Cartel Rocky Road", "candy-cartel-rocky-road"),
@@ -100,7 +102,7 @@ export const newBagProducts: Product[] = [
   bag(173, "Bélicas", "belicas"),
 
   // New arrivals (Dec 2026): 106 designs. They show first on the New Arrivals page.
-  bag(174, "Pink Starburst Gelato", "pink-starburst-gelato", true),
+  bag(174, "Pink Starburst Gelato", "pink-starburst-gelato-2", true),
   bag(175, "Sweet Gelato", "sweet-gelato", true),
   bag(176, "Rubikz", "rubikz", true),
   bag(177, "White Truffle", "white-truffle", true),
@@ -110,7 +112,7 @@ export const newBagProducts: Product[] = [
   bag(181, "Slyme Ball", "slyme-ball", true),
   bag(182, "Green Poison", "green-poison", true),
   bag(183, "RS11 Pink Guava", "rs11-pink-guava", true),
-  bag(184, "Black Cherry Gelato", "black-cherry-gelato", true),
+  bag(184, "Black Cherry Gelato", "black-cherry-gelato-2", true),
   bag(185, "Blue Cheese", "blue-cheese", true),
   bag(186, "Jaffa", "jaffa", true),
   bag(187, "Zookie Cake", "zookie-cake", true),
@@ -123,12 +125,12 @@ export const newBagProducts: Product[] = [
   bag(194, "Z3", "z3", true),
   bag(195, "M.A.C V2", "m-a-c-v2", true),
   bag(196, "Baklava", "baklava", true),
-  bag(197, "Wedding Cake", "wedding-cake", true),
+  bag(197, "Wedding Cake", "wedding-cake-2", true),
   bag(198, "Billy Kimber", "billy-kimber", true),
   bag(199, "Wizard Trees", "wizard-trees", true),
   bag(200, "The Ten", "the-ten", true),
   bag(201, "Cola Cubes", "cola-cubes", true),
-  bag(202, "Super Lemon Haze", "super-lemon-haze", true),
+  bag(202, "Super Lemon Haze", "super-lemon-haze-2", true),
   bag(203, "Yellow Zushi", "yellow-zushi", true),
   bag(204, "Rainbow Slushie Runtz", "rainbow-slushie-runtz", true),
   bag(205, "Girl Scout Cookies", "girl-scout-cookies", true),
@@ -175,7 +177,7 @@ export const newBagProducts: Product[] = [
   bag(246, "Ube Mochi", "ube-mochi", true),
   bag(247, "Wagyu", "wagyu", true),
   bag(248, "Maine Lobster Tail", "maine-lobster-tail", true),
-  bag(249, "Jet Fuel", "jet-fuel", true),
+  bag(249, "Jet Fuel", "jet-fuel-2", true),
   bag(250, "Crookies", "crookies", true),
   bag(251, "Knocked Out Cold", "knocked-out-cold", true),
   bag(252, "Bubble Pop", "bubble-pop", true),

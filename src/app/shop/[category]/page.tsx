@@ -31,6 +31,23 @@ export async function generateStaticParams() {
     .map((cat) => ({ category: cat.slug }));
 }
 
+/**
+ * Short Google descriptions (about 150 characters) for categories whose visible
+ * description is longer. The page itself still shows category.description.
+ */
+const CATEGORY_META_DESCRIPTIONS: Record<string, string> = {
+  "cali-packs":
+    "HD-photographed 3.5g Cali Packs. £0.22 each, minimum order 25 pcs, or £0.20 each for 50 or more of the same design. UK delivery from Smoke Cali, Manchester.",
+  vapes:
+    "Hayati Pro Max+ 6000 and Pro Ultra+ 25000 vapes and nic salts in mixed flavour sets, sold each or by the box. 18+ only. UK delivery from Smoke Cali, Manchester.",
+  "stash-cans":
+    "Plastic cans and ice cream cup cans, sold as packs of 10. Each can holds 3.5g. UK delivery from Smoke Cali, Manchester.",
+  "medium-bongs":
+    "Medium glass bongs from £14.99: beakers, recyclers, soda-can pieces and sculpted glass, sold individually. UK delivery from Smoke Cali, Manchester.",
+  "zipper-bags":
+    "Grip seal zipper bag boxes in clear and other colours, plus Puff black smell-proof zipper bags in six sizes. Free UK delivery from Smoke Cali, Manchester.",
+};
+
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
   const { category: slug } = await params;
   const category = getCategoryBySlug(slug);
@@ -38,7 +55,7 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
 
   return {
     title: category.name,
-    description: category.description,
+    description: CATEGORY_META_DESCRIPTIONS[category.slug] ?? category.description,
     alternates: { canonical: pageUrl(`/shop/${category.slug}`) },
     openGraph: {
       url: pageUrl(`/shop/${category.slug}`),

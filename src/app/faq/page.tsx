@@ -1,19 +1,20 @@
 import type { Metadata } from "next";
 import { JsonLd } from "@/components/seo/JsonLd";
 import Link from "next/link";
-import { pageUrl } from "@/lib/site";
+import { OG_IMAGE, pageUrl } from "@/lib/site";
 import { faqs } from "@/data/faqs";
 
 export const metadata: Metadata = {
   title: "FAQ",
   description:
-    "Smoke Cali FAQ: Cali Packs £0.22 each (min 25 pcs, 50+ for £0.20), UK postage shown on each product, 2–3 day dispatch, returns, custom orders, and Manchester shop address and opening hours.",
+    "Smoke Cali FAQ: Cali Pack prices and minimum order, UK delivery, returns, custom orders, and our Manchester shop address and opening hours.",
   alternates: { canonical: pageUrl("/faq") },
   openGraph: {
     url: pageUrl("/faq"),
     title: "Smoke Cali FAQ | Cali Packs, delivery & Manchester shop",
     description:
       "Answers on prices, minimum order, UK delivery, returns, custom orders and visiting the Smoke Cali shop in Manchester.",
+    images: [OG_IMAGE],
   },
 };
 
