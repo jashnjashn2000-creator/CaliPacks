@@ -125,7 +125,7 @@ export const DELIVERY_SERVICE = "Evri tracked delivery";
 
 /** Shown beside the postage total. Postage is not calculated from weight. */
 export const POSTAGE_RULE =
-  "Cali Packs are postage £2.99 up to 200 packs in the order, £3.99 for 201–400 packs, £5.50 for 401–600 packs, and £6.59 over 600 packs. Stash can packs of 10 are postage £2.99, or £3.99 if you order 5 or more packs. Ice cream cup cans are postage £2.99 up to 40 cups, and £3.50 above 40. Hayati vapes are postage £3.10 each. Postage is £3.99 when the order includes a vape box. Every other product shows its own UK postage, or free UK delivery. When you order several items you pay the highest postage once. If every item includes free delivery, postage is £0.";
+  "Cali Packs are postage £2.99 up to 200 packs in the order, £3.99 for 201–400 packs, £5.50 for 401–600 packs, and £6.59 over 600 packs. Can packs of 10 are postage £2.99, or £3.99 if you order 5 or more packs. Ice cream cup cans are postage £2.99 up to 40 cups, and £3.50 above 40. Hayati vapes are postage £3.10 each. Postage is £3.99 when the order includes a vape box. Every other product shows its own UK postage, or free UK delivery. When you order several items you pay the highest postage once. If every item includes free delivery, postage is £0.";
 
 /**
  * Postage in pence for one non-pack line. Missing or non-numeric values use the default.

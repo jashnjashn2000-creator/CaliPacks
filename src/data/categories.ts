@@ -24,11 +24,11 @@ export const categories: Category[] = [
   },
   {
     id: "stash-cans",
-    name: "Stash Cans",
+    name: "Cans",
     slug: "stash-cans",
     tagline: "Packs of 10 £7.50 · Cup packs £8.50",
     description:
-      "Plastic stash cans in ten designs, sold as packs of 10. Each can holds 3.5g, 75p per can (£7.50 a pack), minimum 10 cans. Postage £2.99, or £3.99 for 5 or more packs. Ice cream cup cans are packs of 10, 85p per can (£8.50 a pack), minimum 1 pack. Cup postage is £2.99 up to 40 cups, and £3.50 above 40.",
+      "Plastic cans in ten designs, sold as packs of 10. Each can holds 3.5g, 75p per can (£7.50 a pack), minimum 10 cans. Postage £2.99, or £3.99 for 5 or more packs. Ice cream cup cans are packs of 10, 85p per can (£8.50 a pack), minimum 1 pack. Cup postage is £2.99 up to 40 cups, and £3.50 above 40.",
     image: "/shop/can-cherry-pie-gelato.webp",
     productCount: 25,
   },
