@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { WithTrustBadges } from "@/components/layout/WithTrustBadges";
-import { pageUrl } from "@/lib/site";
+import { OG_IMAGE, pageUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact Us",
@@ -11,6 +11,7 @@ export const metadata: Metadata = {
     url: pageUrl("/contact"),
     title: "Contact Smoke Cali | Manchester",
     description: "Questions about stock, wholesale or delivery? Get in touch with Smoke Cali.",
+    images: [OG_IMAGE],
   },
 };
 

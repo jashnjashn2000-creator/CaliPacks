@@ -1181,6 +1181,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "hidden": true,
   "image": "/products/pack-106.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
@@ -1687,6 +1688,7 @@ export const PRODUCT_CATALOG = {
   "minOrder": 25,
   "inStock": true,
   "caliPack": true,
+  "hidden": true,
   "image": "/products/pack-152.webp",
   "bulkPricePence": 20,
   "bulkMinQty": 50
@@ -3600,6 +3602,7 @@ export const PRODUCT_CATALOG = {
   "postagePence": 350,
   "minOrder": 1,
   "inStock": true,
+  "hidden": true,
   "image": "/shop/bong-m-7469-orange-rick-honeycomb.webp"
  },
  "shop-bong-m-7471": {
@@ -3608,6 +3611,7 @@ export const PRODUCT_CATALOG = {
   "postagePence": 350,
   "minOrder": 1,
   "inStock": true,
+  "hidden": true,
   "image": "/shop/bong-m-7471-blue-rick-honeycomb.webp"
  },
  "shop-bong-l-7474": {
@@ -3624,6 +3628,7 @@ export const PRODUCT_CATALOG = {
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true,
+  "hidden": true,
   "image": "/shop/bong-l-7475-green-rick-honeycomb.webp"
  },
  "shop-bong-l-7476": {
@@ -3640,6 +3645,7 @@ export const PRODUCT_CATALOG = {
   "postagePence": 399,
   "minOrder": 1,
   "inStock": true,
+  "hidden": true,
   "image": "/shop/bong-l-7477-red-rick-skull.webp"
  },
  "shop-bong-l-7479": {

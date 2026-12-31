@@ -88,7 +88,7 @@ export default function ContactPage() {
             How can we help?
           </h2>
           <p className="text-graphite/65 font-medium text-sm md:text-base">
-            Stock, wholesale or order questions? Call or message — Mon–Fri.
+            Stock, wholesale or order questions? Call or message — every day, 9:30am–7:30pm.
           </p>
         </div>
 
@@ -128,7 +128,7 @@ export default function ContactPage() {
                 value: contactInfo.address,
                 href: contactInfo.mapLink,
               },
-              { icon: Clock, label: "Hours", value: "Mon–Fri, 9am–5pm GMT", href: undefined },
+              { icon: Clock, label: "Hours", value: "Every day, 9:30am–7:30pm", href: undefined },
             ].map((item) => (
               <div
                 key={item.label}

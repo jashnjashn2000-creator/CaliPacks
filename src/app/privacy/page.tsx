@@ -1,13 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { pageUrl } from "@/lib/site";
+import { OG_IMAGE, pageUrl } from "@/lib/site";
 import { LOCAL_BUSINESS } from "@/lib/local-business";
 import { contactInfo } from "@/data/social";
 import { SellerDetails } from "@/components/legal/SellerDetails";
 
 const EFFECTIVE_DATE = "2 November 2026";
 const DESCRIPTION =
-  "How SMOKE CALI LTD collects, uses and protects your personal data when you shop online, order on WhatsApp, contact us or visit smokecali.co.uk — UK GDPR, DPA 2018 and PECR.";
+  "How SMOKE CALI LTD collects, uses and protects your personal data when you shop online, order on WhatsApp, contact us or visit smokecali.co.uk.";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     url: pageUrl("/privacy"),
     title: "Privacy Policy | Smoke Cali",
     description: DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 

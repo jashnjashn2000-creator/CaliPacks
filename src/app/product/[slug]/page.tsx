@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import type { Product } from "@/types";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { getProductBySlug, products } from "@/data/products";
@@ -12,7 +13,25 @@ import { formatPrice } from "@/lib/utils";
 import { SITE_NAME, SITE_URL, pageUrl } from "@/lib/site";
 import { offerShippingAndReturns } from "@/lib/local-business";
 import { displayPrice, isCaliPack, productUnit } from "@/lib/product";
-import { CALI_PACK_POSTAGE_UP_TO_GBP, caliPackPostageLabel, postageLabel, productPostageGbp } from "@/lib/shipping";
+import { CALI_PACK_POSTAGE_UP_TO_GBP, productPostageGbp } from "@/lib/shipping";
+
+/**
+ * Short Google description (about 150 characters): product name, a key detail,
+ * then "UK delivery from Smoke Cali, Manchester". Postage stays on the page itself.
+ */
+function metaDescription(product: Product): string {
+  const tail = "UK delivery from Smoke Cali, Manchester.";
+  if (isCaliPack(product)) {
+    return `${product.name} 3.5g Cali Pack. £0.22 each, minimum 25, or £0.20 each from 50. ${tail}`;
+  }
+  const shown = displayPrice(product);
+  const price = `${shown.from ? "from " : ""}${formatPrice(shown.amount)} ${productUnit(product)}`;
+  // Vape set names list every flavour after a dash; keep just the range name.
+  const name = product.categorySlug === "vapes" ? product.name.split(" – ")[0] : product.name;
+  const text = `${name}, ${price}. ${tail}`;
+  if (text.length <= 160) return text;
+  return `${name}. ${tail}`;
+}
 
 interface ProductPageProps {
   params: Promise<{ slug: string }>;
@@ -69,22 +88,9 @@ export async function generateMetadata({ params }: ProductPageProps): Promise<Me
   const pack = isCaliPack(product);
   const titleName = pack ? `${product.name} Cali Pack` : product.name;
   const shown = displayPrice(product);
-  const priceLabel = pack
-    ? "£0.22 each, minimum 25 pcs. Buy 50 or more for £0.20 each"
-    : shown.from
-      ? `from ${formatPrice(shown.amount)}`
-      : `${formatPrice(product.price)} ${productUnit(product)}`;
-  const postageBit = pack
-    ? `${caliPackPostageLabel}. Ordering several items, you pay the highest postage once.`
-    : product.slug === "vacuum-sealer-rolls"
-      ? "Widths are 15 cm, 20 cm and 28 cm. Each width shows its postage. All three widths include free UK delivery. Ordering several items, you pay the highest postage once."
-      : product.options?.length
-        ? `${postageLabel(productPostageGbp({ postage: product.options[0].postage }))}. Ordering several items, you pay the highest postage once.`
-        : `${postageLabel(productPostageGbp(product))}. Ordering several items, you pay the highest postage once.`;
-
   return {
     title: titleName,
-    description: `Buy ${product.name} from Smoke Cali, Manchester. ${priceLabel}. ${postageBit} Dispatched in 2–3 business days.`,
+    description: metaDescription(product),
     openGraph: {
       type: "website",
       url: pageUrl(`/product/${product.slug}`),

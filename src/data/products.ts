@@ -1739,6 +1739,8 @@ const catalogue: Product[] = [
     inStock: true,
     minOrder: 25,
     sku: "CP-106",
+    // Brand-marked (Cookies). Hidden from the website; see README, Hiding a product.
+    hidden: true,
   },
   {
     id: "pack-107",
